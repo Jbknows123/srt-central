@@ -32,35 +32,79 @@
 #app .cert-role h2,#app .cert-role h3,#app .cert-role li::marker{color:var(--role)}.cert-status{white-space:nowrap;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:800;border:1px solid color-mix(in srgb,var(--role) 55%,#222);color:var(--role);background:#10101499}.cert-role li{padding-left:5px}
 @media(max-width:600px){.cert-studio{align-items:stretch;flex-direction:column}.cert-role-head{align-items:start}.cert-role-head h2{font-size:20px}}
 .rank-ladder{display:grid;gap:0}.rank-step{display:grid;grid-template-columns:minmax(160px,1fr) 1.6fr;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #ffffff15}.rank-step:last-child{border-bottom:0}.rank-step strong{color:var(--accent)}.rank-step span{color:#d0d0d7}#app .career-link{display:inline-block;padding:12px 16px;background:#6d28d9;border-radius:9px;color:white;text-decoration:none;font-weight:750}#app .career-link:hover{filter:brightness(1.15)}.cert-role p:last-child{margin-bottom:0}@media(max-width:500px){.rank-step{grid-template-columns:1fr;gap:2px;padding:10px 0}.rank-step span{font-size:14px}}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#241b34;border:1px solid #725aa5;padding:18px;border-radius:14px;margin-bottom:18px}.notice strong{color:#c4b5fd;font-size:18px}.notice p{margin:3px 0 0;color:#d9d2e6}.notice button{flex-shrink:0}
+.metric-grid,.academy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.metric-card,.academy-card{border:1px solid #ffffff24;background:#11111670;border-radius:12px;padding:16px}
+.metric-card b{display:block;color:var(--accent,#c4b5fd);font-size:31px;line-height:1.15;margin-top:6px}
+.academy-card h3{margin-bottom:5px}.academy-card p{margin-bottom:5px}.academy-card ul{margin:10px 0 0;padding-left:22px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.field-grid label{display:block;font-weight:650}.field-grid input,.field-grid select,.field-grid textarea{display:block;width:100%;margin-top:5px;min-width:0}
+textarea{font:inherit;resize:vertical;color:inherit;background:#202026;border:1px solid #41414b;border-radius:9px;padding:12px;width:100%;min-height:85px}
+#app textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.table-scroll{overflow-x:auto}.table-scroll table{min-width:300px}
+.status-line{margin:12px 0;padding:10px 12px;border-radius:9px;background:#11111690;border:1px solid #ffffff18}
+.kpi-label{color:#c3c3cd;font-size:14px}.mini-quiz details{padding:13px}
+@media(max-width:600px){.notice{align-items:stretch;flex-direction:column}.notice button{width:100%}.field-grid,.academy-grid,.metric-grid{grid-template-columns:1fr}.actions>button{width:100%}.metric-card b{font-size:27px}}
+/* SRT Trainer: matches the purple Growth department while giving training its own clean dashboard. */
+.trainer-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,5vw,32px);background:linear-gradient(120deg,#2d2144,#17151e);border:1px solid #7057a5;border-radius:18px;margin:16px 0 18px;overflow:hidden}
+.trainer-kicker{font-size:13px;color:#c4b5fd;font-weight:750;letter-spacing:.07em;margin-bottom:8px}.trainer-hero h2{font-size:clamp(25px,4vw,36px);line-height:1.13;margin-bottom:12px;color:#faf7ff!important}.trainer-hero p:not(.trainer-kicker){max-width:590px;color:#e1d9f0}.trainer-hero-emblem{flex:none;font-weight:950;font-style:italic;font-size:clamp(48px,8vw,85px);line-height:.85;letter-spacing:-.08em;color:#c4b5fd;opacity:.8}.trainer-hero-emblem span{display:block;font-size:.19em;letter-spacing:.18em;margin-top:14px;text-align:center}
+.trainer-status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d8efdf}.trainer-status-dot{width:9px;height:9px;background:#34d399;border-radius:50%;flex-shrink:0}
+.trainer-nav{display:flex;gap:8px;padding:6px;background:#141219;border:1px solid #433954;border-radius:12px;margin-bottom:18px}.trainer-nav button{flex:1;padding:11px 10px;background:transparent!important;border-color:transparent!important;color:#d4cce0;font-size:15px}.trainer-nav button.trainer-active{background:#6d28d9!important;color:white!important}
+.trainer-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}.trainer-stat-grid>div{padding:16px;background:#191720;border:1px solid #423650;border-radius:12px}.trainer-stat-grid span{display:block;font-size:14px;color:#bcb5c8}.trainer-stat-grid strong{display:block;font-size:29px;line-height:1.2;color:#eee6ff}
+.trainer-section-title{margin-top:24px!important;margin-bottom:12px!important}.trainer-track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 22px}.trainer-track{padding:20px;border-radius:14px;background:linear-gradient(130deg,color-mix(in srgb,var(--track) 9%,#191920),#18171d);border:1px solid color-mix(in srgb,var(--track) 33%,#353039);border-top:3px solid var(--track);min-width:0}.trainer-track h3{color:var(--track)!important;font-size:21px;margin:10px 0 7px}.trainer-track p{color:#d6d1de;margin-bottom:18px}.trainer-track-head,.trainer-track-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.trainer-track-icon{font-size:26px}.trainer-track-count{font-size:14px;color:#c9c4d1}.trainer-track-bottom>span{font-size:14px;color:#c9c5d1}.trainer-track-bottom strong{display:block;color:#fff;font-size:16px}.trainer-track .trainer-start{background:color-mix(in srgb,var(--track) 16%,#14141a)!important;border-color:color-mix(in srgb,var(--track) 60%,#14141a)!important;color:#fff}
+#app .trainer-textbutton{display:block;padding:8px 0 0;background:transparent!important;border:0!important;color:#c4b5fd!important;font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.trainer-question{border:1px solid #524665;border-radius:16px;padding:clamp(16px,4vw,30px);background:#1b1822}.trainer-question-top,.trainer-progress-label,.trainer-history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.trainer-question-top>span{font-weight:750;color:var(--track)}.trainer-progress-label{margin-top:20px;font-size:14px;color:#cbc3d8}.trainer-progress{height:8px;border-radius:8px;background:#30283e;overflow:hidden;margin:8px 0 24px}.trainer-progress i{height:100%;display:block;background:var(--track);transition:width .25s}.trainer-question h2{color:#fff!important;font-size:clamp(21px,4vw,27px);line-height:1.35}.trainer-answers{display:grid;gap:10px;margin:20px 0}.trainer-answer{display:flex;align-items:center;gap:12px;text-align:left;padding:14px!important;background:#24202d!important;border-color:#514763!important;width:100%;min-height:58px}.trainer-answer span:nth-child(2){flex:1;min-width:0}.trainer-letter{flex:none;width:29px;height:29px;border-radius:7px;background:#352c45;display:grid;place-items:center;color:#d8c8ff}.trainer-answer.trainer-correct{background:#153d2c!important;border-color:#34d399!important;color:#dcfce7}.trainer-answer.trainer-incorrect{background:#471f2b!important;border-color:#fb7185!important;color:#ffe4e6}.trainer-answer:disabled{opacity:1!important}.trainer-answer:disabled:not(.trainer-correct):not(.trainer-incorrect){opacity:.55!important}
+.trainer-feedback{border:1px solid #8b5d24;background:#342817;padding:16px;border-radius:12px}.trainer-feedback.good{border-color:#2f805c;background:#152e23}.trainer-feedback h3{color:#f7cc7a!important;margin-bottom:4px}.trainer-feedback.good h3{color:#86efac!important}.trainer-feedback p{margin:0 0 12px}.trainer-feedback button{margin-top:2px}
+.trainer-result{text-align:center;border:1px solid #5b486b;border-radius:16px;background:linear-gradient(140deg,#282039,#19171e);padding:30px 18px}.trainer-score-ring{width:160px;height:160px;border-radius:50%;background:conic-gradient(#a78bfa var(--score),#3e344d 0);margin:0 auto 20px;padding:10px}.trainer-score-ring>div{height:100%;border-radius:50%;background:#201a2b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.trainer-score-ring strong{font-size:37px;line-height:1;color:#f6edff}.trainer-score-ring span{font-size:14px;color:#d7cde7}.trainer-result-actions{justify-content:center;margin-top:20px}.trainer-history-best{font-size:34px;color:var(--track);font-weight:800}
+.trainer-chat{border:1px solid #554568;border-radius:16px;background:#19171f;overflow:hidden}.trainer-chat-head{display:flex;align-items:center;gap:12px;padding:16px;background:#252031;border-bottom:1px solid #4c405b}.trainer-chat-head>div:nth-child(2){flex:1;min-width:0}.trainer-chat-head h2{font-size:20px;margin:0}.trainer-chat-head p{margin:0;font-size:14px;color:#cfc5e0}.trainer-chat-avatar{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:12px;background:#7135bc;color:#fff;font-weight:950;font-style:italic}.trainer-chat-messages{height:min(50vh,430px);min-height:260px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}.trainer-chat-message{max-width:88%;border-radius:13px;padding:12px 14px;background:#2a2435;border:1px solid #4b3e5b;overflow-wrap:anywhere}.trainer-chat-message p{white-space:pre-wrap;margin:4px 0 0}.trainer-chat-who{font-size:13px;color:#c5b6df;font-weight:750}.trainer-chat-message.is-user{align-self:flex-end;background:#39245f;border-color:#7a55bd}.trainer-chat-prompts{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}.trainer-chat-prompts button{font-size:13px;line-height:1.4;padding:8px 10px}.trainer-chat-form{display:flex;padding:12px 16px;gap:10px;border-top:1px solid #44394f;align-items:center}.trainer-chat-form input{flex:1;min-width:0;width:100%}.trainer-chat-note,.trainer-footnote{color:#aaa1b7;font-size:14px;margin:0;padding:0 16px 14px}.trainer-footnote{padding:10px 0 0}.trainer-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.trainer-hero-emblem{display:none}.trainer-track-grid{grid-template-columns:1fr}.trainer-nav button{font-size:13px;padding:10px 4px}.trainer-stat-grid{gap:7px}.trainer-stat-grid>div{padding:11px 8px}.trainer-stat-grid span{font-size:12px;line-height:1.3}.trainer-stat-grid strong{font-size:24px;margin-top:6px}.trainer-chat-message{max-width:94%}.trainer-chat-head{padding:12px}.trainer-chat-head p{font-size:12px}.trainer-chat-head button{font-size:13px;padding:8px}.trainer-chat-messages{padding:12px}.trainer-chat-form{padding:10px}.trainer-chat-form button{padding:10px}.trainer-answer{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.trainer-progress i{transition:none}}
+
+
+/* Personal progress */
+.my-progress{--my-line:#484055;--my-card:#1c1924;--my-muted:#bdb4cc;margin:12px 0 24px;font-size:16px}.my-progress h2,.my-progress h3{line-height:1.25}.my-overview{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin:8px 0 16px}.my-overview h2{font-size:clamp(24px,4vw,33px);margin:0 0 6px!important}.my-overview p{margin:0;color:#d1c8df;max-width:520px}.my-overview label{font-size:14px;color:#d6cde5;min-width:190px}.my-overview select{display:block;width:100%;margin-top:7px}.my-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.my-stat{padding:16px;background:var(--my-card);border:1px solid var(--my-line);border-radius:12px;min-width:0}.my-stat span,.my-track-metrics span{display:block;font-size:14px;color:var(--my-muted);line-height:1.3}.my-stat strong{display:block;font-size:clamp(26px,4vw,33px);line-height:1.15;margin:7px 0;color:#fff;letter-spacing:-.04em}.my-stat small{display:block;font-size:13px;color:#a59cb3}.my-recommend{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(115deg,#38254e,#211b2f);border:1px solid #7752a2;border-radius:15px;padding:22px;margin:18px 0 25px}.my-recommend h2{font-size:clamp(22px,3.5vw,27px);color:#fff!important;margin:0 0 7px!important}.my-recommend p{color:#e0d5ed;margin:0}.my-recommend button{flex-shrink:0}.my-next-label{font-size:14px;font-weight:750;color:#cbb1ff!important;margin:0 0 6px!important}.my-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.my-section-head h2{margin:0!important}.my-track-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.my-track{background:var(--my-card);border:1px solid var(--my-line);border-top:3px solid var(--track);border-radius:13px;padding:17px;min-width:0}.my-track-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}.my-track-head h3{margin:0 0 4px!important;font-size:19px;color:#fff!important}.my-track-head .muted{font-size:13px}.my-status{display:inline-block;border:1px solid #51445f;border-radius:7px;padding:4px 8px;background:#2e253b;color:#ebd9fa;font-size:12px;font-weight:700;white-space:normal}.my-status.my-good{color:#a7f3d0;background:#143b2b;border-color:#2b6f4e}.my-track-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 12px}.my-track-metrics strong{font-size:24px;display:block;color:#fff;line-height:1.15;margin-top:4px}.my-track-metrics span{font-size:13px}.my-track-progress{margin:10px 0 12px;color:#c4bad4;font-size:14px}.my-bar{height:7px;border-radius:20px;overflow:hidden;background:#372f43;margin-top:5px}.my-bar i{height:100%;display:block;background:var(--track)}.my-track>.muted{font-size:14px;margin:8px 0}.my-draft-note{font-weight:650;color:#d2baff;font-size:14px}.my-track-actions{gap:6px;margin-top:14px}.my-track-actions button{font-size:14px;padding:9px 11px}.my-subtle{background:transparent!important;border-color:#5e506e!important;color:#d9c9f0!important}.my-missed{margin-top:10px;padding:10px 12px;border:1px solid #50405e;border-radius:9px;background:#25202f;font-size:14px}.my-missed summary{cursor:pointer;color:#e2cdf8;font-weight:650}.my-missed ul{padding-left:21px;margin:8px 0}.my-missed li{margin:6px 0}.my-path{margin-top:22px}.my-rank{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.my-rank>div{border:1px solid #51445f;background:#282032;border-radius:9px;padding:12px}.my-rank small{font-size:13px;color:#d0c0e2;display:block;margin-bottom:5px}.my-rank strong{font-size:20px;color:#fff}.my-cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.my-cert{padding:13px;background:#22202a;border:1px solid var(--my-line);border-radius:10px}.my-cert h3{font-size:17px;color:#fff!important;margin:0 0 7px!important}.my-cert p{font-size:14px;margin:10px 0 0;color:#d4cbdc}.my-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:22px 0}.my-footer p{margin:0;max-width:65ch;font-size:13px}.my-footer button{font-size:14px}.my-progress button.primary{background:#6d28d9!important;color:white!important;border-color:#9b75e3!important}
+@media(max-width:760px){.my-stat-grid{grid-template-columns:1fr 1fr}.my-track-grid,.my-cert-grid{grid-template-columns:1fr}.my-overview label{width:100%}.my-recommend{align-items:flex-start;flex-direction:column;padding:17px}.my-recommend button{width:100%}.my-track{padding:14px}.my-track-actions{display:flex;flex-wrap:wrap}.my-track-actions button{width:auto;flex:1}.my-stat{padding:13px}.my-rank strong{font-size:18px}.my-footer button{width:100%}}
+
 </style><header><b>SRT <span class="muted">CENTRAL</span></b><button onclick="go('home')">Home</button></header><main id="app"></main><footer>SRT MOTORS · DISTRICT 99 © 2026<br>Official Employee Resource Center</footer><script>
-const app=document.querySelector('#app'), money=n=>'$'+Math.round(n).toLocaleString('en-US'), K=1000;const groups=[['Getting Started','#60a5fa','#152235',[['training','Mechanic Training','Your complete introduction to SRT'],['rules','Rules & Policies','Workplace standards'],['uniform','Uniform Guide','Clothing requirements and IDs']]],['Everyday Essentials','#34d399','#102c25',[['pricing','Pricing & Services','Official prices'],['catalogue','Vehicle Catalogue','Find vehicle categories'],['package','Package Calculator','Prices and panel deposits'],['individual','Individual Services','Build a custom quote'],['help','Mechanic Help Center','Quick answers while working']]],['Grow With SRT','#a78bfa','#251c38',[['career','Career Progression','Discover your next step'],['certifications','Certifications & Studio','Earn your certification and create official photos'],['recruiter','Recruiter Academy','Recruit and train employees'],['tow','Towing Department','Procedures and towing prices']]],['Our Community','#f5c76b','#302719',[['rewards','Rewards Hub','Recruitment rewards and recognition'],['events','Events & Activities','Beyond the shop'],['leadership','Leadership Directory','Find the right person']]]];
+const app=document.querySelector('#app'), money=n=>'$'+Math.round(n).toLocaleString('en-US'), K=1000;const groups=[['Getting Started','#60a5fa','#152235',[['training','Mechanic Training','Your complete introduction to SRT'],['rules','Rules & Policies','Workplace standards'],['uniform','Uniform Guide','Clothing requirements and IDs']]],['Everyday Essentials','#34d399','#102c25',[['pricing','Pricing & Services','Official prices'],['catalogue','Vehicle Catalogue','Find vehicle categories'],['package','Package Calculator','Prices and panel deposits'],['individual','Individual Services','Build a custom quote'],['help','Mechanic Help Center','Quick answers while working']]],['Grow With SRT','#a78bfa','#251c38',[['trainer','SRT AI Trainer','Practice scenarios, coach chat and progress'],['progress','My Progress','Resume learning, personal scores and next steps'],['career','Career Progression','Discover your next step'],['certifications','Certifications & Studio','Earn your certification and create official photos'],['recruiter','Recruiter Training','Recruit and train employees'],['management','Management Resources','Leadership duties, rules and copyable AFK log'],['tow','Towing Department','Procedures and towing prices']]],['Our Community','#f5c76b','#302719',[['rewards','Rewards Hub','Weekly recruitment rewards and recognition'],['influencer','Influencer Payouts','Weekly post rewards and bonuses'],['events','Events & Activities','Beyond the shop'],['leadership','Leadership Directory','Find the right person']]]];
 const logo=`<svg class="logo" viewBox="0 0 320 100"><defs><linearGradient id="silver" x2=".8" y2="1"><stop stop-color="#ff7777"/><stop offset=".45" stop-color="#ed252f"/><stop offset="1" stop-color="#a50918"/></linearGradient></defs><g transform="skewX(-12)"><text x="40" y="76" font-family="Arial" font-size="94" font-weight="900" letter-spacing="-6" fill="url(#silver)">SRT</text></g>${Array.from({length:15},(_,i)=>`<rect x="${218+i%5*16-Math.floor(i/5)*5}" y="${22+Math.floor(i/5)*16}" width="15" height="15" fill="${(i+Math.floor(i/5))%2?'#101014':['#ff454f','#f4f4f5','#d91e32'][Math.floor(i/5)]}"/>`).join('')}</svg>`;
-const links={studio:'https://jbknows123.github.io/srt-central/certification.html',catalogue:'https://jbknows123.github.io/srt-vehicle-pricing/',discord:'https://discord.gg/ZPQFA6RPeH',leaderboard:'https://jbknows123-srt-rewards-hub-app-gyjfsj.streamlit.app/',hall:'https://discord.gg/KXQfYQGP2y',handbook:'https://docs.google.com/document/d/1FXMrCOD54Jhv8d2VARd_Ogo36FC4x-mDKPAXMyA5HMI/edit?tab=t.0#heading=h.6vsyup45i7hx',events:'https://discord.gg/srp49zGVPJ',noodle:'https://discord.gg/cbrapCkerA',loa:'https://discord.gg/snGdUxvftV',support:'https://discord.gg/JAcfZXRCWw',promotion:'https://docs.google.com/document/d/1B0-MRAWKj3hLBQ7Cd-5BYjz4JiDI8eb3e_6vle5rMew/edit?tab=t.0#heading=h.t1g2nyemnsj0'};const link=(key,label)=>links[key]?`<a href="${links[key]}" target="_blank" rel="noopener">${label}</a>`:`<span class="muted">${label} — link pending</span>`;const panel=(title,body)=>`<section class="panel"><h2>${title}</h2>${body}</section>`;const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';const details=(title,body)=>`<details><summary>${title}</summary><p>${body}</p></details>`;const table=(heads,rows)=>`<table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
-function home(){app.innerHTML=`<div class="hero">${logo}<small>WELCOME TO SRT MOTORS</small><h1>Everything you need. All in one place.</h1><p class="muted">Your official employee resource center.</p><button class="primary" onclick="go('training')">Start Mechanic Training →</button></div><input id="search" placeholder="Search SRT Central…" oninput="tiles(this.value)"><div id="tiles"></div>${panel('Stay Connected','Official announcements, events and recognition live in Discord. '+link('discord','SRT Discord')+' · '+link('events','Announcements & Events'))}`;tiles('')}
+const links={studio:'https://jbknows123.github.io/srt-central/certification.html',catalogue:'https://jbknows123.github.io/srt-vehicle-pricing/',discord:'https://discord.gg/ZPQFA6RPeH',leaderboard:'https://jbknows123-srt-rewards-hub-app-gyjfsj.streamlit.app/',hall:'https://discord.gg/KXQfYQGP2y',handbook:'https://docs.google.com/document/d/1FXMrCOD54Jhv8d2VARd_Ogo36FC4x-mDKPAXMyA5HMI/edit?tab=t.0#heading=h.6vsyup45i7hx',events:'https://discord.gg/srp49zGVPJ',noodle:'https://discord.gg/cbrapCkerA',loa:'https://discord.gg/snGdUxvftV',support:'https://discord.gg/JAcfZXRCWw',promotion:'https://docs.google.com/document/d/1B0-MRAWKj3hLBQ7Cd-5BYjz4JiDI8eb3e_6vle5rMew/edit?tab=t.0#heading=h.t1g2nyemnsj0'};const link=(key,label)=>links[key]?`<a href="${links[key]}" target="_blank" rel="noopener">${label}</a>`:`<span class="muted">${label} — link pending</span>`;const panel=(title,body)=>`<section class="panel"><h2>${title}</h2>${body}</section>`;const list=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';const details=(title,body)=>`<details><summary>${title}</summary><p>${body}</p></details>`;const table=(heads,rows)=>`<div class="table-scroll"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;
+function home(){app.innerHTML=`<div class="hero">${logo}<small>WELCOME TO SRT MOTORS</small><h1>Everything you need. All in one place.</h1><p class="muted">Your official employee resource center.</p><div class="actions"><button class="primary" onclick="go('training')">Start Mechanic Training</button><button onclick="go('recruiter')">Recruiter Training</button><button onclick="go('trainer')">SRT AI Trainer</button></div></div><div class="notice"><div><strong>Your training, saved as you go</strong><p>Resume lessons, review missed questions and see your next step.</p></div><button onclick="go('progress')">My Progress</button></div><input id="search" placeholder="Search SRT Central…" oninput="tiles(this.value)"><div id="tiles"></div>${panel('Stay Connected','Official announcements, events and recognition live in Discord. '+link('discord','SRT Discord')+' · '+link('events','Announcements & Events'))}`;tiles('')}
 function tiles(q){document.querySelector('#tiles').innerHTML=groups.map(([n,c,b,items])=>{let a=items.filter(x=>x.join(' ').toLowerCase().includes(q.toLowerCase()));return a.length?`<h2 class="sectiontitle" style="--c:${c}">${n}</h2><div class="grid">${a.map(([id,t,d])=>`<button class="tile" style="--c:${c};--bg:${b}" onclick="go('${id}')"><strong>${t} ↗</strong><small>${d}</small></button>`).join('')}</div>`:''}).join('')||'<p>No matching resources.</p>'}
-const rules=[['General Employee Rules','Respect coworkers and customers. Join Discord. Never accept dirty money. Never wear SRT uniform or chain outside SRT.'],['Clock In & Clock Off','Clock in before working and clock off when finished or taking an extended break. Ask a recruiter to demonstrate the controls.'],['Shop & Customer Service','First come, first served. Do not go AFK in a bay. Keep unused bays available. Confirm payment before starting work. Use official pricing and panel deposits.'],['Radio & Communication','Keep radio communication professional, clear and respectful. Ask for help when needed.'],['Uniform & Appearance','Official SRT shirt or authorized jacket required. Jackets are Recruiter+ only. Other SRT clothing is optional. Closed shoes required. No helmets, full-face coverings or shorts exposing buttocks. Dress appropriately.'],['Inactivity & LOA','DP+ five days inactive may result in demotion. All staff ten days inactive may result in removal. Approved LOAs are honored.'],['Leaving SRT & Release Fee','Voluntary exit after more than one day in SRT AND over 50 city hours requires $500K to the panel. Fired staff are exempt.'],['Promotions & Demotions','Mechanic certification is based on independent demonstrated ability, not time served. Other rank changes require authorized approval. Deputy Managers and above must receive private feedback and a fair, documented chance to improve before demotion. No second demotion until seven full days have passed.']];
-const packages=[['All Legal',550,30],['Performance + Armor',350,25],['Performance, No Armor',250,20],['Standard Full',675,50],['Standard No Armor',575,40],['Standard Visuals',350,25],['Custom Full',800,65],['Custom No Armor',700,55],['Custom Visuals',475,40],['Heavy Full',900,75],['Heavy No Armor',800,65],['Heavy Visuals',575,50]];const services=[['Brakes',30],['Transmission',30],['Suspension',30],['Engine',50],['Turbo',50],['Armor',100],['Car repair',15],['Tire repair',10],['Tire sale',10],['Red repair kit',20]];const pricing=()=>panel('Packages','<p>All prices are in thousands (K).</p>'+[['⚙️ Performance Packages','Applies to all vehicle categories.','#e4e4e7','#202027',0],['🟢 STANDARD','0–20 visual mods','#34d399','#102c25',3],['🟡 CUSTOM','21–30 visual mods','#facc15','#302719',6],['🔴 HEAVY','31–38 visual mods','#f87171','#30191d',9]].map(([title,desc,color,bg,start])=>`<div style="background:${bg};border:1px solid ${color}55;border-radius:12px;padding:16px;margin:12px 0"><h3 style="color:${color}">${title}</h3><p>${desc}</p>${table(['Package','Customer pays','Panel cut'],packages.slice(start,start+3).map(([n,p,c],i)=>[start?['Full Upgrade','Full, No Armor','Visuals Only'][i]:n,'$'+p+'K','$'+c+'K']))}</div>`).join('')+'<h3>Important reminders</h3>'+list(['Use the vehicle catalogue to identify the category.','Deposit the required panel cut after completing the package.']))+panel('Individual services',table(['Service','Price'],services.map(([n,p])=>[n,money(p*K)]))+'<p>No panel cut on individual services, repairs or item sales.</p>');
+const rules=[['General Employee Rules','Respect coworkers and customers. Join Discord. Never accept dirty money. Never wear SRT uniform or chain outside SRT.'],['Clock In & Clock Off','Clock in before working and clock off when finished or taking an extended break. Ask a recruiter to demonstrate the controls.'],['Shop & Customer Service','First come, first served. Do not go AFK in a bay. Keep unused bays available. Confirm payment before starting work. Use official pricing and panel deposits.'],['Radio & Communication','Keep radio communication professional, clear and respectful. Ask for help when needed.'],['Uniform & Appearance','Official SRT shirt or authorized jacket required. Jackets are Recruiter+ only. Other SRT clothing is optional. Only 02 leadership may wear suits. Closed shoes required. No helmets, full-face coverings or shorts exposing buttocks. Dress appropriately.'],['Inactivity & LOA','Deputy Manager+ five days inactive may result in demotion. All staff ten days inactive may result in removal. Approved LOAs are honored.'],['Leaving SRT & Release Fee','Voluntary exit after more than one day in SRT AND over 50 city hours requires $500K to the panel. Fired staff are exempt.'],['Shop Coverage During Events','Deputy Managers, Managers, General Managers and 02 leadership must keep someone at the shop during events. Acknowledge new arrivals immediately and arrange a recruiter or manager to assist them.'],['Recruiter Authority','Recruiters cannot fire employees. For serious issues, collect a clip and escalate to a higher-up. Only process voluntary removals after confirming the employee requested removal, release fee eligibility and payment when required.'],['Promotions & Demotions','Mechanic certification is based on independent demonstrated ability, not time served. Other rank changes require authorized approval. Deputy Managers and above must receive private feedback and a fair, documented chance to improve before demotion. No second demotion until seven full days have passed.']];
+const packages=[['All Legal',550,30],['Performance + Armor',350,25],['Performance, No Armor',250,20],['Standard Full',675,50],['Standard No Armor',575,40],['Standard Visuals',350,25],['Custom Full',800,65],['Custom No Armor',700,55],['Custom Visuals',475,40],['Heavy Full',900,75],['Heavy No Armor',800,65],['Heavy Visuals',575,50]];const services=[['Brakes',30],['Transmission',30],['Suspension',30],['Engine',50],['Turbo',50],['Armor',100],['Car repair',15],['Tire repair',10],['Tire sale',10],['Red repair kit',20]];const pricing=()=>panel('Packages','<p>All prices are in thousands (K).</p>'+[['⚙️ Performance Packages','Applies to all vehicle categories.','#e4e4e7','#202027',0],['🟢 STANDARD','0–20 visual mods','#34d399','#102c25',3],['🟡 CUSTOM','21–30 visual mods','#facc15','#302719',6],['🔴 HEAVY','31–38 visual mods','#f87171','#30191d',9]].map(([title,desc,color,bg,start])=>`<div style="background:${bg};border:1px solid ${color}55;border-radius:12px;padding:16px;margin:12px 0"><h3 style="color:${color}">${title}</h3><p>${desc}</p>${table(['Package','Customer pays','Panel cut'],packages.slice(start,start+3).map(([n,p,c],i)=>[start?['Full Upgrade','Full, No Armor','Visuals Only'][i]:n,'$'+p+'K','$'+c+'K']))}</div>`).join('')+'<h3>Important reminders</h3>'+list(['Use the vehicle catalogue if the vehicle is listed. Otherwise count all available visual categories directly from the main menu, including paint colors, neons and headlights. Each category counts once. Do not open individual categories to count options.','Confirm the total price and payment before starting the service.','Visual modifications are not priced individually.','Deposit the required panel cut after completing the package.']))+panel('Individual services',table(['Service','Price'],services.map(([n,p])=>[n,money(p*K)]))+'<p>No panel cut on individual services, repairs or item sales.</p>');
 const uniform=()=>`<div class="row"><select id="gender" onchange="uniformUpdate()"><option>Men</option><option>Women</option></select><select id="rank" onchange="uniformUpdate()"><option>Apprentice / Mechanic</option><option>Recruiter+</option></select></div><div id="uniformout"></div>`;function uniformUpdate(){let w=document.querySelector('#gender').value==='Women',r=document.querySelector('#rank').selectedIndex;document.querySelector('#uniformout').innerHTML=panel('Required clothing',`<p>Official shirt ${w?'571 · 2nd':'529 · 3rd'} color arrow. ${r?`Authorized jacket: ${w?'576 zipped / 575 unzipped':'533 zipped / 534 unzipped'} may replace shirt.`:'Jackets are reserved for Recruiter+.'}</p><p>Closed shoes. Work-appropriate clothing. No helmets or full-face coverings.</p>`)+panel('Optional clothing',table(['Item','ID'],[['Pants',w?'212 / 211':'198 / 197'],['Chain',w?'273':'279'],['Sweater',w?'925':'279'],['Belt',w?'152':'182']]))}
-const slides=[['Welcome to SRT','Welcome to the family. Your recruiter will teach you everything you need to get started. Ask questions at any time; you do not need to memorize everything.'],['Employee Rules & Uniforms',rules.map(x=>details(...x)).join('')+'<p>Men: shirt 529 (3rd color), jackets 533/534. Women: shirt 571 (2nd color), jackets 576/575. Jackets are Recruiter+ only.</p>'],['Pricing & Services','<ul><li>Find the vehicle in the catalogue and match its picture.</li><li>Use the listed category or count visual mods if not listed.</li><li>Confirm pricing with the calculator.</li></ul><p><a href="https://jbknows123.github.io/srt-vehicle-pricing/" target="_blank" rel="noopener">Open SRT Vehicle Catalogue ↗</a></p><p><a href="#package">Package Calculator</a> · <a href="#individual">Individual Services Calculator</a></p>'+pricing()],['Inventory & Equipment','<ul><li>Yellow kits: Cost $15K; take 15 seconds; repair destroyed vehicles inside an SRT bay. Never sell.</li><li>Red kits: Take 20 seconds. These are the only repair kits we can sell to customers for $20K.</li><li>Both kits work on any vehicle.</li><li>Tires: $10K each to sell or repair.</li><li>Show inventory and equipment in-game.</li></ul><h3>Recommended Keybind Setup</h3><ul><li>Keybind 4: Tire Repair Kit.</li><li>Keybind 5: Vehicle Repair Kit.</li><li>Other unused keybinds are fine. Have the apprentice set up and test both.</li></ul>'],['Shop Tour','Show the entire property and demonstrate each location:<ul><li>Personal chest</li><li>ATM</li><li>Break room</li><li>AFK farm</li><li>Working bays</li><li>Second floor</li><li>Equipment room</li><li>Vehicle spawners</li><li>Helicopter working bay</li><li>Changing rooms</li></ul><h3>Shop reminders</h3><ul><li>Demonstrate clocking in and off.</li><li>First come, first served.</li><li>No AFK in working bays.</li><li>Never accept dirty money.</li><li>Keep radio communication professional.</li></ul>'],['Vehicle & Tire Repairs','<ul><li>Demonstrate vehicle and tire repairs in-game.</li><li>Vehicle repair: $15K.</li><li>Tire repair: $10K per tire.</li><li>Confirm payment before work.</li><li>Tire repair: Stand as close as possible to the damaged tire and press your assigned tire repair keybind.</li><li>Vehicle repair: Stand as close as possible to the hood or wherever the engine is located and press your assigned vehicle repair keybind.</li><li>Have the apprentice perform both repairs.</li></ul>'],['Practice Vehicle','<ul><li>Confirm the requested service and price.</li><li>Accept any payment method (Bank Send recommended).</li><li>Confirm payment before starting. No dirty money.</li><li>Complete the service and deposit the required panel cut, if applicable.</li><li>Have the apprentice perform the service while the recruiter guides them.</li><li>Let the apprentice navigate the menus and explain what they are doing.</li><li>Correct mistakes and provide support when needed.</li></ul>'],['First Real Customer','<ul><li>For the certification assessment, let the Apprentice lead while authorized management observes without coaching.</li><li>Greet the customer and confirm service and price.</li><li>Confirm payment before work (Bank Send recommended).</li><li>Complete a full upgrade, reviewing every available customization option, and deposit the applicable panel cut.</li><li>Thank the customer.</li></ul><table><tbody><tr><td><a href="#pricing" style="display:block;padding:10px">Pricing &amp; Services →</a></td></tr></tbody></table>'],['Training Complete','<div style="text-align:center">'+logo+'<h1>WELCOME TO THE FAMILY.</h1><h2>YOUR JOURNEY STARTS NOW</h2><p>Congratulations, Apprentice! Your team is here to support you.</p><p>Remember to clock off when finished working.</p><button class="primary" onclick="go(\'home\')">Explore SRT Central</button></div>']];let slide=0;function training(){app.innerHTML=`<button onclick="go('home')">← Home</button><div class="progress"><i style="width:${(slide+1)/9*100}%"></i></div><small>MECHANIC TRAINING · ${slide+1} / 9</small>${panel(slides[slide][0],slides[slide][1])}<div class="row"><button ${slide===0?'disabled':''} onclick="slide--;training()">Previous</button>${slide<8?'<button class="primary" onclick="slide++;training();if(slide===8)celebrate()">Next →</button>':''}</div>`;window.scrollTo(0,0)}function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<70;i++){let e=document.createElement('i');e.className='confetti';e.style.cssText=`left:${i%2?Math.random()*25:75+Math.random()*25}%;background:${['#fff','#bfc0c7','#e5c778'][i%3]};animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4500)}}
+const slides=[['Welcome to SRT','Welcome to the family. Your recruiter will teach you everything you need to get started. Ask questions at any time; you do not need to memorize everything.'],['Employee Rules & Uniforms',rules.map(x=>details(...x)).join('')+'<p>Men: shirt 529 (3rd color), jackets 533/534. Women: shirt 571 (2nd color), jackets 576/575. Jackets are Recruiter+ only.</p>'],['Pricing & Services','<ul><li>Find the vehicle in the catalogue and match its picture.</li><li>Use the listed category or count all available visual modification categories from the main menu if not listed. Paint colors, neons and headlights each count as one category. Do not open each category to count individual options.</li><li>Confirm pricing with the calculator.</li></ul><p><a href="https://jbknows123.github.io/srt-vehicle-pricing/" target="_blank" rel="noopener">Open SRT Vehicle Catalogue ↗</a></p><p><a href="#package">Package Calculator</a> · <a href="#individual">Individual Services Calculator</a></p>'+pricing()],['Inventory & Equipment','<ul><li>Yellow kits: Cost $15K; take 15 seconds; repair destroyed vehicles inside an SRT bay. Never sell.</li><li>Red kits: Take 20 seconds. These are the only repair kits we can sell to customers for $20K.</li><li>Both kits work on any vehicle.</li><li>Tires: $10K each to sell or repair.</li><li>Collect the tire and repair kit from the equipment room at the back right. Drag them into the hotbar on the left.</li></ul><h3>Recommended Keybind Setup</h3><ul><li>Keybind 4: Tire Repair Kit.</li><li>Keybind 5: Vehicle Repair Kit.</li><li>Other unused keybinds are fine. Have the apprentice set up and test both.</li></ul>'],['Shop Tour','Show the entire property and demonstrate each location:<ul><li>Personal chest</li><li>ATM</li><li>Break room</li><li>AFK farm</li><li>Working bays</li><li>Second floor</li><li>Equipment room</li><li>Vehicle spawners</li><li>Helicopter working bay</li><li>Changing rooms</li></ul><h3>Shop reminders</h3><ul><li>Demonstrate clocking in and off.</li><li>First come, first served.</li><li>No AFK in working bays.</li><li>Never accept dirty money.</li><li>Keep radio communication professional. If a radio is missing, press T, enter /kitfac, then O → Home → Radio.</li></ul>'],['Vehicle & Tire Repairs','<ul><li>Demonstrate vehicle and tire repairs in-game.</li><li>Vehicle repair: $15K.</li><li>Tire repair: $10K per tire.</li><li>Confirm payment before work.</li><li>Tire repair: Stand as close as possible to the damaged tire and press your assigned tire repair keybind.</li><li>Vehicle repair: Stand as close as possible to the hood or wherever the engine is located and press your assigned vehicle repair keybind.</li><li>Have the apprentice perform both repairs.</li></ul>'],['Practice Vehicle','<ul><li>Confirm the requested service and price.</li><li>Accept bank transfer, cash, contact transfer or invoice. Bank Send is recommended: Bank → Send → mechanic city ID → amount.</li><li>Confirm payment before starting. No dirty money.</li><li>Complete the service and deposit the required panel cut, if applicable: O → Organization → Bank → Deposit.</li><li>Have the apprentice perform the service while the recruiter guides them.</li><li>Let the apprentice navigate the menus and explain what they are doing.</li><li>Correct mistakes and provide support when needed.</li></ul>'],['First Real Customer','<ul><li>For the certification assessment, let the Apprentice lead while authorized management observes without coaching.</li><li>Greet the customer and confirm service and price.</li><li>Confirm payment before work (Bank Send recommended).</li><li>Complete a full upgrade, reviewing every available customization option, and deposit the applicable panel cut.</li><li>Thank the customer.</li></ul><table><tbody><tr><td><a href="#pricing" style="display:block;padding:10px">Pricing &amp; Services →</a></td></tr></tbody></table>'],['Training Complete','<div style="text-align:center">'+logo+'<h1>WELCOME TO THE FAMILY.</h1><h2>YOUR JOURNEY STARTS NOW</h2><p>Congratulations, Apprentice! Your team is here to support you.</p><p>Remember to clock off when finished working. When ready, speak to authorized management about your independent Mechanic assessment.</p><button class="primary" onclick="go(\'home\')">Explore SRT Central</button></div>']];let slide=0;function training(){const l=progressRead().lesson,n=slides.length;app.innerHTML=`<div class="actions"><button onclick="go('home')">← Home</button><button onclick="go('progress')">My Progress</button></div><div class="progress"><i style="width:${l.reviewed.length/n*100}%"></i></div><small>MECHANIC TRAINING · Lesson ${slide+1} / ${n} · ${l.reviewed.length} reviewed</small>${panel(slides[slide][0],slides[slide][1])}<div class="actions"><button ${slide===0?'disabled':''} onclick="trainingMove(-1)">Previous</button>${slide<n-1?'<button class="primary" onclick="trainingMove(1)">Next lesson</button>':l.complete?'<button class="primary" onclick="go(\'progress\')">View my progress</button>':'<button class="primary" onclick="finishMechanicLesson()">Mark training reviewed</button>'}<button onclick="go('progress')">Save &amp; exit</button>${l.complete?'<button onclick="reviewMechanicAgain()">Review from beginning</button>':''}</div><p class="muted">${personalStorageOK?'Your place is saved on this device.':'Browser storage is unavailable; your place is saved for this session only.'} Reviewing lessons does not grant certification.</p>`;window.scrollTo(0,0)}function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<70;i++){let e=document.createElement('i');e.className='confetti';e.style.cssText=`left:${i%2?Math.random()*25:75+Math.random()*25}%;background:${['#fff','#bfc0c7','#e5c778'][i%3]};animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4500)}}
 function calc(){let p=packages[+document.querySelector('#pkg').value];result(p[1]*K,p[2]*K,p[0])}function result(total,cut,label){document.querySelector('#result').innerHTML=`<small>CUSTOMER PAYS</small><div class="money">${money(total)}</div><p>Panel deposit: ${money(cut)}<br>Employee keeps: ${money(total-cut)}</p><button id="copy">Copy customer quote</button>`;document.querySelector('#copy').onclick=async()=>{let t=`SRT | ${label} | ${money(total)}`;try{await navigator.clipboard.writeText(t);document.querySelector('#copy').textContent='Copied!'}catch{prompt('Copy quote',t)}}}function individual(){let total=services.reduce((s,x,i)=>s+x[1]*K*Math.max(0,Math.floor(+document.querySelector('#q'+i).value||0)),0);result(total,0,'Individual services')}
-const tiers=[[10,3],[15,5],[20,7.5],[30,12],[40,18],[50,25]];function reward(){let n=+document.querySelector('#recruits').value,t=tiers.filter(x=>n>=x[0]).at(-1),next=tiers.find(x=>n<x[0]);document.querySelector('#rewardout').innerHTML=`<div class="money">${money((t?.[1]||0)*1000000)}</div><p>${n} successful recruits · ${next?`${next[0]-n} until next milestone`:'Maximum reward reached'}</p>`}
-const rankExpectations=[["Apprentice","Learn the job."],["Mechanic","Master the job."],["Recruiter","Grow the organization."],["Deputy Manager","Develop leadership abilities."],["Manager","Lead and manage the floor."],["General Manager","Develop and manage leaders."],["02","Represent ownership."],["01","Oversee upper management."],["Owner / 00","Direct the organization."]];
+const rankExpectations=[["Apprentice","Learn the job."],["Mechanic","Master the job."],["Recruiter","Grow the organization."],["Deputy Manager","Develop leadership abilities."],["Manager","Lead and manage the floor."],["General Manager","Develop and manage leaders."],["02","Represent ownership."],["01","Oversee upper management."],["CEO / 00","Direct the organization and develop its future leadership."]];
 
 const ranks=rankExpectations.slice().reverse();
 function career(){
 const handbook='<a class="career-link" href="'+links.promotion+'" target="_blank" rel="noopener noreferrer">Open Official Promotion Handbook ↗</a>';
-return panel('How to get promoted','<p>Promotions are earned through demonstrated ability, performance and consistency. The official handbook covers rank requirements, approvals, review windows and demotions.</p>'+handbook)+
+return panel('How to get promoted','<p>Promotions are earned through demonstrated ability, performance and consistency. Apprentices must independently demonstrate a complete customer transaction: pricing, confirming payment, performing upgrades, and depositing the panel cut. Recruiters must complete official recruiter training and demonstrate understanding. Managers+ and certified promoters may approve Recruiter promotions.</p><p>Leadership means setting an example, developing others and practicing skills that carry beyond SRT.</p>'+handbook)+
 panel('Rank ladder','<div class="rank-ladder">'+rankExpectations.map(([rank,purpose])=>'<div class="rank-step"><strong>'+rank+'</strong><span>'+purpose+'</span></div>').join('')+'</div>')+
 panel('Professional certifications','<p>Visit the Certifications page for the three official certification pathways and access to the Certification Studio.</p><button class="primary" onclick="go(\'certifications\')">View certifications</button>');
 }
 
-const academy=[['The Recruiter Role','Recruit responsibly, teach patiently and support employees after hiring.'],['Finding New Employees','Stand outside SRT, approach new players respectfully, including purple-clothed newcomers. Help with microphone setup when needed.'],['Before Hiring','Explain release fee, inactivity, Discord membership and SRT Central.'],['Conducting Mechanic Training','Use all nine slides. Demonstrate clocking in/off, uniform restrictions, repairs, practice vehicle and first real customer.'],['Teaching & Communication','Explain clearly, demonstrate first, encourage questions and give constructive feedback.'],['Accountability','Follow official prices and rules. Never skip important training or inflate recruitment numbers.'],['After Recruitment','Introduce coworkers and leadership, show the START HERE resources, help the new employee save the price list in their in-game phone Notes, then check in and offer support.']];const help=[["Starting and ending a shift", "<ul><li>Clock in before starting work.</li><li>Wear the correct SRT uniform.</li><li>Clock off when finished or taking an extended break.</li></ul>"], ["Customer service", "<ul><li>Greet customers professionally.</li><li>First come, first served.</li><li>Confirm the requested service and price.</li><li>Do not go AFK in a working bay.</li></ul>"], ["Payments", "<ul><li>Confirm the requested service and price.</li><li>Accept any payment method (Bank Send recommended).</li><li>Confirm payment before starting. Never accept dirty money.</li></ul>"], ["Vehicle & tire repairs", "<ol><li>Go to the equipment room at the back right of SRT.</li><li>Open the inventory and grab a tire and a repair kit.</li><li>Drag them into your hotbar on the far left of your screen. Recommended: <strong>4 for tires, 5 for vehicle repair kits.</strong> Other unused keybinds are fine.</li><li>Stand as close as possible to the damaged tire or the hood (wherever the engine is located).</li><li>Press the assigned number to repair.</li></ol><p>Vehicle repair: $15K. Tire repair: $10K per tire.</p>"], ["Tire repairs and sales", "Repair or sell tires for $10K each; no panel cut."], ["Repair kits", "<ul><li>Yellow kits: Cost $15K; take 15 seconds; repair destroyed vehicles inside an SRT bay. Never sell.</li><li>Red kits: Take 20 seconds. These are the only repair kits you can sell to customers for $20K.</li></ul>"], ["Vehicle categories", "<p><a href=\"https://jbknows123.github.io/srt-vehicle-pricing/\" target=\"_blank\" rel=\"noopener\">Open SRT Vehicle Catalogue ↗</a></p><ul><li>🟢 Standard: 0–20 visual mods.</li><li>🟡 Custom: 21–30 visual mods.</li><li>🔴 Heavy: 31–38 visual mods.</li><li>Find the vehicle in the catalogue and match its picture. If not listed, count all available visual modification categories directly from the main menu.</li><li>Do not open each individual category to count the mods.</li></ul>"], ["Panel deposits", "<p>Deposit the required panel cut after completing a package.</p><table><thead><tr><th>Full Upgrade</th><th>Panel Cut</th></tr></thead><tbody><tr><td>🟢 Standard</td><td>$50K</td></tr><tr><td>🟡 Custom</td><td>$65K</td></tr><tr><td>🔴 Heavy</td><td>$75K</td></tr></tbody></table><h3>How to deposit</h3><ol><li>Press <strong>O</strong> to open your Organization Menu.</li><li>Go to Bank.</li><li>Select Deposit.</li><li>Enter the required panel cut and confirm.</li></ol><p>Individual services, repairs and item sales do not require a panel deposit.</p><a href=\"#pricing\">View all Pricing &amp; Services ↗</a>"], ["Radio and assistance", "<p>Keep radio communication professional, clear and respectful. Ask for help when needed.</p><h3>Get a radio</h3><ol><li>Press <strong>T</strong> to open chat at the top left of your screen.</li><li>Type <code>/kitfac</code> and press Enter.</li></ol><h3>Method 1 — Organization Menu</h3><ol><li>Press O.</li><li>Select Home.</li><li>Click Radio on the right side of your screen.</li></ol><h3>Method 2 — Phone</h3><ol><li>Press K to open your phone.</li><li>Download and open the Radio app.</li><li>Enter frequency <strong>120</strong>.</li></ol><p><strong>SRT Radio Frequency: 120</strong></p>"], ["Uniform & equipment", "<ul><li>Wear the required SRT shirt or authorized jacket.</li><li>Jackets are reserved for Recruiter+.</li><li>Never wear your SRT uniform or chain outside SRT.</li><li>Keep repair kits and tires stocked.</li></ul>"]];function searchable(items){return `<input id="filter" placeholder="Search this section…" oninput="filterDetails(this.value)"><div id="topics">${items.map(x=>details(...x)).join('')}</div>`}function filterDetails(q){document.querySelectorAll('#topics details').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(q.toLowerCase()))}
+const academy=[
+['The Recruiter Role','Your job is to bring in new employees, train them correctly, and help them become active Mechanics. Take responsibility for their success.'],
+['First Contact','Approach new players respectfully, greet them, ask their name and city ID, and ask about previous experience. Explain what SRT is and what Mechanics do. Help with microphone setup if needed.'],
+['Before Hiring','Explain the release fee: $500K to the panel only when voluntary departure occurs after more than one day at SRT AND over 50 city hours. Fired employees are exempt. Explain inactivity, LOA, Discord and SRT Central.'],
+['Discord & Uniform','Invite the employee to Discord, verify the Apprentice role, and show New to SRT: welcome, role request, rules, uniforms, training checklist, SRT Central, and chain of command. Explain clothing and chain rules.'],
+['Tablet & Shop Tour','Show in-game organization/tablet tabs, the working bays, equipment room, vehicle spawners, changing rooms, and how to clock in and out. Help the Apprentice set up and test keybinds.'],
+['Conduct Mechanic Training','Use all nine Mechanic Training slides. Explain pricing and how to confirm payment, demonstrate repairs, complete a practice vehicle together and show the required panel cut. Let the Apprentice practice independently.'],
+['Teaching & Communication','Explain clearly, demonstrate first, encourage questions and provide constructive feedback. Help the employee save pricing in their in-game phone Notes.'],
+['After Recruitment','Introduce the employee to coworkers and leadership. Follow up to help them activate and become confident working independently. Check the in-game Activation tab and Recruiter Ranking to track real recruits and activations.'],
+['Recruiter Authority','Never fire an employee. Collect a clip and escalate serious incidents to leadership. Only process a voluntary removal after confirming the request and applicable release fee.']
+];const help=[["Starting and ending a shift", "<ul><li>Clock in before starting work.</li><li>Wear the correct SRT uniform.</li><li>Clock off when finished or taking an extended break.</li></ul>"], ["Customer service", "<ul><li>Greet customers professionally.</li><li>First come, first served.</li><li>Confirm the requested service and price.</li><li>Do not go AFK in a working bay.</li></ul>"], ["Payments", "<ul><li>Confirm the requested service and price.</li><li>Accept bank transfer, cash, contact transfer or invoice. Bank Send is recommended: Bank → Send → mechanic city ID → amount.</li><li>Confirm payment before starting. Never accept dirty money.</li></ul>"], ["Vehicle & tire repairs", "<ol><li>Go to the equipment room at the back right of SRT.</li><li>Open the inventory and grab a tire and a repair kit.</li><li>Drag them into your hotbar on the far left of your screen. Recommended: <strong>4 for tires, 5 for vehicle repair kits.</strong> Other unused keybinds are fine.</li><li>Stand as close as possible to the damaged tire or the hood (wherever the engine is located).</li><li>Press the assigned number to repair.</li></ol><p>Vehicle repair: $15K. Tire repair: $10K per tire.</p>"], ["Tire repairs and sales", "Repair or sell tires for $10K each; no panel cut."], ["Repair kits", "<ul><li>Yellow kits: Cost $15K; take 15 seconds; repair destroyed vehicles inside an SRT bay. Never sell.</li><li>Red kits: Take 20 seconds. These are the only repair kits you can sell to customers for $20K.</li></ul>"], ["Vehicle categories", "<p><a href=\"https://jbknows123.github.io/srt-vehicle-pricing/\" target=\"_blank\" rel=\"noopener\">Open SRT Vehicle Catalogue ↗</a></p><ul><li>🟢 Standard: 0–20 visual mods.</li><li>🟡 Custom: 21–30 visual mods.</li><li>🔴 Heavy: 31–38 visual mods.</li><li>Find the vehicle in the catalogue and match its picture. If not listed, count all available visual modification categories directly from the main menu.</li><li>Count colors, neons and headlights once each. Do not open individual categories to count their options. Visual modifications are not charged individually.</li></ul>"], ["Panel deposits", "<p>Deposit the required panel cut after completing a package.</p><table><thead><tr><th>Full Upgrade</th><th>Panel Cut</th></tr></thead><tbody><tr><td>🟢 Standard</td><td>$50K</td></tr><tr><td>🟡 Custom</td><td>$65K</td></tr><tr><td>🔴 Heavy</td><td>$75K</td></tr></tbody></table><h3>How to deposit</h3><ol><li>Press <strong>O</strong> to open your Organization Menu.</li><li>Go to Bank.</li><li>Select Deposit.</li><li>Enter the required panel cut and confirm.</li></ol><p>Individual services, repairs and item sales do not require a panel deposit.</p><a href=\"#pricing\">View all Pricing &amp; Services ↗</a>"], ["Radio and assistance", "<p>Keep radio communication professional, clear and respectful. Ask for help when needed.</p><h3>Get a radio</h3><ol><li>Press <strong>T</strong> to open chat at the top left of your screen.</li><li>Type <code>/kitfac</code> and press Enter.</li></ol><h3>Method 1 — Organization Menu</h3><ol><li>Press O.</li><li>Select Home.</li><li>Click Radio on the right side of your screen.</li></ol><h3>Method 2 — Phone</h3><ol><li>Press K to open your phone.</li><li>Download and open the Radio app.</li><li>Enter frequency <strong>120</strong>.</li></ol><p><strong>SRT Radio Frequency: 120</strong></p>"], ["Uniform & equipment", "<ul><li>Wear the required SRT shirt or authorized jacket.</li><li>Jackets are reserved for Recruiter+.</li><li>Never wear your SRT uniform or chain outside SRT.</li><li>Keep repair kits and tires stocked.</li></ul>"]];function searchable(items){return `<input id="filter" placeholder="Search this section…" oninput="filterDetails(this.value)"><div id="topics">${items.map(x=>details(...x)).join('')}</div>`}function filterDetails(q){document.querySelectorAll('#topics details').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(q.toLowerCase()))}
 
 function certifications(){
 const studioLink='<a class="cert-cta" href="'+links.studio+'" target="_blank" rel="noopener noreferrer">Open Certification Studio ↗</a>';
 const roles=[
-{title:'Certified Mechanic',color:'#ff6979',status:'Available',desc:'Earned by an Apprentice who has successfully demonstrated the required Mechanic skills. Management verifies readiness in the Certification Studio.'},
-{title:'Certified Recruiter',color:'#a5d6eb',status:'Available',desc:'Pass the official Recruiter Test or successfully complete the official Recruitment Class and demonstrate understanding. Authorized leadership approval is required.'},
+{title:'Certified Mechanic',color:'#ff6979',status:'Available',desc:'Earned by an Apprentice who independently demonstrates a full customer transaction: accurate pricing, verified payment, upgrades, and panel deposit. Management verifies readiness in the Certification Studio.'},
+{title:'Certified Recruiter',color:'#a5d6eb',status:'Available',desc:'Complete official recruiter training and demonstrate understanding (through the Recruiter Test or Recruitment Class). Authorized management approval is required; Managers+ and certified promoters can promote Recruiters.'},
 {title:'Certified Tow Operator',color:'#f5c76b',status:'Available',desc:'Successfully complete the official Tow Truck Class or receive approved tow operator training.'}
 ];
 return roles.map(({title,color,status,desc})=>'<section class="panel cert-role" style="--role:'+color+'"><div class="cert-role-head"><h2>'+title+'</h2><span class="cert-status">'+status+'</span></div><p>'+desc+'</p></section>').join('')+
@@ -68,7 +112,7 @@ panel('Management certification studio','<p>Confirm the employee has already met
 }
 
 
-function go(id){if(location.hash!=='#'+id)location.hash=id;else render(id)}window.addEventListener('hashchange',()=>render(location.hash.slice(1)));function render(id){const groupIndex=groups.findIndex(g=>g[3].some(x=>x[0]===id));if(groupIndex>=0)app.dataset.section=["blue","green","purple","gold"][groupIndex];else delete app.dataset.section;window.scrollTo(0,0);if(!id||id==='home'){home();return}if(id==='training'){slide=0;training();return}let name=groups.flatMap(g=>g[3]).find(x=>x[0]===id)?.[1];if(!name){home();return}let body='';switch(id){case'rules':body=searchable(rules);break;case'uniform':body=uniform();break;case'pricing':body=panel('SRT Vehicle Catalogue',link('catalogue','Open SRT Vehicle Catalogue ↗')+'<p>Find the vehicle and confirm its category.</p>')+pricing();break;case'catalogue':body=panel('Vehicle Catalogue',link('catalogue','Open existing vehicle catalogue')+'<p>Match the vehicle picture and category. If not listed, count visual mods: Standard 0–20, Custom 21–30, Heavy 31–38.</p><button onclick="go(\'package\')">Open package calculator</button>');break;case'package':body=panel('Choose a package',`<select id="pkg" onchange="calc()">${packages.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select><div id="result"></div><p class="muted">Confirm payment before work.</p>`);break;case'individual':body=panel('Build a quote',services.map(([n,p],i)=>`<div class="row" style="margin:8px 0"><label for="q${i}">${n} · ${money(p*K)}</label><input id="q${i}" type="number" min="0" step="1" value="0" oninput="individual()"></div>`).join('')+'<div id="result"></div>');break;case'help':body='<p class="muted">Quick answers. Less confusion. Better service.</p>'+searchable(help)+panel('Quick Access',`<div class="grid">${groups.flatMap(g=>g[3]).filter(x=>['pricing','catalogue','package','individual','uniform','rules'].includes(x[0])).map(([id,t,d])=>`<button class="tile" style="--c:var(--accent);--bg:var(--tint)" onclick="go('${id}')"><strong>${t} ↗</strong><small>${d}</small></button>`).join('')}</div>`);break;case'certifications':body=certifications();break;case'career':body=career();break;case'recruiter':body=academy.map(x=>details(...x)).join('')+panel('Resources',link('handbook','Recruiter Handbook')+'<p>Qualify through the official Recruiter Test or the Recruitment Class with demonstrated understanding, and receive authorized leadership approval.</p><button onclick="go(\'certifications\')">Recruiter certification</button> <button onclick="go(\'training\')">Launch Mechanic Training</button> <button onclick="go(\'rewards\')">Recruitment Rewards</button>');break;case'tow':body=panel('Towing department status','<p><strong>Tow Operator certifications are available.</strong> Only certified operators may take company tow vehicles.</p><button onclick="go(\'certifications\')">View Tow certification requirements</button>')+panel('Towing procedures',list(['Clock in and equip towing uniform.','Go on duty in Services app. Check requests in the app or press F1 to answer tickets.','Cancel requests after six minutes if there is no customer response.','Confirm location, requested service and price. Receive payment before service.','Complete tow, go off duty and clock off when finished.']))+panel('Towing uniform',table(['Item','ID'],[['Men hat','237'],['Women hat','231'],['Long jacket / shirt','533'],['Glasses','99'],['Backpack','122'],['Secondary','220']])+'<p>Backpack only while towing.</p>')+towPricing();break;case'rewards':body=panel('Monthly recruitment rewards',table(['Recruits','Total reward','Additional payout'],tiers.map((t,i)=>[t[0],money(t[1]*1e6),money((t[1]-(tiers[i-1]?.[1]||0))*1e6)]))+'<p>Resets on the first of each month at midnight Pacific. Highest milestone only, not stacked.</p><label for="recruits">Successful recruitments</label> <input id="recruits" type="range" min="0" max="60" value="20" oninput="reward()"><div id="rewardout"></div>'+list(['Completed mechanic training required.','No duplicate or returning employee recruitments.','Follow official recruitment procedures.'])+link('leaderboard','Recruitment leaderboard'))+panel('Weekly awards',list(['02 of the Week','Manager of the Week','Employee of the Week','Employee of the Week — Under 16','Recruiter of the Week','Most Cars of the Week','Most Improved','Best Teammate','Rookie of the Week']))+panel('Recognition','Good Noodle Program recognizes exceptional teamwork and behavior. Special competitions and giveaways are announced in Discord.<p>'+link('hall','Discord Hall of Fame')+'</p><p>'+link('noodle','Good Noodle Program')+'</p>');break;case'events':body=panel('Upcoming events','All official dates, times and locations are posted in Discord. '+link('events','Announcements & Events'))+panel('Community activities',list(['Car shows','Exclusive races','Car washes','Team nights','Convoys','Team challenges','Employee appreciation','Picture days','Family Night — proposed optional bonding activities']))+panel('Training & development',list(['Recruitment classes','Tow truck classes','Leadership workshops','Mechanic refresher classes','SRT meetings']));break;case'leadership':body=panel('Leadership positions',ranks.slice(0,7).map(x=>details(...x)).join(''))+panel('Who to contact',table(['Need help with','Contact'],[['Repairs or upgrades','Recruiter or experienced Mechanic'],['Pricing','Recruiter or DM'],['Customer issue','DM or Manager'],['Becoming a Recruiter','Recruiter or Management'],['LOA','Discord LOA channel'],['Management concerns','GM or 02'],['Sensitive complaint','Senior leadership or Owner'],['Feeling overwhelmed','Any trusted leader']]))+'<p>For serious or sensitive concerns, contact trusted senior leadership directly.</p>'+panel('Discord resources',link('loa','LOA requests')+'<p>'+link('support','Employee support')+'</p>');break}app.innerHTML=`<button onclick="go('home')">← Home</button><h1 style="margin-top:20px">${name}</h1>${body}`;if(id==='uniform')uniformUpdate();if(id==='package')calc();if(id==='individual')individual();if(id==='tow')towCalc();if(id==='rewards')reward()}
+function go(id){if(location.hash!=='#'+id)location.hash=id;else render(id)}window.addEventListener('hashchange',()=>render(location.hash.slice(1)));function render(id){if(id==='academy')id='recruiter';const groupIndex=groups.findIndex(g=>g[3].some(x=>x[0]===id));if(groupIndex>=0)app.dataset.section=["blue","green","purple","gold"][groupIndex];else delete app.dataset.section;window.scrollTo(0,0);if(!id||id==='home'){home();return}if(id==='training'){slide=progressRead().lesson.index;training();return}let name=groups.flatMap(g=>g[3]).find(x=>x[0]===id)?.[1];if(!name){home();return}let body='';switch(id){case'rules':body=searchable(rules);break;case'uniform':body=uniform();break;case'pricing':body=panel('SRT Vehicle Catalogue',link('catalogue','Open SRT Vehicle Catalogue ↗')+'<p>Find the vehicle and confirm its category.</p>')+pricing();break;case'catalogue':body=panel('Vehicle Catalogue',link('catalogue','Open existing vehicle catalogue')+'<p>Match the vehicle picture and category. If listed, use the catalogue price. Otherwise count each available visual category once from the main menu, including colors, neons and headlights. Standard 0–20, Custom 21–30, Heavy 31–38.</p><button onclick="go(\'package\')">Open package calculator</button>');break;case'package':body=panel('Choose a package',`<select id="pkg" onchange="calc()">${packages.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select><div id="result"></div><p class="muted">Confirm payment before work.</p>`);break;case'individual':body=panel('Build a quote',services.map(([n,p],i)=>`<div class="row" style="margin:8px 0"><label for="q${i}">${n} · ${money(p*K)}</label><input id="q${i}" type="number" min="0" step="1" value="0" oninput="individual()"></div>`).join('')+'<div id="result"></div>');break;case'help':body='<p class="muted">Quick answers. Less confusion. Better service.</p>'+searchable(help)+panel('Quick Access',`<div class="grid">${groups.flatMap(g=>g[3]).filter(x=>['pricing','catalogue','package','individual','uniform','rules'].includes(x[0])).map(([id,t,d])=>`<button class="tile" style="--c:var(--accent);--bg:var(--tint)" onclick="go('${id}')"><strong>${t} ↗</strong><small>${d}</small></button>`).join('')}</div>`);break;case'certifications':body=certifications();break;case'career':body=career();break;case'trainer':body=trainerPage();break;case'progress':body=progressDashboard();break;case'management':body=managementPage();break;case'influencer':body=influencerPage();break;case'recruiter':body=academy.map(x=>details(...x)).join('')+panel('Resources',link('handbook','Recruiter Handbook')+'<p>Complete official Recruiter training and demonstrate understanding, then receive approval from authorized management.</p><button onclick="go(\'certifications\')">Recruiter certification</button> <button onclick="go(\'training\')">Launch Mechanic Training</button> <button onclick="go(\'rewards\')">Recruitment Rewards</button>');break;case'tow':body=panel('Towing department status','<p><strong>Tow Operator certifications are available.</strong> Only certified operators may take company tow vehicles.</p><button onclick="go(\'certifications\')">View Tow certification requirements</button>')+panel('Towing procedures',list(['Clock in and equip towing uniform.','Go on duty in Services app. Check requests in the app or press F1 to answer tickets.','Cancel requests after six minutes if there is no customer response.','Confirm location, requested service and price. Receive payment before service.','Complete tow, go off duty and clock off when finished.']))+panel('Towing uniform',table(['Item','ID'],[['Men hat','237'],['Women hat','231'],['Long jacket / shirt','533'],['Glasses','99'],['Backpack','122'],['Secondary','220']])+'<p>Backpack only while towing.</p>')+towPricing();break;case'rewards':body=rewardsPage();break;case'events':body=holidayEvents()+panel('Event coverage','Leadership must keep the shop covered throughout events. Assign someone to greet new arrivals and assist customers while other employees attend. '+link('events','Announcements & Events'))+panel('Community activities',list(['Car shows','Exclusive races','Car washes','Team nights','Convoys','Team challenges','Employee appreciation','Picture days','Family Night — proposed optional bonding activities']))+panel('Training & development',list(['Recruitment classes','Tow truck classes','Leadership workshops','Mechanic refresher classes','SRT meetings']));break;case'leadership':body=panel('Leadership positions',ranks.slice(0,7).map(x=>details(...x)).join(''))+panel('Who to contact',table(['Need help with','Contact'],[['Repairs or upgrades','Recruiter or experienced Mechanic'],['Pricing','Recruiter or DM'],['Customer issue','DM or Manager'],['Becoming a Recruiter','Recruiter or Management'],['LOA','Discord LOA channel'],['Management concerns','GM or 02'],['Sensitive complaint','Senior leadership or CEO'],['Feeling overwhelmed','Any trusted leader']]))+'<p>For serious or sensitive concerns, contact trusted senior leadership directly.</p>'+panel('Discord resources',link('loa','LOA requests')+'<p>'+link('support','Employee support')+'</p>');break}if(['recruiter','management','tow'].includes(id))body+=resourceProgressCard(id);app.innerHTML=`<button onclick="go('home')">← Home</button><h1 style="margin-top:20px">${name}</h1>${body}`;if(id==='uniform')uniformUpdate();if(id==='package')calc();if(id==='individual')individual();if(id==='tow')towCalc();if(id==='trainer')trainerInit();if(id==='rewards')recruitmentCalc();if(id==='influencer')influencerCalc()}
 // Towing prices — temporary operations. Keep separate from regular shop pricing.
 const towRates=[
   ['nearest','Nearest car spawner',75000,'Temporary towing'],
@@ -114,6 +158,1274 @@ function towCalc(){
   document.querySelector('#result').innerHTML='<small>CUSTOMER PAYS</small><div class="money">'+money(total)+'</div>'+breakdown+'<p class="muted">No panel cut.</p><button id="copy">Copy customer quote</button>';
   document.querySelector('#copy').onclick=async()=>{const quote='SRT | '+label+' | '+money(total);try{await navigator.clipboard.writeText(quote);document.querySelector('#copy').textContent='Copied!'}catch{prompt('Copy quote',quote)}};
 }
+// SRT Central — December 23 update
+const nInput=(id)=>Math.max(0,Math.floor(Number(document.getElementById(id)?.value)||0));
+const pct=(a,b)=>b?100*a/b:0;
+const pctText=x=>x.toFixed(1)+'%';
+const metric=(label,value)=>'<div class="metric-card"><span class="kpi-label">'+label+'</span><b>'+value+'</b></div>';
+const field=(id,label,type='text',value='')=>'<label for="'+id+'">'+label+'<input id="'+id+'" type="'+type+'" '+(type==='number'?'min="0" step="1" ':'')+'value="'+value+'"></label>';
+const area=(id,label)=>'<label for="'+id+'">'+label+'<textarea id="'+id+'" rows="3"></textarea></label>';
+const optionField=(id,label,options)=>'<label for="'+id+'">'+label+'<select id="'+id+'">'+options.map(x=>'<option>'+x+'</option>').join('')+'</select></label>';
+const val=id=>document.getElementById(id)?.value.trim()||'';
+function copyText(button,text){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{button.textContent='Copied!'}).catch(()=>{prompt('Copy this text',text)})}else prompt('Copy this text',text)}
+function rewardsPage(){
+ return panel('Weekly recruitment competition',
+ '<p>Runs Monday through Sunday. Verified results are tracked in the in-game <strong>Activation tab → Recruiter Ranking</strong>.</p><div class="metric-grid">'+metric('Weekly SRT recruit goal','100')+metric('Minimum activation rate','60%')+metric('Target activation rate','70%+')+'</div>'+list(['First place: most verified activated recruits.','Second place: second-most verified activated recruits.','Lucky Recruiter Wheel: every recruiter with at least one verified activation qualifies.','Tiebreaker: higher activation percentage.','Weekly competition rewards unlock only when SRT reaches 100 recruits for the week. Confirm reward amounts and winners in Discord.','Complete training, follow the official recruiting process, and avoid duplicate or returning employee recruits.']))+
+ panel('Weekly goal calculator','<div class="field-grid">'+field('weekRecruits','Organization recruits','number','0')+field('weekActivated','Organization activated recruits','number','0')+'</div><button onclick="recruitmentCalc()">Check progress</button><div id="rewardout" aria-live="polite"></div><p class="muted">Enter verified panel totals. This calculator is not a live ranking.</p>')+
+ panel('Weekly awards',list(['02 of the Week','Manager of the Week','Employee of the Week','Employee of the Week — Under 16','Recruiter of the Week','Most Cars of the Week','Most Improved','Best Teammate','Rookie of the Week']))+
+ panel('Recognition','<p>Good Noodle Program recognizes exceptional teamwork and behavior. Special competitions and giveaways are announced in Discord.</p><p>'+link('hall','Discord Hall of Fame')+' · '+link('noodle','Good Noodle Program')+'</p><button onclick="go(\'influencer\')">Influencer payouts</button>');
+}
+function recruitmentCalc(){
+ const r=nInput('weekRecruits'),a=nInput('weekActivated'),el=document.getElementById('rewardout');if(!el)return;
+ if(a>r){el.innerHTML='<p>Enter activations no greater than recruits for this weekly cohort.</p>';return}
+ const rate=pct(a,r);
+ el.innerHTML='<div class="metric-grid">'+metric('Goal progress',r+' / 100')+metric('Activation rate',pctText(rate))+'</div><div class="progress"><i style="width:'+Math.min(100,r)+'%"></i></div><p><strong>'+(r>=100?'Weekly rewards goal reached':(100-r)+' more recruits needed to unlock rewards')+'</strong></p><p>'+(rate>=70?'Target of 70%+ reached.':rate>=60?'Minimum 60% reached; keep working toward 70%.':'Below the 60% minimum activation goal.')+'</p>';
+}
+function managementPage(){
+ return panel('Leadership responsibilities',
+ '<p>Lead by example. Help people improve and apply SRT standards consistently.</p>'+list(['02: oversee the floor, handle requests, review panels and check in with GMs, Managers and DMs. Update the CEO and 01. Address 10-day inactivity unless an approved LOA applies.','GM, Manager and DM: maintain shop coverage, support employees, perform daily check-ins and document verified concerns.','Attend weekly management meetings, know the latest SRT policies and use the correct channels for promotions, demotions, strikes and suspensions.','Maintain coverage during events. If no recruiter is available, acknowledge newcomers and arrange help.']))+
+ panel('AFK / Duty violation log','<p>Document verified facts and copy the completed log into the appropriate private Discord channel. The form does not retain employee data.</p><div class="field-grid">'+field('afkName','Employee')+field('afkID','City ID')+field('afkDate','Date and time','datetime-local')+field('afkDuration','AFK duration')+field('afkOffense','Offense number','number','1')+field('afkContact','Contact attempt')+field('afkAction','Action taken')+field('afkIssuer','Issued by')+field('afkEvidence','Evidence / clip link')+area('afkNotes','Notes')+'</div><button class="primary" onclick="copyAFK(this)">Copy violation log</button>')+
+ panel('Management resources','<div class="actions"><button onclick="go(\'certifications\')">Certification Studio</button><button onclick="go(\'rules\')">Rules &amp; Policies</button><button onclick="go(\'leadership\')">Leadership Directory</button><button onclick="go(\'career\')">Career progression</button></div><p style="margin-top:12px">'+link('promotion','Official promotion handbook')+' · '+link('loa','LOA requests')+'</p>');
+}
+function copyAFK(btn){
+ if(!val('afkName')||!val('afkID')||!val('afkIssuer')||!val('afkDate')){alert('Enter employee, city ID, date/time and issuing leader.');return}
+ const fields=[['Employee','afkName'],['City ID','afkID'],['Date & Time','afkDate'],['AFK Duration','afkDuration'],['Offense Number','afkOffense'],['Contact Attempt','afkContact'],['Action Taken','afkAction'],['Issued By','afkIssuer'],['Evidence','afkEvidence'],['Notes','afkNotes']];
+ copyText(btn,['SRT MOTORS — AFK / DUTY VIOLATION',...fields.map(([label,id])=>label+': '+(val(id)||'—'))].join('\n'));
+}
+const influencerTiers=[[1,4,500000],[5,7,1000000],[8,10,1500000],[11,14,2000000],[15,17,2500000],[18,21,3000000]];
+function influencerPage(){
+ return panel('Weekly influencer payouts','<p>Payday: Monday. Report qualifying promotional posts and event coverage for management verification.</p>'+table(['Posts','Base payout'],influencerTiers.map(([lo,hi,p])=>[lo+'–'+hi,money(p)])))+
+ panel('Additional bonuses',table(['Bonus','Payout'],[['Exceptional promotional video','$500K'],['SRT event coverage','$500K']]))+
+ panel('Estimate your payout','<div class="field-grid">'+field('infPosts','Approved posts','number','0')+field('infVideos','Exceptional promotional videos approved','number','0')+field('infEvents','SRT event coverage bonuses approved','number','0')+'</div><button onclick="influencerCalc()">Estimate payout</button><div id="influencerOut" aria-live="polite"></div><p class="muted">More than 21 posts, eligibility of posts across platforms, and bonuses must be confirmed by leadership. This is an estimate, not a verified payment.</p>');
+}
+function influencerCalc(){
+ const posts=nInput('infPosts'),videos=nInput('infVideos'),events=nInput('infEvents'),out=document.getElementById('influencerOut');if(!out)return;
+ const tier=influencerTiers.find(([lo,hi])=>posts>=lo&&posts<=hi),base=tier?.[2]||0,bonus=(videos+events)*500000;
+ out.innerHTML=posts>21?'<div class="status-line">No approved payout tier above 21 posts is listed. Ask leadership to confirm the base payout.</div><div class="metric-grid">'+metric('Approved bonus estimate',money(bonus))+'</div>':'<div class="metric-grid">'+metric('Base payout',money(base))+metric('Bonuses',money(bonus))+metric('Estimated total',money(base+bonus))+'</div>';
+}
+function holidayEvents(){
+ const past=new Date('2026-12-26T08:00:00Z')<=new Date();
+ return panel(past?'Christmas week recap':'Christmas week',
+ table(['Date','Event'],[['December 21','Ugly Sweater Challenge — winner: $5M'],['December 22','Duo Christmas Photo Challenge — winning duo: $10M ($5M each)'],['December 23','SRT Christmas party & family photo'],['December 24','No scheduled event'],['December 25','Christmas scavenger hunt / Catch Santa']])+'<p class="muted">Check Discord for final event details, times, prize collection and any schedule changes.</p>'+link('events','Announcements & Events'));
+}
+
+// SRT AI Trainer — browser-based practice and SRT reference coach.
+// No API key, paid service or external requests are required for this version.
+const trainerTracks=[
+ {id:'mechanic',name:'Mechanic',desc:'Pricing, payments, repairs, upgrades and certification.',icon:'⚙️',color:'#34d399',route:'training'},
+ {id:'recruiter',name:'Recruiter',desc:'Approaching new players, onboarding, training and activation.',icon:'👥',color:'#60a5fa',route:'recruiter'},
+ {id:'management',name:'Management',desc:'Leadership, shop coverage, coaching and accountability.',icon:'🛡️',color:'#a78bfa',route:'management'},
+ {id:'tow',name:'Tow Operator',desc:'Tickets, towing prices, roadside services and safety procedures.',icon:'🚚',color:'#f5c76b',route:'tow'}
+];
+// Each answer is grounded in SRT Central's current employee resources.
+const trainerBank={
+ "mechanic": [
+  [
+   "A customer requests a Custom Full upgrade. What do you quote?",
+   "$800K, including a $65K panel deposit",
+   [
+    "$675K, $50K panel",
+    "$800K, $55K panel",
+    "$900K, $75K panel"
+   ],
+   "Custom Full costs $800K. Deposit $65K after completing the service."
+  ],
+  [
+   "A vehicle has 25 visual modification categories and is not in the catalogue. Which category applies?",
+   "Custom",
+   [
+    "Standard",
+    "Heavy",
+    "Count every individual option instead"
+   ],
+   "Custom covers 21–30 categories. Count directly from the main menu, including paint colors, lights and neons."
+  ],
+  [
+   "A customer wants work started before paying. What should you do?",
+   "Confirm the payment before starting",
+   [
+    "Start and ask them to pay afterward",
+    "Accept dirty money to save time",
+    "Skip the price confirmation"
+   ],
+   "Confirm the requested service, total price and verified payment before work. Bank Send is recommended."
+  ],
+  [
+   "Which repair kit can be sold to a customer?",
+   "Red repair kit for $20K",
+   [
+    "Yellow repair kit for $15K",
+    "Either kit for $20K",
+    "Neither kit can ever be sold"
+   ],
+   "Only the red kit may be sold. The yellow kit repairs destroyed vehicles inside an SRT bay and must never be sold."
+  ],
+  [
+   "What does a regular in-shop car repair cost?",
+   "$15K",
+   [
+    "$10K",
+    "$20K",
+    "$30K"
+   ],
+   "Shop car repairs are $15K. Roadside towing-department repair rates are separate. No panel cut applies to regular individual services."
+  ],
+  [
+   "How much do two tire repairs cost?",
+   "$20K",
+   [
+    "$10K",
+    "$15K",
+    "$30K"
+   ],
+   "A tire repair is $10K per tire. Two cost $20K."
+  ],
+  [
+   "How do you count visual mods when the vehicle is not listed?",
+   "Count the available categories on the main menu once each",
+   [
+    "Open every category and count all choices",
+    "Ignore colors, lights and neons",
+    "Charge each visual item separately"
+   ],
+   "Count each available visual category once, including colors, headlights and neons. Do not open individual categories to count options."
+  ],
+  [
+   "What is the required panel cut for a Heavy Full upgrade?",
+   "$75K",
+   [
+    "$50K",
+    "$65K",
+    "$40K"
+   ],
+   "Heavy Full is $900K with a $75K panel deposit."
+  ],
+  [
+   "How do you deposit a panel cut?",
+   "Press O → Organization → Bank → Deposit",
+   [
+    "Hand it to the customer",
+    "Keep it until the end of the week",
+    "Press F1 and open towing tickets"
+   ],
+   "Deposit the required cut through your organization bank after completing the package."
+  ],
+  [
+   "When is an Apprentice ready for Mechanic certification?",
+   "After independently demonstrating a complete customer transaction",
+   [
+    "After one day, regardless of skills",
+    "Immediately after joining Discord",
+    "After watching training slides only"
+   ],
+   "Management must verify pricing, payment, the actual upgrades and panel deposit during an independent practical assessment."
+  ],
+  [
+   "A radio is missing. How can you get one?",
+   "Open chat with T, enter /kitfac, then O → Home → Radio",
+   [
+    "Ask a customer to buy you one",
+    "Use F1 to clock out",
+    "Join any random radio frequency"
+   ],
+   "Use /kitfac and access Radio through the organization menu. SRT radio frequency is 120."
+  ],
+  [
+   "What should you do when leaving your bay for an extended break?",
+   "Keep the bay available and clock off",
+   [
+    "Stay clocked in and AFK in the bay",
+    "Leave a car blocking the bay",
+    "Ask a customer to guard the bay"
+   ],
+   "Clocking in and out is mandatory, and employees must not go AFK in working bays."
+  ],
+  [
+   "A customer wants the Standard Full package without armor. What are the price and panel cut?",
+   "$575K; $40K",
+   [
+    "$675K; $50K",
+    "$700K; $55K",
+    "$350K; $25K"
+   ],
+   "For Standard Full without armor, collect $575K and deposit $40K."
+  ],
+  [
+   "A customer chooses Performance without Armor. What should you collect and deposit?",
+   "$250K; $20K",
+   [
+    "$350K; $25K",
+    "$550K; $30K",
+    "$250K; $50K"
+   ],
+   "The Performance No Armor package is $250K with a $20K panel cut."
+  ],
+  [
+   "A vehicle has exactly 30 visual modification categories. Which package category is it?",
+   "Custom",
+   [
+    "Standard",
+    "Heavy",
+    "Individual pricing"
+   ],
+   "Custom covers 21–30 categories; Heavy starts at 31."
+  ],
+  [
+   "A customer requests only visual upgrades on a Heavy vehicle. What is the quote and panel cut?",
+   "$575K; $50K",
+   [
+    "$900K; $75K",
+    "$475K; $40K",
+    "$350K; $25K"
+   ],
+   "Heavy Visuals costs $575K with a $50K panel cut."
+  ],
+  [
+   "A customer wants an engine, turbo and brakes upgrade individually. What is the total?",
+   "$130K",
+   [
+    "$100K",
+    "$110K",
+    "$150K"
+   ],
+   "Engine and turbo are $50K each; brakes are $30K."
+  ],
+  [
+   "The customer offers dirty money for an upgrade. What should you do?",
+   "Decline it and request an approved payment method",
+   [
+    "Accept it if they pay extra",
+    "Deposit the dirty money into the panel",
+    "Start the upgrade while they find funds"
+   ],
+   "Do not accept dirty money. Confirm an approved payment before beginning."
+  ],
+  [
+   "A customer shows a transfer receipt but you cannot see the money in your account. What should happen?",
+   "Verify the actual payment before starting",
+   [
+    "Start because a screenshot is enough",
+    "Charge the customer twice immediately",
+    "Finish the job and check later"
+   ],
+   "Confirm the payment has actually arrived before performing the service."
+  ],
+  [
+   "A customer asks you to price only their new headlights and neons individually. What do you explain?",
+   "Visual modifications are covered by visual packages, not individual prices",
+   [
+    "Charge $9K for each",
+    "Give all visual work away",
+    "Quote a repair kit for each category"
+   ],
+   "Headlights and neons count as visual categories. Visual upgrades are not sold as individual modifications."
+  ],
+  [
+   "An Apprentice cannot find repair kits or tires. Where should you show them?",
+   "The equipment room at the back right",
+   [
+    "The personal ATM",
+    "The vehicle spawner",
+    "The upstairs office"
+   ],
+   "Equipment comes from the equipment room; place needed items in the hotbar."
+  ],
+  [
+   "An Apprentice stands at the front bumper and cannot fix a damaged tire. What should you teach?",
+   "Stand close to the damaged tire and use the tire repair keybind",
+   [
+    "Use the vehicle repair keybind at the hood",
+    "Buy an armor upgrade first",
+    "Sell the customer a yellow kit"
+   ],
+   "Tire repair requires standing near the damaged tire and using the correct keybind."
+  ],
+  [
+   "A customer asks to buy a yellow repair kit. When is the yellow kit actually used?",
+   "To repair destroyed vehicles inside an SRT bay; it is not sold",
+   [
+    "It is the standard $20K kit for sale",
+    "It is the towing uniform item",
+    "It is used to upgrade armor"
+   ],
+   "The yellow kit is for in-bay destroyed vehicle repairs. Only the red kit is sold."
+  ],
+  [
+   "You finish a $550K All Legal package. Which action closes the transaction correctly?",
+   "Deposit $30K to the organization panel",
+   [
+    "$25K panel deposit and no other check",
+    "Deposit the entire $550K",
+    "Skip the panel deposit because it is a legal package"
+   ],
+   "All Legal is $550K with a required $30K panel cut."
+  ]
+ ],
+ "recruiter": [
+  [
+   "A new player approaches SRT and says they want to join. What is your first step?",
+   "Greet them, ask their name and city ID, and ask about experience",
+   [
+    "Immediately make them a Mechanic",
+    "Send them to Discord without speaking",
+    "Wait for someone else"
+   ],
+   "Welcome the player professionally, learn their experience and explain SRT."
+  ],
+  [
+   "A member has been at SRT for two days and has 60 city hours. They want to leave voluntarily. What is required?",
+   "$500K release fee to the panel",
+   [
+    "No fee because they are an Apprentice",
+    "$100K to the recruiter",
+    "A fee even if they were fired"
+   ],
+   "The voluntary release fee applies only if both conditions are met: more than one day in SRT and over 50 city hours. Fired members are exempt."
+  ],
+  [
+   "An employee has been at SRT for only one day and has 65 city hours. Does the release fee apply?",
+   "No, both conditions must be met",
+   [
+    "Yes, city hours alone are enough",
+    "Yes, all employees must pay",
+    "The recruiter decides the amount"
+   ],
+   "The employee must have more than one day at SRT AND over 50 city hours for the voluntary fee."
+  ],
+  [
+   "What should happen before an Apprentice works alone?",
+   "Complete training with pricing, payment, repairs and a guided practice vehicle",
+   [
+    "Only show the changing room",
+    "Skip practice when the shop is busy",
+    "Give them a full Mechanic certification immediately"
+   ],
+   "Guide the Apprentice through all training essentials and let them practice. Independent assessment is separate."
+  ],
+  [
+   "A recruiter is told to fire an employee after a serious incident. What should they do?",
+   "Collect evidence and escalate to higher leadership",
+   [
+    "Fire the employee themselves",
+    "Delete messages and ignore it",
+    "Demote and suspend them without approval"
+   ],
+   "Recruiters cannot fire employees. Escalate serious issues with evidence."
+  ],
+  [
+   "Where do recruiters check verified recruitment and activation numbers?",
+   "The in-game Activation tab and Recruiter Ranking",
+   [
+    "An unverified personal message",
+    "Only the old monthly spreadsheet",
+    "A guess based on people in the shop"
+   ],
+   "Use verified in-game stats to track real recruitment and activation."
+  ],
+  [
+   "Which person qualifies for the Lucky Recruiter Wheel?",
+   "A recruiter with at least one verified activation",
+   [
+    "Anyone wearing the recruiter uniform",
+    "Only first place",
+    "Only people with exactly 100 recruits"
+   ],
+   "At least one verified activation qualifies, subject to weekly SRT rewards unlocking when the organization reaches 100 recruits."
+  ],
+  [
+   "What is the current weekly SRT recruitment goal?",
+   "100 total recruits",
+   [
+    "40 total recruits",
+    "60 total recruits",
+    "10 recruits per organization"
+   ],
+   "SRT aims for 100 total recruits each week. Minimum activation goal is 60%, with a 70%+ target."
+  ],
+  [
+   "You have 10 recruits and 7 verified activations. What is your activation rate?",
+   "70%",
+   [
+    "30%",
+    "60%",
+    "100%"
+   ],
+   "Activation rate is verified activations divided by recruits, multiplied by 100."
+  ],
+  [
+   "A newly hired employee has not activated yet. What is the best next step?",
+   "Follow up, check what they need, and support their progress",
+   [
+    "Ignore them and recruit somebody else",
+    "Count them as activated anyway",
+    "Recommend immediate removal"
+   ],
+   "Quality recruitment includes follow-up and helping recruits become active employees."
+  ],
+  [
+   "What is required to become a Recruiter?",
+   "Complete official recruiter training, demonstrate understanding, and receive authorized approval",
+   [
+    "Just request the rank in chat",
+    "Only work on 100 cars",
+    "Promote yourself after one day"
+   ],
+   "Managers+ and certified promoters can approve Recruiter promotions after training and demonstrated understanding."
+  ],
+  [
+   "How should recruiters handle a voluntary removal request?",
+   "Confirm the employee requested removal and check release-fee eligibility and payment where required",
+   [
+    "Treat every request as a firing",
+    "Demand $500K from everyone",
+    "Process it without checking anything"
+   ],
+   "Recruiters can process voluntary removals only after confirming the request and applicable fee requirements."
+  ],
+  [
+   "A beginner says they have never been a mechanic. What is the best response?",
+   "Welcome them and offer training.",
+   [
+    "Tell them to return with experience.",
+    "Add them without explaining anything.",
+    "Require them to complete upgrades alone before welcoming them"
+   ],
+   "Prior experience is not required. A friendly first impression builds trust."
+  ],
+  [
+   "Someone does not understand the language you are using. What is the best approach?",
+   "Be patient, use simple language and seek help if available.",
+   [
+    "Make fun of their language skills.",
+    "Invite them without explaining the rules.",
+    "Reject them immediately because you cannot communicate"
+   ],
+   "The recruit must understand what they are joining; respectful communication comes first."
+  ],
+  [
+   "A recruit asks how much money they will earn. What should you say?",
+   "Explain the actual work and pricing without promising unverified earnings.",
+   [
+    "Guarantee a fixed salary you have not confirmed.",
+    "Tell them they will make millions immediately.",
+    "Describe only the highest possible payout and omit panel deposits"
+   ],
+   "Be honest. Explain how jobs and panel deposits work; never promise unsupported income."
+  ],
+  [
+   "A new player is still setting up keybinds when you approach.",
+   "Give them time, offer help and check back.",
+   [
+    "Rush them into training immediately.",
+    "Assume they are not interested and leave without a word.",
+    "Tell them that setting up keybinds is not allowed"
+   ],
+   "Patience lets beginners feel comfortable and makes onboarding more effective."
+  ],
+  [
+   "A recruit asks the same question three times during training.",
+   "Explain it differently and ask them to demonstrate.",
+   [
+    "Tell them they should already know.",
+    "Skip the topic to save time.",
+    "Assign a task before checking whether they understand"
+   ],
+   "Teach for understanding, not speed. Demonstration confirms learning."
+  ],
+  [
+   "What should happen before adding someone to SRT?",
+   "Explain the role, expectations, Discord and release fee.",
+   [
+    "Invite them first and explain rules later.",
+    "Only ask for their city ID.",
+    "Only assign the uniform and leave them alone"
+   ],
+   "A recruit should understand the commitment before joining."
+  ],
+  [
+   "An employee meets both release-fee conditions but is fired for misconduct.",
+   "They are exempt from the voluntary release fee.",
+   [
+    "Charge them $500K anyway.",
+    "Charge double because of misconduct.",
+    "Charge the fee if management is busy"
+   ],
+   "Fired employees are exempt from the release fee."
+  ],
+  [
+   "You recruited five people but only two activated. What is your rate?",
+   "40%; follow up and improve onboarding.",
+   [
+    "60%; no improvement needed.",
+    "100%; recruitment alone counts.",
+    "20%; measure only one of the activations"
+   ],
+   "Two divided by five is 40%, below the 60% minimum."
+  ],
+  [
+   "Two recruiters have the same activated count. Which tiebreaker applies?",
+   "Highest activation percentage.",
+   [
+    "Whoever has been in SRT longer.",
+    "Whoever was announced first.",
+    "Whoever has the most unactivated recruits"
+   ],
+   "Competition ties are resolved by activation percentage."
+  ],
+  [
+   "You are busy with a customer and a beginner is looking for recruitment.",
+   "Acknowledge them and find another available recruiter.",
+   [
+    "Ignore them until your shift ends.",
+    "Invite them without training.",
+    "Tell the beginner to wait without arranging help"
+   ],
+   "Good coordination keeps customer work and recruitment moving."
+  ],
+  [
+   "A mechanic is great with customers and enjoys teaching beginners.",
+   "Encourage recruiter training and share their potential with management.",
+   [
+    "Promote them without assessment.",
+    "Tell them to wait until a management role opens.",
+    "Tell them to stop helping other employees"
+   ],
+   "Identify promising candidates and develop their skills through training."
+  ],
+  [
+   "A new recruiter asks who can approve recruiter promotions.",
+   "Managers and above, or certified promoters.",
+   [
+    "Any mechanic who has trained someone.",
+    "Any recruiter automatically.",
+    "Any Apprentice who has been in SRT for a week"
+   ],
+   "Recruiter promotions require authorized approval."
+  ]
+ ],
+ "management": [
+  [
+   "A car show starts and the shop has no employees covering it. What do you do?",
+   "Arrange shop coverage and immediate newcomer assistance",
+   [
+    "Close the shop until the event ends",
+    "Tell new players to wait indefinitely",
+    "Assume someone else will handle it"
+   ],
+   "DMs, Managers, GMs and 02 leadership must keep someone at the shop during events."
+  ],
+  [
+   "A recruiter has low activation despite high recruitment. How do you respond?",
+   "Review their training and follow-up, coach privately and set a goal",
+   [
+    "Reward them based only on recruits",
+    "Publicly embarrass them",
+    "Immediately recommend demotion without feedback"
+   ],
+   "The goal is meaningful activation and growth. Provide practical support and documented feedback before recommending a rank change."
+  ],
+  [
+   "A Deputy Manager is having performance issues. What comes first?",
+   "Private feedback and a fair documented opportunity to improve",
+   [
+    "Public demotion without discussion",
+    "Immediate multiple demotions",
+    "Ignore the issue forever"
+   ],
+   "DM+ must receive private feedback and a fair documented chance to improve. No second demotion until seven full days have passed."
+  ],
+  [
+   "A Deputy Manager has been inactive for five days without an approved LOA. What policy may apply?",
+   "Demotion consideration",
+   [
+    "Automatic promotion",
+    "A mandatory release fee",
+    "No inactivity rule applies"
+   ],
+   "DM+ inactivity of five days may result in demotion. Check approved LOAs and follow authorized leadership procedures."
+  ],
+  [
+   "An employee has ten days of inactivity, but an approved LOA is recorded. What should happen?",
+   "Honor the approved LOA",
+   [
+    "Remove them regardless",
+    "Charge a release fee",
+    "Ignore the LOA system"
+   ],
+   "Approved LOAs are honored; they are exceptions to normal inactivity enforcement."
+  ],
+  [
+   "A recruiter brings in a new employee but they are struggling with onboarding. What is the next step?",
+   "Check in, demonstrate the process and help them improve",
+   [
+    "Ignore the employee after recruitment",
+    "Automatically promote the recruit",
+    "Only ask them to recruit more people"
+   ],
+   "Recruiters should train and support newcomers through the actual onboarding process."
+  ],
+  [
+   "A recruiter has 20 verified recruits and 12 activations. What is their activation rate?",
+   "60%",
+   [
+    "40%",
+    "70%",
+    "12%"
+   ],
+   "Activation rate is activations divided by recruits: 12 / 20 = 60%."
+  ],
+  [
+   "How is the weekly recruitment competition tracked?",
+   "Verified in-game Activation tab and Recruiter Ranking",
+   [
+    "Unverified Discord totals",
+    "A screenshot of chat messages only",
+    "Guesses from the team"
+   ],
+   "Use verified in-game panel results; rewards and the weekly competition follow official SRT rules."
+  ],
+  [
+   "What should a weekly recruiter review contain?",
+   "Verified recruits, activations, strengths, improvements, recommendation and next goals",
+   [
+    "Only a rank recommendation",
+    "Only a screenshot without context",
+    "Only a total team score"
+   ],
+   "Each recruiter deserves a fair individual review with verified data and support goals."
+  ],
+  [
+   "You observe an AFK on-duty violation. What should you do?",
+   "Document verified details, attempted contact, evidence and action under policy",
+   [
+    "Issue a random penalty without evidence",
+    "Share private employee details publicly",
+    "Discard the incident immediately"
+   ],
+   "Use the management violation log and official discipline process. Keep sensitive information within management."
+  ],
+  [
+   "What should 02 leadership do every day?",
+   "Oversee the floor, handle requests, check panels and follow up with managers",
+   [
+    "Only attend events",
+    "Leave all work to recruiters",
+    "Focus on their own cars only"
+   ],
+   "02 leadership sets the standard and stays accountable to 01 and the CEO."
+  ],
+  [
+   "A new employee is ready to become a Mechanic. What should management verify?",
+   "An independently completed full customer transaction",
+   [
+    "Only time spent online",
+    "Their clothing choice",
+    "How many people know them"
+   ],
+   "Verify the practical skills: pricing, payment, upgrades and the applicable panel deposit."
+  ],
+  [
+   "A recruiter consistently performs well but does not want management.",
+   "Support a specialist or mentoring path without adding a new in-game rank.",
+   [
+    "Force them to take a management role.",
+    "Treat their work as less valuable.",
+    "Stop recognizing their recruitment performance"
+   ],
+   "Professional growth can take several forms. Excellent recruiters are valuable even without management ranks."
+  ],
+  [
+   "A trainee can repeat the rules but cannot apply them in practice.",
+   "Coach them on realistic situations and reassess.",
+   [
+    "Certify them because they memorized the rules.",
+    "Tell them to figure it out without help.",
+    "Give them another written quiz instead of practical coaching"
+   ],
+   "Understanding and demonstrated ability matter more than memorization."
+  ],
+  [
+   "You helped an apprentice train, and another recruiter completed their assessment.",
+   "Give both people credit appropriately and let management verify the record.",
+   [
+    "Claim all credit as your own.",
+    "Refuse to support trainees you did not recruit.",
+    "Change the record to show only the highest-ranked employee"
+   ],
+   "Teamwork and accurate records build a stronger division."
+  ],
+  [
+   "SRT ends the week with 95 recruits. Do the weekly recruitment competition rewards unlock?",
+   "No; SRT must reach 100 recruits",
+   [
+    "Yes, if one recruiter gets 40",
+    "Yes, automatically every Sunday",
+    "Yes, if any recruit is active"
+   ],
+   "The organization-wide 100-recruit goal unlocks weekly competition rewards."
+  ],
+  [
+   "A coach is reviewing an assigned recruiter who has no activity this week. What is the best first step?",
+   "Check in privately, understand availability and set a clear next action",
+   [
+    "Immediately remove the employee",
+    "Ignore them until the next month",
+    "Publicly call them lazy"
+   ],
+   "Coaches should use individual checkups, verify circumstances and agree on actionable improvement."
+  ],
+  [
+   "Two managers give conflicting instructions during a shift. What should a Deputy Manager do?",
+   "Clarify the current rule with authorized leadership and communicate one consistent instruction",
+   [
+    "Tell employees to follow whichever they prefer",
+    "Create a new policy without approval",
+    "Argue on the shop radio"
+   ],
+   "Use the chain of command and set a consistent standard without public conflict."
+  ],
+  [
+   "A mechanic brings you a serious complaint about another employee. What is the professional response?",
+   "Listen, document the facts and evidence, and escalate sensitive matters appropriately",
+   [
+    "Announce the accusation publicly before verifying it",
+    "Promise an immediate demotion",
+    "Tell them complaints do not matter"
+   ],
+   "Professional handling means verifying facts, protecting sensitive concerns and involving appropriate leadership."
+  ],
+  [
+   "A Deputy Manager says an approved LOA should count against an employee’s inactivity record. What should you do?",
+   "Honor the approved LOA and verify the dates",
+   [
+    "Dismiss the approved LOA",
+    "Automatically issue a strike",
+    "Remove the employee without checking"
+   ],
+   "Approved LOA is an exception to inactivity sanctions."
+  ],
+  [
+   "A recruiter asks you to certify a mechanic just because their trainer quiz score is 100%. What should you say?",
+   "They still need the official independent practical assessment",
+   [
+    "A perfect quiz automatically certifies them",
+    "Certify anyone who opens the trainer",
+    "Skip the assessment if they have high rank friends"
+   ],
+   "Practice scores are preparation, not certification. Verify the independent customer transaction."
+  ],
+  [
+   "A manager wants to improve a team of recruiters over the next week. Which plan is useful?",
+   "Assign individual goals, check verified activity, coach problems and review results at week end",
+   [
+    "Only count messages sent in Discord",
+    "Assign identical penalties regardless of circumstances",
+    "Set a goal without any follow-up"
+   ],
+   "Weekly coaching should improve real recruitment and onboarding, using verified activity and individual feedback."
+  ],
+  [
+   "You notice a member using a suit despite not being an 02. What is the best response?",
+   "Explain the uniform rule and have them correct it",
+   [
+    "Give every rank permission to wear suits",
+    "Ignore all uniform rules",
+    "Promote them to 02 to fix the uniform"
+   ],
+   "Only 02 may wear suits under the current uniform rule. Handle corrections professionally."
+  ],
+  [
+   "You need to issue a formal employee action. What makes your log useful to the next manager?",
+   "Employee identity, verified facts, action, issuer and evidence",
+   [
+    "Only the employee nickname",
+    "Only an angry opinion",
+    "A blank note without a date"
+   ],
+   "Clear management logs support accountability and future review. Document what happened rather than relying on memory."
+  ]
+ ],
+ "tow": [
+  [
+   "A customer has not responded to a tow request for six minutes. What may you do?",
+   "Cancel the request",
+   [
+    "Add a no-show fee",
+    "Keep the ticket indefinitely",
+    "Complete the tow without speaking"
+   ],
+   "Cancel after six minutes with no customer response."
+  ],
+  [
+   "Where do Tow Operators see service requests?",
+   "Services app or F1 tickets",
+   [
+    "The personal chest only",
+    "The clothing store",
+    "The employee rewards calculator"
+   ],
+   "Go on duty in the Services app and respond to requests there or through F1."
+  ],
+  [
+   "What is the temporary price to take a vehicle to the nearest car spawner?",
+   "$75K",
+   [
+    "$125K",
+    "$300K",
+    "$50K"
+   ],
+   "Temporary towing to the nearest spawner is $75K."
+  ],
+  [
+   "What is the temporary price to tow to a car spawner within city limits?",
+   "$125K",
+   [
+    "$75K",
+    "$300K",
+    "$325K"
+   ],
+   "Temporary towing within city limits is $125K."
+  ],
+  [
+   "What is the temporary price to tow to a car spawner outside city limits?",
+   "$300K",
+   [
+    "$125K",
+    "$75K",
+    "$325K"
+   ],
+   "Temporary towing outside city limits is $300K."
+  ],
+  [
+   "A roadside customer requests a vehicle repair. What is the roadside rate?",
+   "$20K",
+   [
+    "$15K",
+    "$10K",
+    "$50K"
+   ],
+   "Roadside repairs are $20K. Regular in-shop car repairs remain $15K."
+  ],
+  [
+   "Two operators complete a boat service. How is the payment divided?",
+   "Split the total evenly between the two operators",
+   [
+    "One operator keeps all payment",
+    "Deposit half to the panel",
+    "Use an arbitrary split"
+   ],
+   "Boat and plane services require two operators, who split the payment evenly."
+  ],
+  [
+   "A boat or plane full upgrade requires two return miles. What is the total price?",
+   "$425K",
+   [
+    "$325K",
+    "$375K",
+    "$475K"
+   ],
+   "The base is $325K plus $50K per return mile. Two miles add $100K for a $425K total, split $212.5K each."
+  ],
+  [
+   "How much is a roadside tire repair?",
+   "$10K per tire",
+   [
+    "$15K per tire",
+    "$20K per tire",
+    "$30K per tire"
+   ],
+   "Roadside tire repair is $10K each."
+  ],
+  [
+   "Who may use company tow vehicles?",
+   "Certified Tow Operators",
+   [
+    "Any Apprentice immediately",
+    "Any customer",
+    "Employees who have not been trained"
+   ],
+   "Tow Operator certification requires the official class or approved training."
+  ],
+  [
+   "When should a Tow Operator receive payment?",
+   "After confirming location, service and price, before service",
+   [
+    "After towing regardless of agreement",
+    "Only if the customer volunteers",
+    "At the end of the week"
+   ],
+   "Confirm the requested service and rate, then receive verified payment before beginning."
+  ],
+  [
+   "What should you do after finishing towing for the day?",
+   "Go off duty in the Services app and clock off",
+   [
+    "Leave the app on duty overnight",
+    "Stay on duty while AFK",
+    "Leave a tow request unhandled"
+   ],
+   "Go off duty and clock off when your shift is complete."
+  ],
+  [
+   "Before accepting a tow ticket, what should you do at the start of your shift?",
+   "Clock in, equip the tow uniform and go on duty in Services",
+   [
+    "Take a truck and stay off duty",
+    "Accept tickets while clocked out",
+    "Wear a suit and ignore Services"
+   ],
+   "Tow operators clock in, equip the towing uniform and go on duty through the Services app."
+  ],
+  [
+   "A customer asks for a tow but has not said where their vehicle is. What comes before travel?",
+   "Confirm their location, destination, requested service and price",
+   [
+    "Choose any destination for them",
+    "Quote the highest rate without asking",
+    "Cancel immediately with no attempt to clarify"
+   ],
+   "Confirm the location, requested service and price before beginning and receive payment before service."
+  ],
+  [
+   "A customer needs a roadside vehicle repair and one tire repair. What total should you quote?",
+   "$30K",
+   [
+    "$25K",
+    "$20K",
+    "$15K"
+   ],
+   "A roadside vehicle repair is $20K and a tire repair is $10K."
+  ],
+  [
+   "A customer asks whether a roadside repair is the same price as an in-shop vehicle repair. What is correct?",
+   "Roadside is $20K; in-shop is $15K",
+   [
+    "Both are $15K",
+    "Both are $20K",
+    "Roadside is $75K; in-shop is $10K"
+   ],
+   "Roadside rates differ from regular in-shop repair rates."
+  ],
+  [
+   "Two operators complete a boat full upgrade with no return travel charge. How much does each receive?",
+   "$162,500",
+   [
+    "$325,000",
+    "$100,000",
+    "$175,000"
+   ],
+   "The base full upgrade is $325K, split evenly when two operators complete it."
+  ],
+  [
+   "A boat full upgrade requires three return miles. What is the total and each operator’s share?",
+   "$475K total; $237,500 each",
+   [
+    "$625K total; $312,500 each",
+    "$325K total; $162,500 each",
+    "$475K for each operator"
+   ],
+   "The base is $325K plus 3 × $50K for return travel. Split $475K evenly between two operators."
+  ],
+  [
+   "For a boat or plane full upgrade, which travel distance should be charged?",
+   "Only the drive back from the spawn location",
+   [
+    "The full round trip",
+    "Only the drive to the customer",
+    "All miles driven that day"
+   ],
+   "The special-service travel rate applies only to return travel from the spawn location."
+  ],
+  [
+   "A customer has still not responded after four minutes. What should you do?",
+   "Allow the six-minute response window and continue checking",
+   [
+    "Charge a cancellation fee",
+    "Cancel now under the six-minute rule",
+    "Tow their vehicle without confirming anything"
+   ],
+   "The ticket may be cancelled after six minutes without a response."
+  ],
+  [
+   "What is the roadside sale price of one repair kit and one tire?",
+   "$30K",
+   [
+    "$10K",
+    "$40K",
+    "$75K"
+   ],
+   "A roadside repair kit is $20K and one tire is $10K."
+  ],
+  [
+   "When is the towing backpack permitted?",
+   "While performing towing duties",
+   [
+    "On every SRT shift",
+    "Only while off duty",
+    "Only during management meetings"
+   ],
+   "The towing uniform guidance specifies backpack only while towing."
+  ],
+  [
+   "An employee wants to take a company tow truck but has not completed tow training. What is the correct next step?",
+   "Complete official Tow Truck Class or approved training and obtain certification",
+   [
+    "Take a truck for practice without approval",
+    "Use someone else’s certification",
+    "Pass a mechanic quiz and assume towing is authorized"
+   ],
+   "Company tow vehicles are for certified Tow Operators. Official tow training or approved instruction is required."
+  ],
+  [
+   "A customer asks for transport to a car spawner anywhere outside city limits. They assume the nearest-spawner rate applies. What do you clarify?",
+   "The temporary outside-city rate is $300K; confirm the destination first",
+   [
+    "$75K applies to every destination",
+    "$125K applies everywhere",
+    "The customer can choose any rate"
+   ],
+   "Temporary rates depend on the destination: nearest $75K, city $125K, outside city $300K."
+  ]
+ ]
+};
+const trainerStorageKey='srt-central-trainer-history-v2';
+let trainerState={tab:'home',track:null,questions:[],index:0,answers:[],selected:-1,retry:false,finished:false};
+let trainerChat=[];
+let volatileTrainerHistory=[];
+const escTrainer=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const trainerTrack=id=>trainerTracks.find(t=>t.id===id);
+const trainerShuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function trainerHistoryRead(){try{const raw=JSON.parse(localStorage.getItem(trainerStorageKey)||'[]');return Array.isArray(raw)?raw.filter(x=>x&&trainerTrack(x.track)&&Number.isFinite(x.correct)&&Number.isFinite(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total&&typeof x.date==='string').slice(0,80):[]}catch{return volatileTrainerHistory}}
+function trainerHistoryWrite(items){volatileTrainerHistory=items;try{localStorage.setItem(trainerStorageKey,JSON.stringify(items));return true}catch{return false}}
+function trainerPage(){
+ return '<section class="trainer-hero"><div><p class="trainer-kicker">SRT DEVELOPMENT</p><h2>Train. Practice. Improve.</h2><p>Practice realistic SRT situations, build confidence and ask the coach for answers from our current employee handbook.</p><div class="trainer-status"><span class="trainer-status-dot"></span> Free practice &amp; reference coach available</div></div><div class="trainer-hero-emblem" aria-hidden="true">SRT<span>TRAINER</span></div></section>'+
+ '<div class="trainer-nav" aria-label="Trainer sections"><button id="trTabHome" onclick="trainerTab(\'home\')">Practice</button><button id="trTabChat" onclick="trainerTab(\'chat\')">Coach Chat</button><button id="trTabHistory" onclick="trainerTab(\'history\')">My Progress</button></div><div id="trainerMain"></div><p class="trainer-footnote">Practice is not an official rank assessment. Management must still verify certification and promotions.</p>';
+}
+function trainerInit(){trainerRender()}
+function trainerTab(tab){if(!['home','chat','history'].includes(tab))return;trainerState.tab=tab;trainerRender()}
+function trainerRender(){
+ const root=document.getElementById('trainerMain');if(!root)return;
+ for(const [id,tab] of [['trTabHome','home'],['trTabChat','chat'],['trTabHistory','history']]){const btn=document.getElementById(id);if(btn){const active=trainerState.tab===tab;btn.classList.toggle('trainer-active',active);btn.setAttribute('aria-pressed',String(active))}}
+ if(trainerState.tab==='chat'){trainerRenderChat();return}
+ if(trainerState.tab==='history'){trainerRenderHistory();return}
+ if(trainerState.track&&trainerState.finished){trainerResults();return}
+ if(trainerState.track){trainerRenderQuestion();return}
+ const h=trainerHistoryRead(),total=h.length,correct=h.reduce((n,r)=>n+r.correct,0),attempts=h.reduce((n,r)=>n+r.total,0);
+ root.innerHTML='<div class="trainer-stat-grid"><div><span>Practice questions</span><strong>'+Object.values(trainerBank).flat().length+'</strong></div><div><span>Completed sessions</span><strong>'+total+'</strong></div><div><span>Overall accuracy</span><strong>'+(attempts?Math.round(100*correct/attempts)+'%':'—')+'</strong></div></div><h2 class="trainer-section-title">Choose your training</h2><div class="trainer-track-grid">'+trainerTracks.map(t=>{const scores=h.filter(r=>r.track===t.id&&!r.retry),best=scores.length?Math.max(...scores.map(r=>Math.round(100*r.correct/r.total)))+'%':'Not started',draft=progressDraft(t.id);return '<article class="trainer-track" style="--track:'+t.color+'"><div class="trainer-track-head"><span class="trainer-track-icon" aria-hidden="true">'+t.icon+'</span><span class="trainer-track-count">'+trainerBank[t.id].length+' scenarios</span></div><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="trainer-track-bottom"><span>Best: <strong>'+best+'</strong></span><button class="trainer-start" onclick="trainerStart(\''+t.id+'\')">'+(draft?'Resume practice':'Start practice')+'</button></div><button class="trainer-textbutton" onclick="go(\''+t.route+'\')">Review training material</button></article>'}).join('')+'</div>';
+}
+function trainerStart(id,only=null){
+ if(!trainerTrack(id))return false;
+ if(trainerState.track&&!trainerState.finished)progressSaveDraft();
+ const existing=progressDraft(id);
+ if(existing&&!only){trainerState=existing;progressSaveDraft();trainerRender();return true}
+ if(existing&&only&&!confirm('A '+trainerTrack(id).name+' quiz is paused. Replace that unfinished quiz with missed-question practice?'))return false;
+ const source=Array.isArray(only)&&only.length?[...new Set(only)]:trainerBank[id].map((_,i)=>i);
+ const questions=trainerShuffle(source).filter(i=>Number.isInteger(i)&&trainerBank[id][i]).map(i=>{const [prompt,correct,wrong,explanation]=trainerBank[id][i];return {bankIndex:i,prompt,correct,options:trainerShuffle([correct,...wrong]),explanation}});
+ if(!questions.length)return false;
+ trainerState={tab:'home',track:id,sessionId:progressSessionId(),questions,index:0,answers:[],selected:-1,retry:!!only,finished:false};
+ progressSaveDraft();trainerRender();return true;
+}
+function trainerBack(){if(trainerState.track&&!trainerState.finished)progressSaveDraft();trainerState={tab:'home',track:null,questions:[],index:0,answers:[],selected:-1,retry:false,finished:false};trainerRender()}
+function progressOpenTrainer(){trainerBack();go('trainer')}
+function trainerRenderQuestion(){
+ const el=document.getElementById('trainerMain'),s=trainerState,q=s.questions[s.index],t=trainerTrack(s.track);if(!el||!q||!t)return;
+ const answered=s.selected>=0,n=s.questions.length,ans=answered?s.answers.at(-1):null,correct=answered&&ans?.correct;
+ el.innerHTML='<section class="trainer-question" style="--track:'+t.color+'"><div class="trainer-question-top"><span>'+t.icon+' '+t.name+(s.retry?' · Review missed questions':'')+'</span><button onclick="trainerQuit()">Save &amp; exit</button></div><div class="trainer-progress-label"><span>Question '+(s.index+1)+' of '+n+'</span><span>'+s.answers.filter(x=>x.correct).length+' correct</span></div><div class="trainer-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+s.answers.length+'"><i style="width:'+100*s.answers.length/n+'%"></i></div><h2>'+escTrainer(q.prompt)+'</h2><div class="trainer-answers">'+q.options.map((o,i)=>'<button class="trainer-answer '+(answered?(o===q.correct?'trainer-correct':i===s.selected?'trainer-incorrect':''):'')+'" '+(answered?'disabled':'onclick="trainerAnswer('+i+')"')+'><span class="trainer-letter">'+String.fromCharCode(65+i)+'</span><span>'+escTrainer(o)+'</span>'+(answered&&o===q.correct?'<span aria-label="Correct answer">✓</span>':answered&&i===s.selected?'<span aria-label="Incorrect answer">×</span>':'')+'</button>').join('')+'</div>'+(answered?'<div class="trainer-feedback '+(correct?'good':'review')+'" aria-live="polite"><h3>'+(correct?'Correct!':'Let’s review this')+'</h3><p>'+escTrainer(q.explanation)+'</p><button class="primary" onclick="trainerNext()">'+(s.index===n-1?'View results':'Next question')+'</button></div>':'<p class="muted">Choose the best answer. Your coach will explain each one.</p>')+'</section>';
+}
+function trainerQuit(){trainerBack()}
+function trainerAnswer(i){
+ const s=trainerState,q=s.questions[s.index];if(!q||s.selected>=0||!Number.isInteger(i)||i<0||i>=q.options.length)return;
+ s.selected=i;s.answers.push({bankIndex:q.bankIndex,prompt:q.prompt,correct:q.options[i]===q.correct,chosen:q.options[i],right:q.correct,explanation:q.explanation});progressSaveDraft();trainerRenderQuestion();
+}
+function trainerNext(){
+ const s=trainerState;if(s.selected<0||s.finished)return;
+ if(s.index+1<s.questions.length){s.index++;s.selected=-1;progressSaveDraft();trainerRenderQuestion();return}
+ s.finished=true;const h=trainerHistoryRead();const result={track:s.track,sessionId:s.sessionId,correct:s.answers.filter(a=>a.correct).length,total:s.questions.length,date:new Date().toISOString(),retry:s.retry,sig:progressBankSig(s.track),responses:s.answers.map(a=>({index:a.bankIndex,correct:a.correct}))};s.persisted=trainerHistoryWrite([result,...h.filter(r=>r.sessionId!==s.sessionId)].slice(0,80));progressDeleteDraft(s.track,s.sessionId);trainerResults();
+}
+function trainerResults(){
+ const root=document.getElementById('trainerMain'),s=trainerState,t=trainerTrack(s.track);if(!root||!t)return;
+ const right=s.answers.filter(x=>x.correct).length,miss=s.answers.filter(x=>!x.correct),pct=Math.round(100*right/s.questions.length);
+ root.innerHTML='<section class="trainer-result"><div class="trainer-score-ring" style="--score:'+pct+'%"><div><strong>'+pct+'%</strong><span>'+right+'/'+s.questions.length+' correct</span></div></div><h2>'+t.name+' practice complete</h2><p>'+(pct===100?'Excellent work! You answered every scenario correctly.':pct>=75?'Good progress. Review your missed topics below.':'Keep practicing. Use the feedback below and ask your coach for help.')+'</p><p class="muted">'+(s.persisted?'Your result is saved on this device.':'Your result is stored for this session only; device storage is unavailable.')+' This is not certification.</p><div class="actions trainer-result-actions">'+(miss.length?'<button class="primary" onclick="trainerRetry()">Practice missed questions ('+miss.length+')</button>':'')+'<button onclick="trainerStart(\''+t.id+'\')">Start again</button><button onclick="trainerBack()">All training</button><button onclick="trainerTab(\'history\')">My progress</button></div></section>'+(miss.length?'<h2 class="trainer-section-title">Review your missed questions</h2>'+miss.map(m=>'<details class="trainer-review-detail"><summary>'+escTrainer(m.prompt)+'</summary><p><strong>Your answer:</strong> '+escTrainer(m.chosen)+'</p><p><strong>Correct answer:</strong> '+escTrainer(m.right)+'</p><p>'+escTrainer(m.explanation)+'</p></details>').join(''):'');
+}
+function trainerRetry(){const missed=trainerState.answers.filter(a=>!a.correct).map(a=>a.bankIndex);if(missed.length)trainerStart(trainerState.track,missed)}
+function trainerRenderHistory(){const root=document.getElementById('trainerMain');if(root)root.innerHTML=progressDashboard()}
+// Built-in reference coach: matches questions to approved SRT resources.
+// It deliberately does not invent an answer when the topic is not supported.
+const trainerTopics=[
+ {route:'rewards',keys:['activation','weekly goal','recruitment reward','lucky recruiter','wheel','leaderboard','100 recruits','weekly competition'],answer:'The weekly recruitment competition runs Monday–Sunday. SRT aims for 100 recruits; the minimum activation goal is 60%, with a 70%+ target. First and second place are based on verified activations; recruiters with at least one activation qualify for the Lucky Recruiter Wheel. Rewards unlock when SRT reaches 100 total recruits. Use the in-game Activation tab and Recruiter Ranking.'},
+ {route:'rules',keys:['release fee','leaving','leave srt','quit srt','voluntary exit','voluntary removal','500k','city hours','fired'],answer:'The $500K release fee is payable to the panel only for voluntary departure after more than one day in SRT AND over 50 city hours. Fired employees are exempt. Recruiters must confirm the voluntary request, eligibility and payment when required.'},
+ {route:'management',keys:['afk','strike','suspension','discipline','violation','demotion','inactivity','loa','inactive','shop coverage','car show'],answer:'Keep the shop covered during events, clock off for extended breaks and never AFK in a working bay. DM+ five-day inactivity may result in demotion; employee ten-day inactivity may result in removal, unless approved LOA applies. Document incidents and evidence; DM+ performance concerns require private feedback and a fair opportunity to improve before demotion. Use authorized management and current rules.'},
+ {route:'career',keys:['promotion','promote','become mechanic','mechanic certification','apprentice assessment','practical assessment','become recruiter','certification'],answer:'Apprentices must independently complete a full customer transaction: pricing, verified payment, upgrades, and correct panel deposit. Recruiters complete official training, demonstrate understanding and get authorized approval. Tow Operators complete the official class or approved training. Practice here does not replace certification.'},
+ {route:'recruiter',keys:['recruiter training','new player','new employee','recruit','recruiter','hire','onboarding','fire','firing'],answer:'Greet the new player, get their name and city ID, ask about experience, explain SRT, release fee and rules, invite them to Discord and show the New to SRT resources. Demonstrate uniform, clocking, pricing, payment, repairs and a practice vehicle, then follow up on activation. Recruiters cannot fire employees; escalate serious concerns with a clip.'},
+ {route:'tow',keys:['tow','towing','boat','plane','spawner','roadside','tow operator','ticket'],answer:()=> 'Temporary towing: '+towRates.filter(x=>x[3]==='Temporary towing').map(x=>x[1]+': '+money(x[2])).join('; ')+'. Roadside vehicle repair: $20K; tires and tire repairs: $10K each. Boats and planes: '+money(towSpecial.base)+' plus '+money(towSpecial.perMile)+' per return mile, split evenly between two operators. Use Services app or F1; cancel after six minutes with no response.'},
+ {route:'help',keys:['yellow kit','red kit','repair kit','tire','repair','destroyed','keybind','equipment room','hotbar'],answer:'In-shop vehicle repair is $15K; tire repair or sale is $10K each. Red kits sell for $20K; yellow kits must never be sold and repair destroyed vehicles inside an SRT bay. Collect equipment from the back-right equipment room. Suggested keybinds: tire on 4, vehicle repair on 5. Stand close to the damaged tire or engine and use the assigned keybind.'},
+ {route:'uniform',keys:['uniform','jacket','shirt','suit','shoes','clothes','clothing','chain'],answer:'Wear the official SRT shirt or authorized jacket, closed shoes and appropriate clothing. Jackets are Recruiter+ only, suits are reserved for 02 leadership, and helmets/full-face coverings are not permitted. Men: shirt 529 (third color); women: shirt 571 (second color). Use the Uniform Guide for IDs.'},
+ {route:'help',keys:['radio','frequency','kitfac','radio app','120'],answer:'SRT radio frequency is 120. If you are missing your radio, press T and enter /kitfac. Press O → Home → Radio. Alternatively, download the Radio app on your phone and enter 120. Keep radio communication professional.'},
+ {route:'help',keys:['bank send','payment','pay customer','deposit','panel cut','panel deposit','bank','dirty money','cash','invoice'],answer:'Confirm the requested service and price, then confirm payment before starting. Bank Send is recommended: Bank → Send → mechanic city ID → amount. Cash, contact transfer and invoice are accepted; never accept dirty money. Deposit package panel cuts via O → Organization → Bank → Deposit. Individual repairs and item sales have no panel cut.'},
+ {route:'pricing',keys:['visual mods','visual categories','visual modification','neons','headlights','vehicle category','count mods'],answer:'Use the listed vehicle catalogue category when available. Otherwise count the available visual modification categories on the main menu, including paint colors, headlights and neons once each. Standard: 0–20; Custom: 21–30; Heavy: 31–38. Do not count individual options or charge visual mods separately.'},
+ {route:'influencer',keys:['influencer','post payout','posts','exceptional promotional video','event coverage bonus'],answer:'Influencer payout is Monday. The current base tiers are 1–4 posts $500K, 5–7 $1M, 8–10 $1.5M, 11–14 $2M, 15–17 $2.5M, 18–21 $3M. Approved exceptional promotional video and SRT event coverage bonuses are $500K each. Confirm eligibility and totals with leadership.'},
+ {route:'rules',keys:['rules','clock in','clock out','clock off','first come'],answer:'Clock in before work and clock off when finished or taking an extended break. Customers are first come, first served. Never AFK in a working bay. Keep radio communication respectful, wear the required uniform and confirm payment before any service.'}
+];
+function trainerReference(question){
+ const q=question.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
+ if(/^(hi|hello|hey|yo|sup|good morning|good evening)[!. ]*$/.test(q))return {text:'Hey! Ask me about SRT pricing, repairs, recruiter training, management or towing. I’ll use the current SRT reference to help.',route:null};
+ if(/thank|thanks/.test(q)&&q.length<35)return {text:'You’re welcome. Keep practicing and ask whenever you need help.',route:null};
+ // Exact pricing queries are answered from the same arrays as the official calculators.
+ const type=['standard','custom','heavy'].find(x=>new RegExp('\\b'+x+'\\b').test(q));
+ if(type&&!/how (?:do|to)|count|categor|visual mod/.test(q)){
+   const sub=q.includes('no armor')||q.includes('without armor')?'no armor':q.includes('visual')?'visuals':q.includes('full')||/price|cost|how much|panel|charge/.test(q)?'full':'';
+   const rows=packages.filter(p=>p[0].toLowerCase().startsWith(type+' ')&&(!sub||p[0].toLowerCase().endsWith(sub)));
+   if(rows.length)return {text:rows.map(p=>p[0]+': '+money(p[1]*K)+' customer pays; '+money(p[2]*K)+' panel deposit; '+money((p[1]-p[2])*K)+' employee keeps.').join('\n'),route:'pricing'};
+ }
+ if(/all legal|performance/.test(q)){
+   let rows=packages.slice(0,3);
+   if(q.includes('all legal'))rows=rows.slice(0,1);else if(/no armor|without armor/.test(q))rows=rows.slice(2,3);else if(q.includes('with armor')||q.includes('+ armor'))rows=rows.slice(1,2);
+   return {text:rows.map(p=>p[0]+': '+money(p[1]*K)+'; panel deposit '+money(p[2]*K)+'.').join('\n'),route:'pricing'};
+ }
+ if(!/tow|roadside|boat|plane|yellow|red|repair kit/.test(q)&&/price|cost|charge|how much/.test(q)){
+   const match=services.filter(p=>q.includes(p[0].toLowerCase())||p[0]==='Transmission'&&/\btrans\b/.test(q)||p[0]==='Tire repair'&&/\btires?\b/.test(q));
+   if(match.length)return {text:match.map(p=>p[0]+': '+money(p[1]*K)+'.').join('\n')+' No panel cut on individual services.',route:'individual'};
+ }
+ // A specified tow service can be quoted without guessing its travel distance.
+ if(/tow|spawner|boat|plane|roadside/.test(q)){
+   if(/boat|plane/.test(q)){const miles=q.match(/(\d+(?:\.\d+)?)\s*(?:return\s*)?(?:miles?|mi)\b/);if(miles){const total=towSpecial.base+Math.round(Number(miles[1])*towSpecial.perMile);return {text:'For '+miles[1]+' return mile(s), total price: '+money(total)+'. Split evenly between two operators: '+money(total/2)+' each. Only return travel is counted.',route:'tow'}}return {text:'Boat/plane full upgrade: '+money(towSpecial.base)+' + '+money(towSpecial.perMile)+' per return mile. Two operators split the total evenly. How many return miles?',route:'tow'}}
+   let selected=/nearest/.test(q)?'nearest':/outside|anywhere on (?:the )?map/.test(q)?'outside':/city limits|within city/.test(q)?'city':null;
+   if(selected){const row=towRates.find(x=>x[0]===selected);return {text:row[1]+': '+money(row[2])+'. Confirm the location, total and payment before starting.',route:'tow'}}
+ }
+ const scores=trainerTopics.map(t=>({t,score:t.keys.reduce((n,k)=>n+(q.includes(k)?k.includes(' ')?4:1:0),0)})).filter(x=>x.score).sort((a,b)=>b.score-a.score);
+ if(scores.length){const t=scores[0].t;return {text:typeof t.answer==='function'?t.answer():t.answer,route:t.route}}
+ if(/price|cost|quote|package|upgrade|panel/.test(q))return {text:'Which service or package do you need? For example: Custom Full, Standard No Armor, Heavy Visuals, All Legal, a tire repair or a towing service. The Pricing & Services page has all verified rates.',route:'pricing'};
+ return {text:'I don’t have a reliable SRT reference answer for that question. Try asking about a specific price, policy, training step, certification, recruitment goal or towing service. For anything uncertain or new, contact your recruiter or management.',route:'leadership'};
+}
+const trainerPrompts=['How much is Custom Full?','How do I deposit the panel cut?','How do I recruit a new player?','What is the weekly activation goal?','How do I get promoted to Mechanic?','How much is a tow to the nearest spawner?'];
+function trainerRenderChat(){
+ const root=document.getElementById('trainerMain');if(!root)return;
+ root.innerHTML='<section class="trainer-chat"><div class="trainer-chat-head"><div class="trainer-chat-avatar" aria-hidden="true">SRT</div><div><h2>SRT Coach</h2><p>Reference chat · free, built into SRT Central</p></div>'+(trainerChat.length?'<button onclick="trainerResetChat()">Reset</button>':'')+'</div><div id="trainerChatMessages" class="trainer-chat-messages" aria-live="polite"></div><div class="trainer-chat-prompts">'+trainerPrompts.map((q,i)=>'<button onclick="trainerQuick('+i+')">'+escTrainer(q)+'</button>').join('')+'</div><form id="trainerChatForm" class="trainer-chat-form" onsubmit="trainerChatSubmit(event)"><label class="trainer-sr-only" for="trainerChatInput">Ask the SRT coach</label><input id="trainerChatInput" maxlength="500" autocomplete="off" placeholder="Ask about SRT training or pricing…" required><button type="submit" class="primary">Send</button></form><p class="trainer-chat-note">This version uses built-in SRT reference answers, not live generative AI. No messages are sent to an AI service or saved to a server.</p></section>';
+ trainerDrawMessages();
+}
+function trainerDrawMessages(){
+ const el=document.getElementById('trainerChatMessages');if(!el)return;
+ const messages=trainerChat.length?trainerChat:[{who:'coach',text:'Welcome to the SRT Trainer. Ask a question or pick one below. I’ll help you practice and point you toward the relevant SRT resource.',route:null}];
+ el.innerHTML=messages.map(m=>'<div class="trainer-chat-message '+(m.who==='user'?'is-user':'is-coach')+'"><span class="trainer-chat-who">'+(m.who==='user'?'You':'SRT Coach')+'</span><p>'+escTrainer(m.text)+'</p>'+(m.route&&groups.flatMap(g=>g[3]).some(x=>x[0]===m.route)?'<button class="trainer-textbutton" onclick="go(\''+m.route+'\')">Open '+escTrainer(groups.flatMap(g=>g[3]).find(x=>x[0]===m.route)[1])+'</button>':'')+'</div>').join('');
+ el.scrollTop=el.scrollHeight;
+}
+function trainerChatSend(question){const q=String(question||'').trim().slice(0,500);if(!q)return;const reply=trainerReference(q);trainerChat.push({who:'user',text:q},{who:'coach',text:reply.text,route:reply.route});trainerChat=trainerChat.slice(-40);trainerDrawMessages()}
+function trainerChatSubmit(e){e.preventDefault();const input=document.getElementById('trainerChatInput');if(!input)return;trainerChatSend(input.value);input.value='';input.focus()}
+function trainerQuick(i){if(trainerPrompts[i])trainerChatSend(trainerPrompts[i])}
+function trainerResetChat(){trainerChat=[];trainerRenderChat()}
+
+// Employee-owned progress. No account or shared employee records.
+const personalKey='srt-central-personal-progress-v1';
+let personalMemory=null,personalStorageOK=true;
+const personalEmpty=()=>({role:'',lesson:{index:0,reviewed:[],complete:false},reviewed:{},drafts:{}});
+function progressRead(){
+ let p;
+ try{if(!personalStorageOK&&personalMemory)throw Error('session-only');const text=localStorage.getItem(personalKey);p=text?JSON.parse(text):personalMemory||personalEmpty();personalStorageOK=true}catch{p=personalMemory||personalEmpty();personalStorageOK=false}
+ if(!p||typeof p!=='object'||Array.isArray(p))p=personalEmpty();
+ const l=p.lesson||{},n=slides.length;
+ const reviewed=Array.isArray(l.reviewed)?[...new Set(l.reviewed.filter(x=>Number.isInteger(x)&&x>=0&&x<n))]:[];
+ const role=rankExpectations.some(x=>x[0]===p.role)?p.role:'';
+ const lesson={index:Number.isInteger(l.index)&&l.index>=0&&l.index<n?l.index:0,reviewed,complete:l.complete===true&&reviewed.length===n};
+ const resources={};for(const id of ['recruiter','management','tow'])if(p.reviewed?.[id]===true)resources[id]=true;
+ return {role,lesson,reviewed:resources,drafts:p.drafts&&typeof p.drafts==='object'&&!Array.isArray(p.drafts)?p.drafts:{}};
+}
+function progressWrite(p){personalMemory=p;try{localStorage.setItem(personalKey,JSON.stringify(p));personalStorageOK=true;return true}catch{personalStorageOK=false;return false}}
+function progressUpdate(fn){const p=progressRead();fn(p);progressWrite(p);return p}
+function trainingMove(delta){
+ const p=progressUpdate(p=>{if(delta>0&&!p.lesson.reviewed.includes(slide))p.lesson.reviewed.push(slide);p.lesson.index=Math.max(0,Math.min(slides.length-1,slide+delta))});
+ slide=p.lesson.index;training();
+}
+function finishMechanicLesson(){
+ const p=progressUpdate(p=>{if(!p.lesson.reviewed.includes(slide))p.lesson.reviewed.push(slide);p.lesson.complete=p.lesson.reviewed.length===slides.length;p.lesson.index=slide});
+ if(!p.lesson.complete){alert('Review all mechanic lessons before marking training complete.');return}
+ celebrate();go('progress');
+}
+function reviewMechanicAgain(){slide=0;progressUpdate(p=>{p.lesson.index=0});if(location.hash==='#training')training();else go('training')}
+function progressResource(id){if(!['recruiter','management','tow'].includes(id))return;progressUpdate(p=>{p.reviewed[id]=true});render(id)}
+function resourceProgressCard(id){
+ const p=progressRead(),done=p.reviewed[id];
+ return '<section class="panel"><h2>Training progress</h2><p class="muted">'+(done?'Marked reviewed on this device. This does not certify you or change your rank.':'After you have read and understood the material, mark it reviewed to remember your progress.')+'</p><div class="actions">'+(done?'':'<button class="primary" onclick="progressResource(\''+id+'\')">Mark material reviewed</button>')+'<button onclick="progressPractice(\''+id+'\')">Practice questions</button><button onclick="go(\'progress\')">My Progress</button></div></section>';
+}
+function progressBankSig(id){return JSON.stringify(trainerBank[id]||[])}
+// Question IDs are stable array positions. Accept earlier banks when they are unchanged prefixes.
+function progressBankCompatible(id,sig){
+ try{const previous=JSON.parse(sig),current=trainerBank[id];return Array.isArray(previous)&&Array.isArray(current)&&previous.length>0&&previous.length<=current.length&&previous.every((q,i)=>JSON.stringify(q)===JSON.stringify(current[i]))}catch{return false}
+}
+function progressSessionId(){return (globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))}
+function validDraft(id,d){
+ if(!trainerTrack(id)||!d||!progressBankCompatible(id,d.sig)||typeof d.sessionId!=='string'||!Array.isArray(d.questions)||!d.questions.length||d.questions.length>trainerBank[id].length||typeof d.retry!=='boolean'||!Number.isInteger(d.index)||d.index<0||d.index>=d.questions.length||!Array.isArray(d.answers)||!Number.isInteger(d.selected)||d.selected< -1||d.answers.length!==d.index+(d.selected>=0?1:0))return null;
+ if(trainerHistoryRead().some(r=>r.sessionId===d.sessionId))return null;
+ const seen=new Set(),questions=[];
+ for(const q of d.questions){
+  if(!q||!Number.isInteger(q.bankIndex)||seen.has(q.bankIndex)||!trainerBank[id][q.bankIndex]||!Array.isArray(q.options))return null;
+  const [prompt,correct,wrong,explanation]=trainerBank[id][q.bankIndex];
+  if(JSON.stringify([...q.options].sort())!==JSON.stringify([correct,...wrong].sort()))return null;
+  seen.add(q.bankIndex);questions.push({bankIndex:q.bankIndex,prompt,correct,options:q.options,explanation});
+ }
+ if(d.selected>=questions[d.index].options.length)return null;
+ const answers=[];
+ for(let i=0;i<d.answers.length;i++){
+  const a=d.answers[i],q=questions[i];if(!a||a.bankIndex!==q.bankIndex||!q.options.includes(a.chosen))return null;
+  if(i===d.index&&q.options[d.selected]!==a.chosen)return null;
+  answers.push({bankIndex:q.bankIndex,prompt:q.prompt,chosen:a.chosen,correct:a.chosen===q.correct,right:q.correct,explanation:q.explanation});
+ }
+ return {tab:'home',track:id,sessionId:d.sessionId,questions,index:d.index,answers,selected:d.selected,retry:d.retry,finished:false,updated:typeof d.updated==='string'?d.updated:''};
+}
+function progressDraft(id){const p=progressRead();return validDraft(id,p.drafts[id])}
+function progressSaveDraft(){
+ const s=trainerState;if(!s.track||s.finished||!s.questions.length)return;
+ progressUpdate(p=>{p.drafts[s.track]={sig:progressBankSig(s.track),sessionId:s.sessionId,questions:s.questions.map(q=>({bankIndex:q.bankIndex,options:q.options})),index:s.index,answers:s.answers.map(a=>({bankIndex:a.bankIndex,chosen:a.chosen})),selected:s.selected,retry:s.retry,updated:new Date().toISOString()}});
+}
+function progressDeleteDraft(id,sessionId){progressUpdate(p=>{if(!sessionId||p.drafts[id]?.sessionId===sessionId)delete p.drafts[id]})}
+const progressPct=r=>r?Math.round(r.correct/r.total*100):null;
+function progressTrackStats(id,h=trainerHistoryRead()){
+ const sessions=h.filter(r=>r.track===id),full=sessions.filter(r=>!r.retry),best=full.length?Math.max(...full.map(progressPct)):null,latest=full[0]||null,answers=new Map;
+ for(const r of sessions)if(progressBankCompatible(id,r.sig)&&Array.isArray(r.responses))for(const a of r.responses)if(Number.isInteger(a?.index)&&trainerBank[id][a.index]&&typeof a.correct==='boolean'&&!answers.has(a.index))answers.set(a.index,a.correct);
+ return {sessions,full,best,latest,weak:[...answers].filter(x=>!x[1]).map(x=>x[0]),known:answers.size,correct:[...answers.values()].filter(Boolean).length,draft:progressDraft(id)};
+}
+function progressPractice(id,weak=false){let only=null;if(weak){only=progressTrackStats(id).weak;if(!only.length)return}if(trainerStart(id,only)!==false)go('trainer')}
+function progressSetRole(role){if(role&&!rankExpectations.some(x=>x[0]===role))return;progressUpdate(p=>{p.role=role});progressRefresh()}
+function progressRefresh(){if(location.hash==='#trainer'){trainerState.tab='history';trainerRender()}else render('progress')}
+function progressReset(){
+ if(!confirm('Clear your personal training progress, quiz history and unfinished sessions on this device? This cannot be undone.'))return;
+ progressWrite(personalEmpty());trainerHistoryWrite([]);trainerState={tab:'home',track:null,questions:[],index:0,answers:[],selected:-1,retry:false,finished:false};progressRefresh();
+}
+const progressTrackLabel=id=>trainerTrack(id)?.name||id;
+function progressRecommendation(p,stats){
+ const open=trainerTracks.map(t=>({id:t.id,d:stats[t.id].draft})).filter(x=>x.d).sort((a,b)=>String(b.d.updated).localeCompare(String(a.d.updated)));
+ if(open.length){const {id,d}=open[0];return {title:'Resume '+progressTrackLabel(id)+' practice',desc:'Question '+(d.index+1)+' of '+d.questions.length+' · '+d.answers.length+' answered. Pick up exactly where you left off.',action:"progressPractice('"+id+"')",button:'Resume practice'};}
+ const rank=p.role,mechanic=rank===''||rank==='Apprentice',recruiter=rank==='Mechanic',id=mechanic?'mechanic':recruiter?'recruiter':'management';
+ if(mechanic&&!p.lesson.complete)return {title:p.lesson.reviewed.length?'Continue mechanic training':'Start mechanic training',desc:p.lesson.reviewed.length+' of '+slides.length+' lessons reviewed. Learn the practical workflow before testing yourself.',action:"go('training')",button:p.lesson.reviewed.length?'Resume lesson':'Start training'};
+ if(recruiter&&!p.reviewed.recruiter)return {title:'Review recruiter training',desc:'Learn onboarding, training and recruitment responsibilities before practicing scenarios.',action:"go('recruiter')",button:'Open recruiter training'};
+ if(!mechanic&&!recruiter&&!p.reviewed.management)return {title:'Review leadership responsibilities',desc:'Learn shop coverage, accountability and professional support.',action:"go('management')",button:'Review leadership'};
+ if(stats[id].weak.length)return {title:'Practice missed '+progressTrackLabel(id).toLowerCase()+' questions',desc:stats[id].weak.length+' topic'+(stats[id].weak.length===1?'':'s')+' from your most recent recorded answers need review.',action:"progressPractice('"+id+"',true)",button:'Review missed questions'};
+ if(!stats[id].full.some(r=>r.total===trainerBank[id].length))return {title:'Practice '+progressTrackLabel(id)+' scenarios',desc:'Take the complete practice quiz and get feedback on every answer.',action:"progressPractice('"+id+"')",button:'Start practice'};
+ const remaining=trainerTracks.find(t=>stats[t.id].weak.length);
+ if(remaining)return {title:'Review '+remaining.name+' missed questions',desc:stats[remaining.id].weak.length+' answers to practice again.',action:"progressPractice('"+remaining.id+"',true)",button:'Review questions'};
+ const next=trainerTracks.find(t=>!stats[t.id].full.some(r=>r.total===trainerBank[t.id].length));
+ if(next)return {title:'Explore '+next.name+' practice',desc:'Complete the current question bank at your own pace, including any newly added scenarios.',action:"progressPractice('"+next.id+"')",button:'Start practice'};
+ return {title:'Keep your skills sharp',desc:'You have practiced every track. Use real in-game training and authorized management review to work toward your next rank.',action:"go('career')",button:'View career progression'};
+}
+function progressDashboard(){
+ const p=progressRead(),h=trainerHistoryRead(),stats=Object.fromEntries(trainerTracks.map(t=>[t.id,progressTrackStats(t.id,h)])),completedTracks=trainerTracks.filter(t=>stats[t.id].full.some(r=>r.total===trainerBank[t.id].length)).length,correct=h.reduce((n,r)=>n+r.correct,0),attempted=h.reduce((n,r)=>n+r.total,0),rec=progressRecommendation(p,stats),ri=rankExpectations.findIndex(x=>x[0]===p.role),nextRank=ri>=0?rankExpectations[ri+1]:null;
+ const certs=[['mechanic','Certified Mechanic','Complete official mechanic training and independently demonstrate pricing, confirmed payment, the service and panel deposit.'],['recruiter','Certified Recruiter','Complete official recruiter training and demonstrate understanding. Authorized management approval is required.'],['tow','Certified Tow Operator','Complete the official Tow Truck Class or approved tow operator training.']];
+ const certStatus=id=>id==='mechanic'?p.lesson.complete:p.reviewed[id];
+ const goalDetail=p.role==='Apprentice'?'Demonstrate the complete customer transaction independently, then ask management for an assessment.':p.role==='Mechanic'?'Complete recruiter training and demonstrate understanding to authorized management.':p.role?'Develop the next rank’s responsibilities, demonstrate consistency and speak with authorized leadership.':'Choose your current in-game rank to see the next step. This is a personal learning goal, not an official rank record.';
+ const st=(name,value,sub)=>'<div class="my-stat"><span>'+name+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
+ const trackCards=trainerTracks.map(t=>{
+  const q=stats[t.id],num=trainerBank[t.id].length,material=t.id==='mechanic'?p.lesson.complete:p.reviewed[t.id];
+  return '<article class="my-track" style="--track:'+t.color+'"><div class="my-track-head"><div><h3>'+t.icon+' '+t.name+'</h3><span class="muted">'+num+' scenarios · '+(material?'Material reviewed':'Material '+(t.id==='mechanic'&&p.lesson.reviewed.length?'in progress':'not marked reviewed'))+'</span></div><span class="my-status '+(q.full.some(r=>r.total===num)?'my-good':'')+'">'+(q.draft?'In progress':q.full.some(r=>r.total===num)?'Practice complete':q.full.length?'More questions available':'Not started')+'</span></div><div class="my-track-metrics"><div><span>Best full quiz</span><strong>'+(q.best===null?'—':q.best+'%')+'</strong></div><div><span>Latest full quiz</span><strong>'+(q.latest?progressPct(q.latest)+'%':'—')+'</strong></div><div><span>Needs review</span><strong>'+(q.known?q.weak.length:'—')+'</strong></div></div>'+(q.known?'<div class="my-track-progress"><span>'+q.correct+' of '+num+' questions last answered correctly</span><div class="my-bar"><i style="width:'+Math.min(100,100*q.correct/num)+'%"></i></div></div>':'<p class="muted">Answer scenarios to identify specific topics to review.</p>')+(q.draft?'<p class="my-draft-note">Paused at question '+(q.draft.index+1)+' of '+q.draft.questions.length+'</p>':'')+(q.weak.length?'<details class="my-missed"><summary>Questions to review ('+q.weak.length+')</summary><ul>'+q.weak.map(i=>'<li>'+escTrainer(trainerBank[t.id][i][0])+'</li>').join('')+'</ul></details>':'')+'<div class="actions my-track-actions"><button class="primary" onclick="progressPractice(\''+t.id+'\')">'+(q.draft?'Resume quiz':q.full.length?(q.full.some(r=>r.total===num)?'Practice again':'Practice expanded quiz'):'Start quiz')+'</button>'+(q.weak.length?'<button onclick="progressPractice(\''+t.id+'\',true)">Practice missed</button>':'')+'<button class="my-subtle" onclick="go(\''+t.route+'\')">Review material</button></div></article>';
+ }).join('');
+ return '<div class="my-progress"><div class="my-overview"><div><h2>Your learning journey</h2><p>Take it at your own pace. Your training and practice results are saved on this device.</p></div><label>Current in-game rank<select onchange="progressSetRole(this.value)"><option value="" '+(!p.role?'selected':'')+'>Choose your rank (optional)</option>'+rankExpectations.map(([r])=>'<option value="'+escTrainer(r)+'" '+(r===p.role?'selected':'')+'>'+escTrainer(r)+'</option>').join('')+'</select></label></div>'+
+ '<div class="my-stat-grid">'+st('Mechanic lessons',p.lesson.reviewed.length+'/'+slides.length,p.lesson.complete?'Reviewed':'Review at your pace')+st('Practice tracks',completedTracks+'/'+trainerTracks.length,'Current full question banks')+st('Practice sessions',h.length,'Most recent saved sessions')+st('Quiz accuracy',attempted?Math.round(100*correct/attempted)+'%':'—','All completed attempts')+'</div>'+
+ '<section class="my-recommend"><div><p class="my-next-label">Recommended next step</p><h2>'+escTrainer(rec.title)+'</h2><p>'+escTrainer(rec.desc)+'</p></div><button class="primary" onclick="'+rec.action+'">'+escTrainer(rec.button)+'</button></section>'+
+ '<div class="my-section-head"><h2>Training tracks</h2><button onclick="progressOpenTrainer()">All practice</button></div><div class="my-track-grid">'+trackCards+'</div>'+
+ '<section class="panel my-path"><h2>Your next rank</h2>'+(p.role?'<div class="my-rank"><div><small>Current rank</small><strong>'+escTrainer(p.role)+'</strong></div><div><small>'+ (nextRank?'Next rank':'Leadership')+'</small><strong>'+escTrainer(nextRank?nextRank[0]:'CEO / 00')+'</strong></div></div>':'')+'<p>'+escTrainer(goalDetail)+'</p><button onclick="go(\'career\')">View career progression</button></section>'+
+ '<section class="panel"><h2>Certification requirements</h2><p class="muted">Practice and material review help you prepare. Only authorized SRT management can certify or promote you.</p><div class="my-cert-grid">'+certs.map(([id,title,desc])=>'<article class="my-cert"><h3>'+title+'</h3><span class="my-status '+(certStatus(id)?'my-good':'')+'">'+(certStatus(id)?'Material reviewed':'Material not marked reviewed')+'</span><p>'+desc+'</p></article>').join('')+'</div><button onclick="go(\'certifications\')">View official certification information</button></section>'+
+ '<section class="panel"><h2>Recent practice history</h2>'+(h.length?table(['Track','Score','Date'],h.slice(0,12).map(x=>[escTrainer(progressTrackLabel(x.track))+(x.retry?' · Missed review':''),x.correct+'/'+x.total+' ('+progressPct(x)+'%)',escTrainer(new Date(x.date).toLocaleDateString())])):'<p class="muted">Your completed practice results will appear here.</p>')+'</section>'+
+ '<div class="my-footer"><p class="muted">'+(personalStorageOK?'Saved locally on this browser. Progress is not sent to leadership and will not sync across devices.':'Browser storage is unavailable. Progress may disappear when you close this page.')+'</p><button class="my-subtle" onclick="progressReset()">Reset my progress</button></div></div>';
+}
+
 render(location.hash.slice(1));</script></html>
 
 
