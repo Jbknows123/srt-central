@@ -83,7 +83,8 @@ const rankExpectations=[["Apprentice","Learn the job."],["Mechanic","Master the 
 const ranks=rankExpectations.slice().reverse();
 function career(){
 const handbook='<a class="career-link" href="'+links.promotion+'" target="_blank" rel="noopener noreferrer">Open Official Promotion Handbook ↗</a>';
-return panel('How to get promoted','<p>Promotions are earned through demonstrated ability, performance and consistency. Apprentices must independently demonstrate a complete customer transaction: pricing, confirming payment, performing upgrades, and depositing the panel cut. Recruiters must complete official recruiter training and demonstrate understanding. Managers+ and certified promoters may approve Recruiter promotions.</p><p>Leadership means setting an example, developing others and practicing skills that carry beyond SRT.</p>'+handbook)+
+return panel('How to get promoted','<p>Promotions are earned through demonstrated ability, performance and consistency. Apprentices must independently demonstrate a complete customer transaction: pricing, confirming payment, performing upgrades, and depositing the panel cut. Before requesting a Recruiter promotion test, complete one Recruiter Class. Then pass the test and receive approval from a Manager+ or certified promoter.</p><p>Leadership means setting an example, developing others and practicing skills that carry beyond SRT.</p>'+handbook)+
+panel('🎓 Recruiter Class Schedule','<p>Complete one class before requesting your Recruiter promotion test.</p><ul><li>Sunday — 3 PM PST / 6 PM EST</li><li>Wednesday — 5 PM PST / 8 PM EST</li></ul><p>If neither time works, contact a Manager+ for a makeup class. Class completion does not guarantee promotion.</p><button onclick="go(\'recruiter\')">Recruiter Training</button>')+
 panel('Rank ladder','<div class="rank-ladder">'+rankExpectations.map(([rank,purpose])=>'<div class="rank-step"><strong>'+rank+'</strong><span>'+purpose+'</span></div>').join('')+'</div>')+
 panel('Professional certifications','<p>Visit the Certifications page for the three official certification pathways and access to the Certification Studio.</p><button class="primary" onclick="go(\'certifications\')">View certifications</button>');
 }
@@ -104,7 +105,7 @@ function certifications(){
 const studioLink='<a class="cert-cta" href="'+links.studio+'" target="_blank" rel="noopener noreferrer">Open Certification Studio ↗</a>';
 const roles=[
 {title:'Certified Mechanic',color:'#ff6979',status:'Available',desc:'Earned by an Apprentice who independently demonstrates a full customer transaction: accurate pricing, verified payment, upgrades, and panel deposit. Management verifies readiness in the Certification Studio.'},
-{title:'Certified Recruiter',color:'#a5d6eb',status:'Available',desc:'Complete official recruiter training and demonstrate understanding (through the Recruiter Test or Recruitment Class). Authorized management approval is required; Managers+ and certified promoters can promote Recruiters.'},
+{title:'Certified Recruiter',color:'#a5d6eb',status:'Available',desc:'Complete one Recruiter Class before requesting the promotion test. Pass the test and receive approval from a Manager+ or certified promoter. Classes run Sunday 3 PM PST / 6 PM EST and Wednesday 5 PM PST / 8 PM EST. Contact a Manager+ for a makeup class if needed.'},
 {title:'Certified Tow Operator',color:'#f5c76b',status:'Available',desc:'Successfully complete the official Tow Truck Class or receive approved tow operator training.'}
 ];
 return roles.map(({title,color,status,desc})=>'<section class="panel cert-role" style="--role:'+color+'"><div class="cert-role-head"><h2>'+title+'</h2><span class="cert-status">'+status+'</span></div><p>'+desc+'</p></section>').join('')+
@@ -564,13 +565,13 @@ const trainerBank={
   ],
   [
    "What is required to become a Recruiter?",
-   "Complete official recruiter training, demonstrate understanding, and receive authorized approval",
+   "Complete one Recruiter Class, pass the promotion test, and receive authorized approval",
    [
     "Just request the rank in chat",
     "Only work on 100 cars",
     "Promote yourself after one day"
    ],
-   "Managers+ and certified promoters can approve Recruiter promotions after training and demonstrated understanding."
+   "Managers+ and certified promoters can approve Recruiter promotions after class completion and a passed test."
   ],
   [
    "How should recruiters handle a voluntary removal request?",
@@ -1255,7 +1256,7 @@ const trainerTopics=[
  {route:'rewards',keys:['activation','weekly goal','recruitment reward','lucky recruiter','wheel','leaderboard','100 recruits','weekly competition'],answer:'The weekly recruitment competition runs Monday–Sunday. SRT aims for 100 recruits; the minimum activation goal is 60%, with a 70%+ target. First and second place are based on verified activations; recruiters with at least one activation qualify for the Lucky Recruiter Wheel. Rewards unlock when SRT reaches 100 total recruits. Use the in-game Activation tab and Recruiter Ranking.'},
  {route:'rules',keys:['release fee','leaving','leave srt','quit srt','voluntary exit','voluntary removal','500k','city hours','fired'],answer:'The $500K release fee is payable to the panel only for voluntary departure after more than one day in SRT AND over 50 city hours. Fired employees are exempt. Recruiters must confirm the voluntary request, eligibility and payment when required.'},
  {route:'management',keys:['afk','strike','suspension','discipline','violation','demotion','inactivity','loa','inactive','shop coverage','car show'],answer:'Keep the shop covered during events, clock off for extended breaks and never AFK in a working bay. DM+ five-day inactivity may result in demotion; employee ten-day inactivity may result in removal, unless approved LOA applies. Document incidents and evidence; DM+ performance concerns require private feedback and a fair opportunity to improve before demotion. Use authorized management and current rules.'},
- {route:'career',keys:['promotion','promote','become mechanic','mechanic certification','apprentice assessment','practical assessment','become recruiter','certification'],answer:'Apprentices must independently complete a full customer transaction: pricing, verified payment, upgrades, and correct panel deposit. Recruiters complete official training, demonstrate understanding and get authorized approval. Tow Operators complete the official class or approved training. Practice here does not replace certification.'},
+ {route:'career',keys:['promotion','promote','become mechanic','mechanic certification','apprentice assessment','practical assessment','become recruiter','certification'],answer:'Apprentices must independently complete a full customer transaction: pricing, verified payment, upgrades, and correct panel deposit. Recruiters complete one Recruiter Class before requesting a test, pass the test and get authorized approval. Tow Operators complete the official class or approved training. Practice here does not replace certification.'},
  {route:'recruiter',keys:['recruiter training','new player','new employee','recruit','recruiter','hire','onboarding','fire','firing'],answer:'Greet the new player, get their name and city ID, ask about experience, explain SRT, release fee and rules, invite them to Discord and show the New to SRT resources. Demonstrate uniform, clocking, pricing, payment, repairs and a practice vehicle, then follow up on activation. Recruiters cannot fire employees; escalate serious concerns with a clip.'},
  {route:'tow',keys:['tow','towing','boat','plane','spawner','roadside','tow operator','ticket'],answer:()=> 'Temporary towing: '+towRates.filter(x=>x[3]==='Temporary towing').map(x=>x[1]+': '+money(x[2])).join('; ')+'. Roadside vehicle repair: $20K; tires and tire repairs: $10K each. Boats and planes: '+money(towSpecial.base)+' plus '+money(towSpecial.perMile)+' per return mile, split evenly between two operators. Use Services app or F1; cancel after six minutes with no response.'},
  {route:'help',keys:['yellow kit','red kit','repair kit','tire','repair','destroyed','keybind','equipment room','hotbar'],answer:'In-shop vehicle repair is $15K; tire repair or sale is $10K each. Red kits sell for $20K; yellow kits must never be sold and repair destroyed vehicles inside an SRT bay. Collect equipment from the back-right equipment room. Suggested keybinds: tire on 4, vehicle repair on 5. Stand close to the damaged tire or engine and use the assigned keybind.'},
@@ -1426,9 +1427,9 @@ function progressRecommendation(p,stats){
 }
 function progressDashboard(){
  const p=progressRead(),h=trainerHistoryRead(),stats=Object.fromEntries(trainerTracks.map(t=>[t.id,progressTrackStats(t.id,h)])),completedTracks=trainerTracks.filter(t=>stats[t.id].full.some(r=>r.total===trainerBank[t.id].length)).length,correct=h.reduce((n,r)=>n+r.correct,0),attempted=h.reduce((n,r)=>n+r.total,0),rec=progressRecommendation(p,stats),ri=rankExpectations.findIndex(x=>x[0]===p.role),nextRank=ri>=0?rankExpectations[ri+1]:null;
- const certs=[['mechanic','Certified Mechanic','Complete official mechanic training and independently demonstrate pricing, confirmed payment, the service and panel deposit.'],['recruiter','Certified Recruiter','Complete official recruiter training and demonstrate understanding. Authorized management approval is required.'],['tow','Certified Tow Operator','Complete the official Tow Truck Class or approved tow operator training.']];
+ const certs=[['mechanic','Certified Mechanic','Complete official mechanic training and independently demonstrate pricing, confirmed payment, the service and panel deposit.'],['recruiter','Certified Recruiter','Complete one Recruiter Class, pass the promotion test and receive authorized approval.'],['tow','Certified Tow Operator','Complete the official Tow Truck Class or approved tow operator training.']];
  const certStatus=id=>id==='mechanic'?p.lesson.complete:p.reviewed[id];
- const goalDetail=p.role==='Apprentice'?'Demonstrate the complete customer transaction independently, then ask management for an assessment.':p.role==='Mechanic'?'Complete recruiter training and demonstrate understanding to authorized management.':p.role?'Develop the next rank’s responsibilities, demonstrate consistency and speak with authorized leadership.':'Choose your current in-game rank to see the next step. This is a personal learning goal, not an official rank record.';
+ const goalDetail=p.role==='Apprentice'?'Demonstrate the complete customer transaction independently, then ask management for an assessment.':p.role==='Mechanic'?'Complete one Recruiter Class, pass the promotion test and receive authorized approval.':p.role?'Develop the next rank’s responsibilities, demonstrate consistency and speak with authorized leadership.':'Choose your current in-game rank to see the next step. This is a personal learning goal, not an official rank record.';
  const st=(name,value,sub)=>'<div class="my-stat"><span>'+name+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
  const trackCards=trainerTracks.map(t=>{
   const q=stats[t.id],num=trainerBank[t.id].length,material=t.id==='mechanic'?p.lesson.complete:p.reviewed[t.id];
@@ -1445,6 +1446,9 @@ function progressDashboard(){
 }
 
 render(location.hash.slice(1));</script></html>
+
+
+
 
 
 
