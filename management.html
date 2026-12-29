@@ -26,6 +26,9 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
 .registration-form{display:grid;gap:16px;margin:18px 0}.registration-form .btn{width:100%}.registration-rank{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border,#33343b);border-radius:9px;padding:12px;margin-top:18px}.registration-form .field{margin:0}.trend-card{margin:17px 0;padding:20px}.trend-summary{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0 18px}.trend-summary>div{display:grid;gap:6px}.trend-score{font-size:29px;line-height:1;font-weight:800}.trend-delta{font-size:18px}.trend-up{color:#7bd7aa}.trend-down{color:#ff8b9a}.trend-chart{display:flex;gap:11px;align-items:stretch;min-width:0}.trend-axis{display:flex;flex-direction:column;justify-content:space-between;height:116px;font-size:10px;color:#a4a6af}.trend-bars{display:flex;flex:1;gap:clamp(6px,2vw,20px);min-width:0;justify-content:space-around;align-items:stretch}.trend-column{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0}.trend-track{height:116px;position:relative;width:100%;max-width:70px;background:#25262e;border-radius:6px;display:flex;align-items:flex-end;overflow:visible}.trend-fill{position:relative;min-height:2px;width:100%;background:linear-gradient(180deg,#ed5470,#bc1738);border-radius:5px 5px 3px 3px}.trend-value{position:absolute;bottom:100%;margin-bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:#e9e9eb;white-space:nowrap}.trend-date{font-size:10px;color:#a4a6af;white-space:nowrap}.ack-block{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.09);padding-top:16px;margin-top:14px}.ack-block .grow{flex:1;min-width:175px}.ack-block p{margin-top:5px}.ack-block .btn{flex-shrink:0}
 @media(max-width:560px){.trend-bars{gap:6px}.trend-value,.trend-date{font-size:9px}.ack-block .btn{width:100%}}
 .directory-rank-heading th{background:#24242c;border-top:1px solid var(--border);text-transform:none;letter-spacing:0;padding:11px 16px}.directory-rank-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.directory-rank-title strong{font-size:13px;color:#f2f2f5}.directory-rank-title .sub{font-size:11px;font-weight:500;color:#a7a9b2}
+
+.coverage-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.coverage-metric{background:#202129;padding:14px;border-radius:8px;display:flex;flex-direction:column;gap:8px;min-width:0}.coverage-metric strong{font-size:25px;line-height:1.1}.coverage-warn{color:#f0cb78}.coverage-breakdown{border-top:1px solid var(--border);margin-top:17px;padding-top:14px}.coverage-breakdown h3{font-size:14px}.coverage-row{display:grid;grid-template-columns:1.35fr repeat(3,.85fr) minmax(110px,auto);align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}.coverage-row .pill{justify-self:end}.coverage-missing{border:1px solid rgba(220,172,75,.35);background:rgba(182,129,44,.07);padding:12px;border-radius:8px;margin-top:15px}.coverage-missing p{margin-top:5px}.plan-list{max-height:52vh;overflow:auto}.plan-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}.plan-row select{max-width:52%;min-width:120px}.plan-row p{margin:4px 0}.personal-reminder{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.personal-reminder p{margin-top:5px}.completed-fold{margin-top:16px}.completed-fold summary{cursor:pointer;font-size:14px;font-weight:650}.completed-fold .simple-actions{margin-top:12px}.reminder-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#202129;border:1px solid var(--border);padding:12px;border-radius:8px;font:inherit;font-size:12px;line-height:1.65}.row-actions{flex-wrap:wrap}
+@media(max-width:850px){.coverage-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-row{grid-template-columns:1fr 1fr;gap:6px}.coverage-row .pill{justify-self:start}.plan-row{align-items:flex-start;flex-direction:column}.plan-row select{max-width:none;width:100%}}
 </style>
 </head>
 <body>
@@ -58,7 +61,7 @@ function dateTime(n){return new Date(n*1000).toLocaleString("en-US",{timeZone:"A
 function formatDuration(n){return n===null||n===undefined?"N/A":Math.floor(n/60)+"h "+n%60+"m";}
 function requirementStatus(actual,target){return actual===null||actual===undefined||target===null||target===undefined?pill("Unverified","warn"):actual>=target?pill("Requirement met","good"):pill("Below requirement","red");}
 function canEvaluate(a,b){return ["00","01","02","GM"].includes(a)&&RANKS.includes(b)&&RANKS.indexOf(a)<RANKS.indexOf(b)}
-function hasAssignment(a){return state.session.permissions.evaluate&&a.evaluator_id===state.session.discordId&&canEvaluate(state.session.rank,a.subject_rank)&&a.status==="pending"&&!state.overview?.cycle?.closed_at;}
+function hasAssignment(a){return state.session.permissions.evaluate&&a.evaluator_id===state.session.discordId&&canEvaluate(state.session.rank,a.subject_rank)&&a.status==="pending"&&!a.needs_reassignment&&!state.overview?.cycle?.closed_at;}
 function memberName(id){return state.members.find(m=>m.discord_id===id)?.display_name||id}
 function setMessage(text,kind=""){state.message={text,kind};const bar=document.querySelector("#status");if(bar){bar.className="statusbar "+kind;bar.hidden=false;bar.textContent=text;}}
 function clearMessage(){state.message=null;const bar=document.querySelector("#status");if(bar)bar.hidden=true;}
@@ -193,21 +196,82 @@ function dashboard(){
 }
 function makeTable(headers,rows){return div("table-wrap",E("table",{},E("thead",{},E("tr",{},headers.map(h=>E("th",{},h)))),E("tbody",{},rows.map(r=>E("tr",{},r.map(c=>E("td",{},c)))))));}
 function rowActions(a){const actions=[];if(hasAssignment(a))actions.push(btn("Evaluate",()=>startEvaluation(a),"sm primary"));if(a.status==="submitted")actions.push(btn("View",()=>openProfile(a.subject_id,a),"sm"));if(state.session.permissions.admin&&!state.overview.cycle?.closed_at){if(a.status==="submitted")actions.push(btn("Reopen",()=>reopenDialog(a),"sm subtle"));else actions.push(btn("Reassign",()=>assignDialog(a),"sm subtle"));}return div("badge-row",actions);}
+function ownerCoverage(o){
+ if(o.coverage)return o.coverage;
+ const historical=state.week<monday()||!!o.cycle?.closed_at,assigned=new Map(o.assignments.map(a=>[a.subject_id,a]));
+ const required=historical?o.assignments.map(a=>({discord_id:a.subject_id,display_name:a.subject_name,rank:a.subject_rank})):state.members.filter(m=>m.active===1&&m.rank!=="00");
+ const members=required.map(m=>({...m,status:assigned.get(m.discord_id)?.status||"unassigned",acknowledged_at:assigned.get(m.discord_id)?.acknowledged_at??null}));
+ return {historical,members,required:members.length,unassigned:members.filter(m=>m.status==="unassigned").length,completed:members.filter(m=>m.status==="submitted").length,acknowledged:members.filter(m=>m.status==="submitted"&&m.acknowledged_at!=null).length};
+}
+function coverageCard(c,o){
+ const groups={"01":"01","02":"02",GM:"General Managers",Manager:"Managers",DM:"Deputy Managers"};
+ const metrics=div("coverage-metrics",div("coverage-metric",txt("span",c.historical?"Historical assignments":"Evaluations required","sub"),txt("strong",String(c.required))),div("coverage-metric",txt("span","Unassigned","sub"),txt("strong",String(c.unassigned),c.unassigned?"coverage-warn":"")),div("coverage-metric",txt("span","Completed","sub"),txt("strong",c.completed+"/"+c.required)),div("coverage-metric",txt("span","Feedback read","sub"),txt("strong",c.acknowledged+"/"+c.completed)));
+ const breakdown=RANKS.filter(r=>r!=="00").map(rank=>{
+  const group=c.members.filter(m=>m.rank===rank);if(!group.length)return null;
+  const assigned=group.filter(m=>m.status!=="unassigned").length,done=group.filter(m=>m.status==="submitted").length,read=group.filter(m=>m.acknowledged_at!=null).length;
+  return div("coverage-row",txt("strong",groups[rank]||rank),txt("span",assigned+"/"+group.length+" assigned","sub"),txt("span",done+"/"+group.length+" complete","sub"),txt("span",read+"/"+done+" read","sub"),assigned<group.length?pill((group.length-assigned)+" unassigned","warn"):done<group.length?pill("In progress","warn"):pill("Complete","good"));
+ });
+ return div("card week-overview",div("overview-top",div("",txt("h2",fmtWeek(state.week)),txt("p",c.historical?"Original assignment cohort":"Active management roster","sub")),o.cycle?(o.cycle.closed_at?pill("Closed"):pill("Open","good")):pill("Not opened","warn")),metrics,makeProgress(c.completed,c.required),div("coverage-breakdown",txt("h3","Evaluation coverage"),breakdown),c.unassigned?div("coverage-missing",txt("strong",c.unassigned+" management member"+(c.unassigned===1?" still needs":"s still need")+" an evaluator."),txt("p","Create an assignment plan from the previous week, then review it before saving.","sub")):null);
+}
+async function bulkAssignmentDialog(){
+ const week=state.week,o=state.overview;if(!o.cycle||o.cycle.closed_at)return;
+ const active=state.members.filter(m=>m.active===1),assigned=new Set(o.assignments.map(a=>a.subject_id)),targets=active.filter(m=>m.rank!=="00"&&!assigned.has(m.discord_id)).sort((a,b)=>RANKS.indexOf(a.rank)-RANKS.indexOf(b.rank)||a.display_name.localeCompare(b.display_name));
+ if(!targets.length){setMessage("Every active management member already has an assignment.","");return;}
+ const prevWeek=state.weeks.filter(w=>w.week_start<week).sort((a,b)=>b.week_start.localeCompare(a.week_start))[0]?.week_start;
+ let previous=[],note="";if(prevWeek){try{const snapshot=await api("/management/overview?week="+encodeURIComponent(prevWeek));previous=snapshot.assignments||[];}catch{note="Previous assignments could not be loaded; suggestions use current ranks."}}
+ if(state.week!==week||state.tab!=="Assignments")return;
+ const previousBySubject=new Map(previous.map(a=>[a.subject_id,a])),load=new Map();
+ for(const a of o.assignments)load.set(a.evaluator_id,(load.get(a.evaluator_id)||0)+1);
+ const rows=targets.map(m=>{
+  const choices=active.filter(e=>e.discord_id!==m.discord_id&&canEvaluate(e.rank,m.rank)).sort((a,b)=>RANKS.indexOf(a.rank)-RANKS.indexOf(b.rank)||a.display_name.localeCompare(b.display_name));
+  const prior=previousBySubject.get(m.discord_id);let suggested=choices.find(e=>e.discord_id===prior?.evaluator_id);
+  const reused=!!suggested;
+  if(!suggested){
+   const preferred=choices.filter(e=>m.rank==="GM"?e.rank==="02":m.rank==="Manager"||m.rank==="DM"?["GM","02"].includes(e.rank):["00","01"].includes(e.rank));
+   suggested=(preferred.length?preferred:choices).slice().sort((a,b)=>(load.get(a.discord_id)||0)-(load.get(b.discord_id)||0)||a.display_name.localeCompare(b.display_name))[0];
+  }
+  if(suggested)load.set(suggested.discord_id,(load.get(suggested.discord_id)||0)+1);
+  const control=select("reviewer-"+m.discord_id,[{label:"Choose evaluator",value:""},...choices.map(e=>({label:e.display_name+" · "+(RANK_LABEL[e.rank]||e.rank),value:e.discord_id}))],suggested?.discord_id||"",true);
+  control.setAttribute("aria-label","Evaluator for "+m.display_name);
+  return div("plan-row",div("grow",txt("strong",m.display_name),txt("p",m.rank+" · City ID "+m.city_id,"sub"),reused?pill("Previous evaluator","good"):prior?pill("New evaluator needed","warn"):null),control);
+ });
+ dialogBox("Assign weekly evaluations",div("",txt("p",fmtWeek(week)+" · "+targets.length+" unassigned members","muted"),txt("p","Previous evaluators are reused when their current ranks still allow it. Check each suggestion or change the dropdown.","sub"),note?txt("p",note,"sub"):null,div("plan-list",rows)),async d=>{
+  const plan=targets.map(m=>({subjectId:m.discord_id,evaluatorId:String(d.get("reviewer-"+m.discord_id)||"")}));
+  try{if(plan.some(a=>!a.evaluatorId))throw Error("Choose an eligible evaluator for every person.");const result=await api("/management/assign-bulk",{week,assignments:plan});dialog.close();dialog.replaceChildren();state.message={text:result.assigned+" evaluations assigned.",kind:""};await refreshData(week);}
+  catch(e){const err=dialog.querySelector(".dialog-error");err.textContent=e.message;err.className="statusbar dialog-error error";err.hidden=false;}
+ },"Assign "+targets.length+" evaluations");
+}
+async function remindersDialog(){
+ const week=state.week;
+ try{
+  const preview=await api("/management/remind",{week,preview:true});
+  if(state.week!==week||state.tab!=="Assignments")return;
+  if(!preview.content){setMessage("No outstanding assignments or unread feedback to remind management about.","");return;}
+  dialogBox("Send Discord reminder",div("",txt("p","One combined message to the configured private management-evaluations channel. No scores or feedback will be posted.","muted"),txt("p",preview.counts.pendingReviews+" outstanding reviews · "+preview.counts.unreadReviews+" unread evaluations","sub"),E("pre",{class:"reminder-preview"},preview.content.replace(/<@(\d+)>/g,(_,id)=>"@"+memberName(id)))),async()=>{
+   try{await api("/management/remind",{week,signature:preview.signature,confirm:true});dialog.close();setMessage("Discord reminder sent.","");}
+   catch(e){const err=dialog.querySelector(".dialog-error");err.textContent=e.message;err.className="statusbar dialog-error error";err.hidden=false;}
+  },"Send reminder");
+ }catch(e){setMessage(e.message,"error");}
+}
 function assignments(){
  const o=state.overview,s=state.session,admin=s.permissions.admin;
  if(!s.permissions.evaluate&&!admin)return myEvaluations();
- const controls=[admin&&!o.cycle?btn("Open week",openWeek,"primary","Plus"):null,admin&&o.cycle&&!o.cycle.closed_at?btn("Assign evaluation",()=>assignDialog(),"primary","Plus"):null,admin&&o.cycle&&!o.cycle.closed_at?btn("Close week",closeWeek,"subtle",null,!o.total||o.total!==o.completed):null];
+ const c=admin?ownerCoverage(o):null,open=!!o.cycle&&!o.cycle.closed_at;
+ const controls=admin?[!o.cycle?btn("Open week",openWeek,"primary","Plus"):null,open&&s.features?.bulkAssignments&&c.unassigned&&!c.historical?btn("Assign all",bulkAssignmentDialog,"primary","Plus"):null,open?btn("Assign one",()=>assignDialog(),s.features?.bulkAssignments?"subtle":"primary","Plus"):null,s.features?.managementReminders&&o.total?btn("Send Discord reminder",remindersDialog,"subtle"):null,open?btn("Close week",closeWeek,"subtle",null,!o.total||o.total!==o.completed||c.unassigned>0):null]:[];
  const rows=admin?o.assignments:o.assignments.filter(a=>a.evaluator_id===s.discordId);
  const pending=rows.filter(a=>a.status==="pending"),completed=rows.filter(a=>a.status==="submitted");
- const myFirst=(a,b)=>Number(b.evaluator_id===s.discordId)-Number(a.evaluator_id===s.discordId)||a.subject_name.localeCompare(b.subject_name);
- pending.sort(myFirst);completed.sort(myFirst);
- const card=(a)=>div("review-row",div("identity",avatar(a.subject_name),div("",txt("strong",a.subject_name),txt("p",(RANK_LABEL[a.subject_rank]||a.subject_rank)+" · City ID "+a.subject_city_id+(admin?" · Evaluator: "+a.evaluator_name:""),"sub"))),div("row-actions",statusPill(a.status),hasAssignment(a)?btn("Fill out evaluation",()=>startEvaluation(a),"primary"):null,a.status==="submitted"?btn("Read evaluation",()=>openProfile(a.subject_id,a),""):null,admin&&!o.cycle?.closed_at? (a.status==="submitted"?btn("Reopen",()=>reopenDialog(a),"sm subtle"):btn("Reassign",()=>assignDialog(a),"sm subtle")):null));
- const summary=div("card week-overview",div("overview-top",div("",txt("h2",fmtWeek(state.week)),txt("p",admin?"Weekly management evaluations":"Your assigned reviews","sub")),o.cycle?(o.cycle.closed_at?pill("Closed"):pill("Open","good")):pill("Not opened","warn")),makeProgress(completed.length,rows.length),E("div",{style:{height:"13px"}}),div("review-counts",div("",txt("strong",String(rows.length)),"Assigned"),div("",txt("strong",String(pending.length)),"To complete"),div("",txt("strong",String(completed.length)),"Completed")));
- const byEvaluator=new Map();for(const a of rows){const e=byEvaluator.get(a.evaluator_id)||{name:a.evaluator_name,done:0,total:0};e.total++;if(a.status==="submitted")e.done++;byEvaluator.set(a.evaluator_id,e);}
- const breakdown=admin&&byEvaluator.size?E("details",{class:"card",style:{marginTop:"18px"}},E("summary",{style:{cursor:"pointer",fontWeight:"650"}},"Evaluator progress"),...Array.from(byEvaluator.values()).map(e=>div("list-row",avatar(e.name),div("grow",txt("strong",e.name),makeProgress(e.done,e.total))))):null;
- return div("",heading(admin?"Weekly evaluations":"To complete",admin?"Assign and track evaluations.":pending.length?"Complete the evaluations assigned to you below.":"You're caught up for this week.",controls),summary,
- pending.length?div("",E("h2",{class:"section-label"},"To complete",txt("small",String(pending.length))),div("simple-actions",pending.map(card))):div("card",empty("No pending evaluations",o.cycle?"You're all caught up.":admin?"Open the evaluation week to create assignments.":"Your assignments will appear here when they are assigned.")),
- completed.length?div("",E("h2",{class:"section-label"},"Completed",txt("small",String(completed.length))),div("simple-actions",completed.map(card))):null,breakdown);
+ const sort=(a,b)=>RANKS.indexOf(a.subject_rank)-RANKS.indexOf(b.subject_rank)||a.subject_name.localeCompare(b.subject_name);pending.sort(sort);completed.sort(sort);
+ const card=a=>div("review-row",div("identity",avatar(a.subject_name),div("",txt("strong",a.subject_name),txt("p",(RANK_LABEL[a.subject_rank]||a.subject_rank)+" · City ID "+a.subject_city_id+(admin?" · Evaluator: "+a.evaluator_name:""),"sub"),a.status==="pending"&&a.needs_reassignment?txt("p",admin?"Rank or roster changed. Reassign before submission.":"Contact ownership to update this assignment.","sub"):null)),div("row-actions",a.status==="pending"&&a.needs_reassignment?pill("Needs reassignment","warn"):statusPill(a.status),admin&&a.status==="submitted"?pill(a.acknowledged_at?"Feedback read":"Not read",a.acknowledged_at?"good":"warn"):null,hasAssignment(a)?btn("Fill out evaluation",()=>startEvaluation(a),"primary"):null,a.status==="submitted"?btn("Read evaluation",()=>openProfile(a.subject_id,a),""):null,admin&&open?(a.status==="submitted"?btn("Reopen",()=>reopenDialog(a),"sm subtle"):btn("Reassign",()=>assignDialog(a),"sm subtle")):null));
+ const section=(title,items)=>items.length?div("",E("h2",{class:"section-label"},title,txt("small",String(items.length))),div("simple-actions",items.map(card))):null;
+ if(admin){
+  const mine=pending.filter(a=>a.evaluator_id===s.discordId),others=pending.filter(a=>a.evaluator_id!==s.discordId);
+  const byEvaluator=new Map();for(const a of rows){const e=byEvaluator.get(a.evaluator_id)||{name:a.evaluator_name,done:0,total:0};e.total++;if(a.status==="submitted")e.done++;byEvaluator.set(a.evaluator_id,e);}
+  const breakdown=byEvaluator.size?E("details",{class:"card",style:{marginTop:"18px"}},E("summary",{style:{cursor:"pointer",fontWeight:"650"}},"Evaluator progress"),...Array.from(byEvaluator.values()).map(e=>div("list-row",avatar(e.name),div("grow",txt("strong",e.name),makeProgress(e.done,e.total))))):null;
+  return div("",heading("Weekly evaluations","Assign reviews and track completion.",controls),coverageCard(c,o),section("Your reviews to complete",mine),section("Assigned to other evaluators",others),!pending.length&&!completed.length?div("card",empty(c.unassigned?"No reviews assigned yet":"No evaluations recorded",open?"Use Assign all to create a plan for the week.":"Open the evaluation week to create assignments.")):null,section("Completed evaluations",completed),breakdown);
+ }
+ const unread=s.latestReview&&!s.latestReview.acknowledged_at?div("card personal-reminder",div("grow",txt("strong","Your feedback is ready"),txt("p","Read your "+fmtWeek(s.latestReview.week_start)+" evaluation and goals.","sub")),btn("My evaluation",()=>goto("My Evaluations"),"primary")):null;
+ const header=div("card week-overview",div("overview-top",div("",txt("h2",fmtWeek(state.week)),txt("p",pending.length?pending.length+" to complete":rows.length?"All assigned reviews completed":"No reviews assigned yet","sub")),rows.length?pill(completed.length+"/"+rows.length+" complete",pending.length?"warn":"good"):null));
+ return div("",heading("To complete",pending.length?"Choose the person you need to evaluate.":rows.length?"You've finished your assigned reviews.":"Your assigned evaluations will appear here."),unread,header,section("To complete",pending),!pending.length?div("card",empty(rows.length?"You're all caught up":"No reviews assigned yet",rows.length?"Your completed reviews are below.":"Ownership will assign the people you need to review.")):null,completed.length?E("details",{class:"card completed-fold"},E("summary",{},"Completed reviews ("+completed.length+")"),div("simple-actions",completed.map(card))):null);
 }
 function directory(){
  const s=state.session,search=input("search","search",state.search,"Search name or City ID"),ranks=select("rank",["All",...RANKS].map(r=>({value:r,label:r==="All"?"All ranks":RANK_LABEL[r]||r})),state.rankFilter);
@@ -247,7 +311,7 @@ function performanceTrend(records){
 }
 async function acknowledgeReview(r){
  const p=state.profile;if(!p||p.id!==state.session.discordId)return;
- try{const data=await api("/management/acknowledge",{week:r.week_start,revision:r.revision});r.acknowledged_at=data.acknowledgedAt;if(state.profile===p)render();}catch(e){setMessage(e.message,"error");}
+ try{const data=await api("/management/acknowledge",{week:r.week_start,revision:r.revision});r.acknowledged_at=data.acknowledgedAt;if(state.session.latestReview?.week_start===r.week_start&&state.session.latestReview?.revision===r.revision)state.session.latestReview.acknowledged_at=data.acknowledgedAt;if(state.profile===p)render();}catch(e){setMessage(e.message,"error");}
 }
 function acknowledgment(r){
  if(!state.session.features?.acknowledgments)return null;
