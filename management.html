@@ -25,6 +25,7 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
  
 .registration-form{display:grid;gap:16px;margin:18px 0}.registration-form .btn{width:100%}.registration-rank{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border,#33343b);border-radius:9px;padding:12px;margin-top:18px}.registration-form .field{margin:0}.trend-card{margin:17px 0;padding:20px}.trend-summary{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0 18px}.trend-summary>div{display:grid;gap:6px}.trend-score{font-size:29px;line-height:1;font-weight:800}.trend-delta{font-size:18px}.trend-up{color:#7bd7aa}.trend-down{color:#ff8b9a}.trend-chart{display:flex;gap:11px;align-items:stretch;min-width:0}.trend-axis{display:flex;flex-direction:column;justify-content:space-between;height:116px;font-size:10px;color:#a4a6af}.trend-bars{display:flex;flex:1;gap:clamp(6px,2vw,20px);min-width:0;justify-content:space-around;align-items:stretch}.trend-column{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0}.trend-track{height:116px;position:relative;width:100%;max-width:70px;background:#25262e;border-radius:6px;display:flex;align-items:flex-end;overflow:visible}.trend-fill{position:relative;min-height:2px;width:100%;background:linear-gradient(180deg,#ed5470,#bc1738);border-radius:5px 5px 3px 3px}.trend-value{position:absolute;bottom:100%;margin-bottom:3px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:#e9e9eb;white-space:nowrap}.trend-date{font-size:10px;color:#a4a6af;white-space:nowrap}.ack-block{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.09);padding-top:16px;margin-top:14px}.ack-block .grow{flex:1;min-width:175px}.ack-block p{margin-top:5px}.ack-block .btn{flex-shrink:0}
 @media(max-width:560px){.trend-bars{gap:6px}.trend-value,.trend-date{font-size:9px}.ack-block .btn{width:100%}}
+.directory-rank-heading th{background:#24242c;border-top:1px solid var(--border);text-transform:none;letter-spacing:0;padding:11px 16px}.directory-rank-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.directory-rank-title strong{font-size:13px;color:#f2f2f5}.directory-rank-title .sub{font-size:11px;font-weight:500;color:#a7a9b2}
 </style>
 </head>
 <body>
@@ -211,7 +212,19 @@ function assignments(){
 function directory(){
  const s=state.session,search=input("search","search",state.search,"Search name or City ID"),ranks=select("rank",["All",...RANKS].map(r=>({value:r,label:r==="All"?"All ranks":RANK_LABEL[r]||r})),state.rankFilter);
  const list=div("");
- const rebuild=()=>{state.search=search.value;state.rankFilter=ranks.value;const q=state.search.toLowerCase().trim();const members=state.members.filter(m=>(state.rankFilter==="All"||m.rank===state.rankFilter)&&(!q||(m.display_name+" "+m.city_id).toLowerCase().includes(q)));list.replaceChildren(members.length?makeTable(["Member","Rank","City ID","Roster status",""],members.map(m=>[div("profile-title",avatar(m.display_name),div("",txt("div",m.display_name,"name"),m.discord_id===s.discordId?txt("span","Your profile","sub"):null)),rankBadge(m.rank),m.city_id,pill(m.active===1?"Active":"Inactive",m.active===1?"good":""),div("badge-row",btn("View record",()=>openProfile(m.discord_id,m),"sm"),s.permissions.admin?btn("Edit",()=>memberDialog(m),"sm subtle"):null)])):div("card",empty("No members found","Try a different filter or add a management member.")));};
+ const groups={"00":"00 · Ownership","01":"01","02":"02",GM:"General Managers",Manager:"Managers",DM:"Deputy Managers"};
+ const memberRow=m=>E("tr",{},[div("profile-title",avatar(m.display_name),div("",txt("div",m.display_name,"name"),m.discord_id===s.discordId?txt("span","Your profile","sub"):null)),rankBadge(m.rank),m.city_id,pill(m.active===1?"Active":"Inactive",m.active===1?"good":""),div("badge-row",btn("View record",()=>openProfile(m.discord_id,m),"sm"),s.permissions.admin?btn("Edit",()=>memberDialog(m),"sm subtle"):null)].map(c=>E("td",{},c)));
+ const rebuild=()=>{
+  state.search=search.value;state.rankFilter=ranks.value;
+  const q=state.search.toLowerCase().trim();
+  const members=state.members.filter(m=>(state.rankFilter==="All"||m.rank===state.rankFilter)&&(!q||(m.display_name+" "+m.city_id).toLowerCase().includes(q)));
+  const sections=RANKS.map(rank=>{
+   const group=members.filter(m=>m.rank===rank).sort((a,b)=>(b.active-a.active)||a.display_name.localeCompare(b.display_name,undefined,{sensitivity:"base"}));
+   if(!group.length)return null;
+   return E("tbody",{},E("tr",{class:"directory-rank-heading"},E("th",{colSpan:5,scope:"rowgroup"},div("directory-rank-title",txt("strong",groups[rank]||rank),txt("span",group.length+" member"+(group.length===1?"":"s"),"sub")))),group.map(memberRow));
+  });
+  list.replaceChildren(members.length?div("table-wrap",E("table",{},E("thead",{},E("tr",{},["Member","Rank","City ID","Roster status",""].map(h=>E("th",{},h)))),sections)):div("card",empty("No members found","Try a different filter or add a management member.")));
+ };
  search.addEventListener("input",rebuild);ranks.addEventListener("change",rebuild);rebuild();
  return div("",heading("Management records","Select a management member to read their evaluations.",s.permissions.admin?[btn("Add member",()=>memberDialog(),"primary","Plus")]:[]),div("toolbar",E("div",{class:"search"},search),ranks),list);
 }
