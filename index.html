@@ -108,12 +108,13 @@ const academy=[
 function certifications(){
 const studioLink='<a class="cert-cta" href="'+links.studio+'" target="_blank" rel="noopener noreferrer">Open Certification Studio ↗</a>';
 const roles=[
+{title:'Welcome to the Family',color:'#e6b497',status:'First milestone',desc:'Complete initial Apprentice training and successfully service your first customer vehicle with supervision, including payment and panel deposit. Your trainer verifies completion and creates your Family welcome poster. This is a celebration, not a promotion test.'},
 {title:'Certified Mechanic',color:'#ff6979',status:'Available',desc:'Earned by an Apprentice who independently demonstrates a full customer transaction: accurate pricing, verified payment, upgrades, and panel deposit. Management verifies readiness in the Certification Studio.'},
 {title:'Certified Recruiter',color:'#a5d6eb',status:'Available',desc:'Complete one Recruiter Class before requesting the promotion test. Pass the test and receive approval from a Manager+ or certified promoter. Classes run Sunday 3 PM PST / 6 PM EST and Wednesday 5 PM PST / 8 PM EST. Contact a Manager+ for a makeup class if needed.'},
 {title:'Certified Tow Operator',color:'#f5c76b',status:'Available',desc:'Successfully complete the official Tow Truck Class or receive approved tow operator training.'}
 ];
 return roles.map(({title,color,status,desc})=>'<section class="panel cert-role" style="--role:'+color+'"><div class="cert-role-head"><h2>'+title+'</h2><span class="cert-status">'+status+'</span></div><p>'+desc+'</p></section>').join('')+
-panel('Management certification studio','<p>Confirm the employee has already met the official certification requirements. The checklist is not an additional assessment. Once all requirements are personally verified, upload the employee’s in-game photo, create their official certification graphic and personalized message, and post both in the corresponding Discord certification channel.</p><div class="cert-studio"><div><h3>Verification & photo</h3><p class="muted">One checklist, one photo upload, one official announcement. Authorized management only.</p></div>'+studioLink+'</div>');
+panel('Management certification studio','<p>Confirm the employee has already met the requirements for their Family welcome or official certification. The checklist is not an additional assessment. Once all requirements are personally verified, upload the employee’s in-game photo, create their graphic and personalized message, and post both in the corresponding Discord channel.</p><div class="cert-studio"><div><h3>Verification & photo</h3><p class="muted">Authorized trainers verify Family welcomes; authorized management verifies certifications.</p></div>'+studioLink+'</div>');
 }
 
 
@@ -1386,9 +1387,6 @@ async function lbManagement(page=0){
 }
 
 render(location.hash.slice(1));</script></html>
-
-
-
 
 
 
