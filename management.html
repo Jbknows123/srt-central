@@ -29,6 +29,9 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
 
 .coverage-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.coverage-metric{background:#202129;padding:14px;border-radius:8px;display:flex;flex-direction:column;gap:8px;min-width:0}.coverage-metric strong{font-size:25px;line-height:1.1}.coverage-warn{color:#f0cb78}.coverage-breakdown{border-top:1px solid var(--border);margin-top:17px;padding-top:14px}.coverage-breakdown h3{font-size:14px}.coverage-row{display:grid;grid-template-columns:1.35fr repeat(3,.85fr) minmax(110px,auto);align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}.coverage-row .pill{justify-self:end}.coverage-missing{border:1px solid rgba(220,172,75,.35);background:rgba(182,129,44,.07);padding:12px;border-radius:8px;margin-top:15px}.coverage-missing p{margin-top:5px}.plan-list{max-height:52vh;overflow:auto}.plan-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}.plan-row select{max-width:52%;min-width:120px}.plan-row p{margin:4px 0}.personal-reminder{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.personal-reminder p{margin-top:5px}.completed-fold{margin-top:16px}.completed-fold summary{cursor:pointer;font-size:14px;font-weight:650}.completed-fold .simple-actions{margin-top:12px}.reminder-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#202129;border:1px solid var(--border);padding:12px;border-radius:8px;font:inherit;font-size:12px;line-height:1.65}.row-actions{flex-wrap:wrap}
 @media(max-width:850px){.coverage-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-row{grid-template-columns:1fr 1fr;gap:6px}.coverage-row .pill{justify-self:start}.plan-row{align-items:flex-start;flex-direction:column}.plan-row select{max-width:none;width:100%}}
+
+/* Employee checkup workspace */
+.checkup-week-row{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-bottom:16px}.checkup-week-row select{width:auto;min-width:210px}.checkup-panel{margin-top:17px}.checkup-progress .grid-3>div{padding:6px 14px;border-right:1px solid var(--border)}.checkup-progress .grid-3>div:last-child{border-right:0}.checkup-meter{margin-top:8px;min-width:112px}.checkup-mini .progress-row{font-size:11px;gap:6px;white-space:nowrap}.checkup-record{border-top:1px solid var(--border);padding:14px 0}.checkup-record:first-of-type{margin-top:10px}.checkup-record summary{cursor:pointer;list-style:none}.checkup-record summary::-webkit-details-marker{display:none}.checkup-record-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.checkup-record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:15px 0 8px}.checkup-record-details .text-section{margin:0}.checkup-record-details .text-section p{white-space:pre-wrap;overflow-wrap:anywhere}.checkup-transition{margin-top:14px;border:1px solid var(--border);padding:14px;border-radius:9px;text-align:left}.checkup-transition p{margin-top:5px}.checkup-rating-guide{font-size:12px;color:var(--muted);line-height:1.6;padding:11px 13px;border:1px solid var(--border);border-radius:8px;margin:10px 0 15px}.prior-goals{margin:12px 0;padding:14px;border-radius:8px;background:var(--panel2);white-space:pre-wrap;overflow-wrap:anywhere}.checkup-auto-total{font-size:27px;font-weight:760;margin:12px 0}.checkup-panel .table-wrap{margin-top:12px}@media(max-width:720px){.checkup-week-row{justify-content:space-between}.checkup-week-row select{min-width:0;width:70%}.checkup-progress .grid-3{grid-template-columns:1fr}.checkup-progress .grid-3>div{border-right:0;border-bottom:1px solid var(--border);padding:12px 0}.checkup-progress .grid-3>div:last-child{border-bottom:0}.checkup-record-head{flex-wrap:wrap}.checkup-record-details{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -40,7 +43,7 @@ const API="https://auth.srtmotorsrp.com";
 const CENTRAL="https://central.srtmotorsrp.com";
 const RANKS=["00","01","02","GM","Manager","DM"];
 const RANK_LABEL={"00":"Ownership","01":"01","02":"02",GM:"General Manager",Manager:"Manager",DM:"Deputy Manager",Legal:"Legal Team"};
-const state={session:null,week:"",weeks:[],overview:null,members:[],tab:"Assignments",profile:null,assignment:null,ratings:[],message:null,busy:false,request:0,search:"",rankFilter:"All"};
+const state={session:null,week:"",weeks:[],overview:null,members:[],tab:"Assignments",profile:null,assignment:null,ratings:[],message:null,busy:false,request:0,search:"",rankFilter:"All",checkups:null,checkupOverview:null,checkupWeek:"",checkupSubject:null,checkupLoading:false,checkupError:null,evaluationContext:null};
 const app=document.querySelector("#app"),dialog=document.querySelector("#dialog");
 const E=(tag,props={},...children)=>{const el=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(v===null||v===undefined||v===false)continue;if(k==="class")el.className=v;else if(k==="text")el.textContent=v;else if(k==="on")Object.entries(v).forEach(([event,fn])=>el.addEventListener(event,fn));else if(k==="style")Object.assign(el.style,v);else if(k in el)el[k]=v;else el.setAttribute(k,v===true?"":v);}const append=x=>{if(x===null||x===undefined||x===false)return;if(Array.isArray(x))x.forEach(append);else el.append(x instanceof Node?x:document.createTextNode(String(x)));};children.forEach(append);return el;};
 const div=(cls,...children)=>E("div",{class:cls},...children);
@@ -71,7 +74,7 @@ async function api(path,data){
  if(!response.ok)throw Object.assign(new Error(result.error||"Request failed."),{status:response.status});return result;
 }
 function loginView(title,description,error=null,action=true){
- state.session=null;state.members=[];state.overview=null;state.weeks=[];state.profile=null;state.assignment=null;dialog.close();dialog.replaceChildren();
+ state.session=null;state.members=[];state.overview=null;state.weeks=[];state.profile=null;state.assignment=null;state.checkups=null;state.checkupOverview=null;state.checkupWeek="";state.checkupSubject=null;state.evaluationContext=null;dialog.close();dialog.replaceChildren();
  const box=div("login-card",brand(),txt("h1",title),txt("p",description,"muted"),action?link("Sign in with Discord",API+"/login?return=management","primary"):btn("Try again",boot,"primary"),error?div("statusbar error",error):null,E("a",{href:CENTRAL+"/",class:"back"},"← Back to SRT Central"),txt("p","Management access is verified against your current roles in the SRT Discord server.","notice"));
  app.replaceChildren(div("login",box));
 }
@@ -104,11 +107,12 @@ async function mutation(path,data,success,after){
 }
 function navItems(){
  const s=state.session;if(!s)return [];
- if(s.permissions.admin)return [["Assignments","Weekly evaluations"],["Directory","Management records"],["My Evaluations","My evaluations"],["Settings","Administration"]];
+ const c=s.features?.checkups?[["Checkups","Employee checkups"]]:[];
+ if(s.permissions.admin)return [["Assignments","Weekly evaluations"],...c,["Directory","Management records"],["My Evaluations","My evaluations"],["Settings","Administration"]];
  if(s.rank==="Legal")return [["Directory","Management records"]];
- if(s.rank==="01")return [["Assignments","To complete"],["My Evaluations","My evaluations"],["Directory","Management records"]];
- if(s.permissions.evaluate)return [["Assignments","To complete"],["My Evaluations","My evaluations"]];
- return [["My Evaluations","My evaluations"]];
+ if(s.rank==="01")return [["Assignments","To complete"],...c,["My Evaluations","My evaluations"],["Directory","Management records"]];
+ if(s.permissions.evaluate)return [["Assignments","To complete"],...c,["My Evaluations","My evaluations"]];
+ return [["My Evaluations","My evaluations"],...c];
 }
 function defaultTab(){return navItems()[0]?.[0]||"My Evaluations";}
 function tabLabel(tab){return navItems().find(n=>n[0]===tab)?.[1]||({Evaluation:"Complete evaluation",Profile:"Evaluation record",Dashboard:"Weekly evaluations"}[tab]||tab);}
@@ -119,6 +123,7 @@ function goto(tab){
  if(!navItems().some(n=>n[0]===tab))tab=defaultTab();
  state.tab=tab;state.profile=null;state.assignment=null;state.search="";state.rankFilter="All";clearMessage();
  if(tab==="My Evaluations"){openMyEvaluations();return;}
+ if(tab==="Checkups"){loadCheckups(checkupCurrent(),state.session.discordId);return;}
  render();window.scrollTo(0,0);
 }
 function formField(label,input,help=null,full=false){const id=input.id||("field-"+crypto.randomUUID());input.id=id;if(input.tagName==="DIV"){input.setAttribute("role","group");input.setAttribute("aria-label",label);const controls=input.querySelectorAll("input");controls.forEach((el,i)=>el.setAttribute("aria-label",label+" — "+(el.placeholder||String(i+1))));}return div("field"+(full?" full":""),E("label",{htmlFor:input.tagName==="DIV"?undefined:id},label),input,help?txt("small",help):null);}
@@ -145,7 +150,7 @@ function render(){
  const s=state.session,owner=s.permissions.admin;
  const nav=E("nav",{class:owner?"nav":"simple-nav","aria-label":"Management navigation"},navItems().map(([n,label])=>{
   const active=n===state.tab||(n==="Assignments"&&(state.tab==="Evaluation"||state.tab==="Dashboard"))||(n==="Directory"&&state.tab==="Profile"&&state.profile?.back==="Directory")||(n==="Assignments"&&state.tab==="Profile"&&state.profile?.back==="Assignments");
-  return E("button",{class:active?"active":"",on:{click:()=>goto(n)},"aria-current":active?"page":null},ico(n==="My Evaluations"?"History":n),label);
+  return E("button",{class:active?"active":"",on:{click:()=>goto(n)},"aria-current":active?"page":null},ico(n==="My Evaluations"?"History":n==="Checkups"?"Assignments":n),label);
  }),E("a",{href:CENTRAL+"/"},ico("External"),"SRT Central"));
  const showWeek=["Assignments","Dashboard"].includes(state.tab);
  const weekControl=div(owner?"week-control":"simple-week",txt("label","Evaluation week"),weekSelect());
@@ -153,7 +158,7 @@ function render(){
  let view;
  if(state.busy)view=loading();
  else if(!state.overview)view=empty("Unable to load workspace","Try loading the workspace again.",btn("Retry",()=>refreshData(),"primary"));
- else switch(state.tab){case "Dashboard":case "Assignments":view=assignments();break;case "Directory":view=directory();break;case "History":case "My Evaluations":view=myEvaluations();break;case "Profile":view=profile();break;case "Evaluation":view=evaluation();break;case "Settings":view=settings();break;default:view=assignments();}
+ else switch(state.tab){case "Dashboard":case "Assignments":view=assignments();break;case "Directory":view=directory();break;case "History":case "My Evaluations":view=myEvaluations();break;case "Profile":view=profile();break;case "Evaluation":view=evaluation();break;case "Settings":view=settings();break;case "Checkups":view=checkups();break;default:view=assignments();}
  const narrow=["Evaluation","My Evaluations","Profile"].includes(state.tab);
  if(owner){
   const sidebar=E("aside",{class:"sidebar"},brand(),div("",txt("div","Management","nav-label"),nav),div("account",avatar(s.username),div("",txt("strong",s.username),txt("span",RANK_LABEL[s.rank]||s.rank,"sub")),E("button",{class:"logout",title:"Sign out",on:{click:logout}},ico("Logout"))));
@@ -261,7 +266,7 @@ function assignments(){
  const rows=admin?o.assignments:o.assignments.filter(a=>a.evaluator_id===s.discordId);
  const pending=rows.filter(a=>a.status==="pending"),completed=rows.filter(a=>a.status==="submitted");
  const sort=(a,b)=>RANKS.indexOf(a.subject_rank)-RANKS.indexOf(b.subject_rank)||a.subject_name.localeCompare(b.subject_name);pending.sort(sort);completed.sort(sort);
- const card=a=>div("review-row",div("identity",avatar(a.subject_name),div("",txt("strong",a.subject_name),txt("p",(RANK_LABEL[a.subject_rank]||a.subject_rank)+" · City ID "+a.subject_city_id+(admin?" · Evaluator: "+a.evaluator_name:""),"sub"),a.status==="pending"&&a.needs_reassignment?txt("p",admin?"Rank or roster changed. Reassign before submission.":"Contact ownership to update this assignment.","sub"):null)),div("row-actions",a.status==="pending"&&a.needs_reassignment?pill("Needs reassignment","warn"):statusPill(a.status),admin&&a.status==="submitted"?pill(a.acknowledged_at?"Feedback read":"Not read",a.acknowledged_at?"good":"warn"):null,hasAssignment(a)?btn("Fill out evaluation",()=>startEvaluation(a),"primary"):null,a.status==="submitted"?btn("Read evaluation",()=>openProfile(a.subject_id,a),""):null,admin&&open?(a.status==="submitted"?btn("Reopen",()=>reopenDialog(a),"sm subtle"):btn("Reassign",()=>assignDialog(a),"sm subtle")):null));
+ const card=a=>div("review-row",div("identity",avatar(a.subject_name),div("",txt("strong",a.subject_name),txt("p",(RANK_LABEL[a.subject_rank]||a.subject_rank)+" · City ID "+a.subject_city_id+(admin?" · Evaluator: "+a.evaluator_name:""),"sub"),a.status==="pending"&&a.needs_reassignment?txt("p",admin?"Rank or roster changed. Reassign before submission.":"Contact ownership to update this assignment.","sub"):null,a.checkups_logged!==undefined?txt("p","Portal checkups: "+a.checkups_logged+" / 5"+(a.checkups_automatic?"":" · transition/manual"),"sub"):null)),div("row-actions",a.status==="pending"&&a.needs_reassignment?pill("Needs reassignment","warn"):statusPill(a.status),admin&&a.status==="submitted"?pill(a.acknowledged_at?"Feedback read":"Not read",a.acknowledged_at?"good":"warn"):null,hasAssignment(a)?btn("Fill out evaluation",()=>startEvaluation(a),"primary"):null,a.status==="submitted"?btn("Read evaluation",()=>openProfile(a.subject_id,a),""):null,admin&&open?(a.status==="submitted"?btn("Reopen",()=>reopenDialog(a),"sm subtle"):btn("Reassign",()=>assignDialog(a),"sm subtle")):null));
  const section=(title,items)=>items.length?div("",E("h2",{class:"section-label"},title,txt("small",String(items.length))),div("simple-actions",items.map(card))):null;
  if(admin){
   const mine=pending.filter(a=>a.evaluator_id===s.discordId),others=pending.filter(a=>a.evaluator_id!==s.discordId);
@@ -333,7 +338,7 @@ function ratingBars(v){return div("badge-row",div("rating-bars",[1,2,3,4,5].map(
 function section(title,body){return div("text-section",txt("h3",title),txt("p",body||"—"))}
 function historyCard(r,expanded=false){
  const focus=div("feedback-focus",div("text-section",txt("h3","What went well"),txt("p",r.positive_contributions||"—")),div("text-section improve",txt("h3","What you need to improve"),txt("p",r.areas_for_improvement||"—")),div("text-section",txt("h3","Goals for next week"),txt("p",r.next_week_expectations||"—")));
- const detail=div("history-detail",focus,div("fact-grid",div("fact",txt("span","Duty hours","sub"),txt("strong",formatDuration(r.duty_minutes)+(r.duty_target_minutes===null?"":" / "+formatDuration(r.duty_target_minutes))),E("div",{style:{marginTop:"8px"}},requirementStatus(r.duty_minutes,r.duty_target_minutes))),div("fact",txt("span","Employee checkups","sub"),txt("strong",r.checkups_status==="verified"?(r.checkups_completed+(r.checkups_target===null?"":" / "+r.checkups_target)):r.checkups_status==="unverified"?"Unverified":"N/A"),E("div",{style:{marginTop:"8px"}},r.checkups_status==="not_applicable"?pill("Not applicable"):requirementStatus(r.checkups_completed,r.checkups_target)))),div("",txt("h3","Leadership performance"),state.session.criteria.map((c,i)=>div("rating-display",txt("span",c),ratingBars(r.ratings[i])))),section("Active warnings",r.active_warnings),section("Reason for recommendation",r.recommendation_reason),acknowledgment(r));detail.hidden=!expanded;
+ const detail=div("history-detail",focus,div("fact-grid",div("fact",txt("span","Duty hours","sub"),txt("strong",formatDuration(r.duty_minutes)+(r.duty_target_minutes===null?"":" / "+formatDuration(r.duty_target_minutes))),E("div",{style:{marginTop:"8px"}},requirementStatus(r.duty_minutes,r.duty_target_minutes))),div("fact",txt("span","Employee checkups","sub"),txt("strong",r.checkups_status==="verified"?(r.checkups_completed+(r.checkups_target===null?"":" / "+r.checkups_target)):r.checkups_status==="unverified"?"Unverified":"N/A"),E("div",{style:{marginTop:"8px"}},r.checkups_status==="not_applicable"?pill("Not applicable"):requirementStatus(r.checkups_completed,r.checkups_target)))),div("",txt("h3","Leadership performance"),state.session.criteria.map((c,i)=>div("rating-display",txt("span",c),ratingBars(r.ratings[i])))),section("Active warnings",r.active_warnings),r.progress_status&&r.progress_status!=="no_prior"?div("text-section",txt("h3","Previous goals follow-up"),pill(PROGRESS_LABEL[r.progress_status]||r.progress_status),r.prior_week?txt("p","Goals from "+fmtWeek(r.prior_week),"sub"):null,txt("p",r.prior_expectations||"—"),txt("p",r.progress_notes||"—")):null,r.checkup_source?txt("p",r.checkup_source==="portal"?"Checkup total verified from portal records.":"Checkup total manually verified for this period.","sub"):null,r.recommendation_reason?section("Reason for recommendation",r.recommendation_reason):null,acknowledgment(r));detail.hidden=!expanded;
  const expand=btn(expanded?"Hide details":"Read evaluation",()=>{detail.hidden=!detail.hidden;expand.textContent=detail.hidden?"Read evaluation":"Hide details";expand.setAttribute("aria-expanded",String(!detail.hidden));},"sm subtle");expand.setAttribute("aria-expanded",String(expanded));
  return div("card history-card",div("history-summary",div("grow",div("badge-row",txt("h3",fmtWeek(r.week_start)),r.revision>1?pill("Revision "+r.revision):null),txt("p","Evaluated by "+r.evaluator_name,"sub"),E("div",{class:"badge-row",style:{marginTop:"7px"}},r.recommendation?pill(r.recommendation,["Exceeding Expectations","Meeting Expectations","Maintain Rank","Promotion Consideration"].includes(r.recommendation)?"good":r.recommendation==="Needs Improvement"?"warn":"red"):null,state.session.features?.acknowledgments&&r.acknowledged_at?pill("Read","good"):null)),div("",txt("div",r.score===null?"N/A":r.score+"%","history-score"),txt("label",r.points+"/"+r.max_points+" points"),r.calculated_score!=null?txt("p","Original reported score · rounded "+r.calculated_score+"%","sub"):null),expand),detail);
 }
@@ -379,10 +384,101 @@ function settings(){
  ["Legal Team","Read-only access to evaluation records."]
  ].map(([rank,desc])=>div("list-row",div("grow",txt("strong",rank),txt("p",desc,"sub"))))));
 }
-function startEvaluation(a){if(!hasAssignment(a))return;state.tab="Evaluation";state.assignment=a;state.ratings=Array(6).fill(undefined);clearMessage();render();window.scrollTo(0,0);}
+const CHECKUP_RANK_OPTIONS=[["Apprentice","Apprentice"],["Mechanic","Mechanic"],["Recruiter","Recruiter"],["DM","Deputy Manager"],["Manager","Manager"],["GM","General Manager"],["02","02"],["01","01"],["Other","Other"]];
+const CHECKUP_CONDITION_LABEL={great:"Doing great",good:"Doing well",support:"Needs additional support",concern:"Has concerns"};
+const PROGRESS_LABEL={met:"Met expectations",partial:"Partially met",not_met:"Not met",not_assessed:"Not assessed",no_prior:"No prior review"};
+const RANK_FOCUS={"01":"Guide 02 leadership, hold departments accountable, and support strategic decisions.","02":"Develop GMs and management, oversee operations, and lead by example.","GM":"Develop Managers and DMs, keep the shop running, and address performance issues proactively.","Manager":"Lead the shop independently, support employees and resolve issues confidently.","DM":"Provide employee support, supervise the shop, learn leadership and take initiative."};
+function shiftWeek(week,n){const d=new Date(week+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n*7);return d.toISOString().slice(0,10);}
+function checkupError(message){const e=dialog.querySelector(".dialog-error");if(e){e.textContent=message;e.className="statusbar dialog-error error";e.hidden=false;}else setMessage(message,"error");}
+function checkupCurrent(){return state.checkups?.policy?.currentWeek||state.session?.checkupPolicy?.currentWeek||monday();}
+async function loadCheckups(week=state.checkupWeek||checkupCurrent(),subject=state.checkupSubject||state.session.discordId){
+ const req=++state.request;state.tab="Checkups";state.checkupWeek=week;state.checkupSubject=subject;state.checkupLoading=true;state.checkupError=null;render();
+ try{
+  const path="/management/checkups?week="+encodeURIComponent(week)+"&subject="+encodeURIComponent(subject);
+  const [own,overview]=await Promise.all([api(path),state.session.permissions.evaluate?api("/management/checkups/overview?week="+encodeURIComponent(week)):Promise.resolve(null)]);
+  if(req!==state.request||state.tab!=="Checkups")return;
+  state.checkups=own;state.checkupOverview=overview;state.checkupLoading=false;render();
+ }catch(e){if(req!==state.request||state.tab!=="Checkups")return;state.checkupLoading=false;state.checkupError=e.message;if(e.status===401){loginView("Session expired","Sign in again to continue.");return;}render();}
+}
+function checkupWeekPicker(){
+ const current=checkupCurrent(),weeks=[...new Set([state.checkupWeek,current,...Array.from({length:26},(_,i)=>shiftWeek(current,-i)),...state.weeks.map(w=>w.week_start)])].filter(Boolean).sort().reverse();
+ const picker=select("checkupWeek",weeks.map(w=>({label:fmtWeek(w)+(w===current?" · current":""),value:w})),state.checkupWeek);
+ picker.setAttribute("aria-label","Checkup week");picker.addEventListener("change",()=>loadCheckups(picker.value,state.checkupSubject));return picker;
+}
+function checkupMeter(value,target){
+ const pct=Math.min(100,target?Math.round(value/target*100):0);
+ return div("checkup-meter",div("progress-row",txt("span",Math.max(0,target-value)+" remaining","muted"),txt("strong",value>=target?"Goal met":"Weekly goal")),div("progress",E("span",{style:{width:pct+"%",background:value>=target?"var(--green)":"var(--red)"}})));
+}
+function checkupRecord(r,followupOnly=false){
+ const detail=div("checkup-record-details",section("Questions or concerns",r.concerns||"None recorded"),section("Assistance or guidance",r.guidance),section("Areas for improvement",r.improvement||"None recorded"),r.followup_required?section("Follow-up action",r.followup_note):null,r.resolved_at?section("Resolution",r.resolution):null);
+ const actions=div("badge-row",
+  r.followup_required&&!r.resolved_at?btn("Resolve follow-up",()=>checkupResolveDialog(r),"sm primary"):null,
+  state.session.permissions.admin?btn("Exclude",()=>checkupVoidDialog(r),"sm subtle"):null);
+ const badge=r.followup_required?(r.resolved_at?pill("Follow-up resolved","good"):pill("Follow-up open","warn")):null;
+ return E("details",{class:"checkup-record",open:followupOnly},E("summary",{},div("checkup-record-head",div("grow",txt("strong",r.employee_name),txt("p",r.employee_rank+" · City ID "+r.employee_city_id+" · "+dateTime(r.created_at),"sub")),div("badge-row",pill(CHECKUP_CONDITION_LABEL[r.condition]||r.condition,r.condition==="great"||r.condition==="good"?"good":r.condition==="concern"?"red":"warn"),badge))),detail,actions);
+}
+function checkups(){
+ const s=state.session;
+ if(state.checkupLoading)return div("",heading("Employee checkups","Log meaningful conversations and support."),loading());
+ if(state.checkupError)return div("",heading("Employee checkups","Log meaningful conversations and support."),div("statusbar error",state.checkupError),btn("Try again",()=>loadCheckups(),"primary"));
+ const data=state.checkups;if(!data)return div("card",empty("Employee checkups","Open your checkup workspace.",btn("Open checkups",()=>loadCheckups(),"primary")));
+ const policy=data.policy,own=data.subject===s.discordId,name=state.checkupOverview?.members?.find(m=>m.discord_id===data.subject)?.display_name||memberName(data.subject),target=policy.target;
+ const summary=data.summary;
+ const title=own?"Employee checkups":name+" — employee checkups";
+ const actions=[!own?btn("My checkups",()=>loadCheckups(state.checkupWeek,s.discordId),"subtle","Back"):null,own?btn("Log employee checkup",checkupLogDialog,"primary","Plus"):null];
+ const overview=state.checkupOverview;
+ const coverage=overview?.members?.length?div("card checkup-panel",cardTitle("Management checkup progress",fmtWeek(overview.week)+" · unique employees, not total conversations"),
+  makeTable(["Manager","Checkups","Open follow-ups",""],overview.members.map(m=>[div("identity",avatar(m.display_name),div("",txt("strong",m.display_name),txt("p",RANK_LABEL[m.rank]||m.rank,"sub"))),div("checkup-mini",txt("strong",m.uniqueEmployees+" / "+target),checkupMeter(m.uniqueEmployees,target)),pill(String(m.openFollowups),m.openFollowups?"warn":"good"),s.permissions.admin?btn("View logs",()=>loadCheckups(state.checkupWeek,m.discord_id),"sm"):null]))):null;
+ const records=div("card checkup-panel",cardTitle("Checkup history",fmtWeek(data.week)),data.records.length?data.records.map(r=>checkupRecord(r)):empty("No checkups logged",own?"Log your first conversation with an employee.":"No records for this week."));
+ const followups=div("card checkup-panel",cardTitle("Open follow-ups","Outstanding actions stay here until resolved, even after weekly reset."),data.followups.length?data.followups.map(r=>checkupRecord(r,true)):empty("All caught up","No unresolved follow-up actions."));
+ const progress=div("card checkup-progress",div("grid-3",div("",txt("p","Unique employees","stat-label"),txt("div",summary.uniqueEmployees+" / "+target,"stat-value"),checkupMeter(summary.uniqueEmployees,target)),div("",txt("p","Conversations","stat-label"),txt("div",String(summary.conversations),"stat-value"),txt("p","Repeat conversations remain in your records.","sub")),div("",txt("p","Open follow-ups","stat-label"),txt("div",String(summary.openFollowups),"stat-value"))));
+ const transition=data.week<policy.firstFullWeek?div("notice checkup-transition",txt("strong","Launch period"),txt("p","Portal logs count toward your progress. Older and transition-week evaluations can still be verified manually; automatic evaluation totals begin "+fmtWeek(policy.firstFullWeek)+".")):null;
+ return div("",heading(title,"Weekly goal: five different employees. Resets Sunday at 9 PM Eastern.",actions),div("checkup-week-row",txt("label","Checkup week"),checkupWeekPicker()),progress,transition,followups,records,coverage);
+}
+function checkupLogDialog(){
+ const requestId=crypto.randomUUID(),name=input("employeeName","text","","Full in-game name",true),city=input("employeeCityId","text","","City ID",true);
+ name.maxLength=100;city.inputMode="numeric";city.pattern="[0-9]{1,9}";city.maxLength=9;
+ const rank=select("employeeRank",[{label:"Select rank",value:""},...CHECKUP_RANK_OPTIONS.map(([value,label])=>({label,value}))],"",true);
+ const condition=select("condition",[{label:"Select how they're doing",value:""},...Object.entries(CHECKUP_CONDITION_LABEL).map(([value,label])=>({label,value}))],"",true);
+ const concerns=textarea("concerns","","Questions or concerns (if any)",2000);concerns.required=false;
+ const guidance=textarea("guidance","","What did you discuss? What assistance, encouragement or guidance did you provide?",2000);guidance.minLength=8;
+ const improvement=textarea("improvement","","Areas for improvement (if any)",2000);improvement.required=false;
+ const followup=select("followup",[{label:"No follow-up needed",value:"no"},{label:"Yes — follow up",value:"yes"}],"no",true);
+ const next=textarea("followupNote","","What is the next action?",1000);next.required=false;
+ const nextField=formField("Follow-up action",next);nextField.hidden=true;
+ followup.addEventListener("change",()=>{const yes=followup.value==="yes";next.required=yes;nextField.hidden=!yes;if(!yes)next.value="";});
+ dialogBox("Log employee checkup",div("form-grid",
+  formField("Employee name",name),formField("City ID",city),formField("Current rank",rank),formField("How is the employee doing?",condition),
+  formField("Questions or concerns",concerns,null,true),formField("Assistance or guidance provided",guidance,null,true),formField("Areas of improvement",improvement,null,true),
+  formField("Follow-up needed?",followup,null,true),nextField),async d=>{
+   try{
+    const result=await api("/management/checkups/log",{requestId,employeeName:String(d.get("employeeName")),employeeCityId:String(d.get("employeeCityId")),employeeRank:String(d.get("employeeRank")),condition:String(d.get("condition")),concerns:String(d.get("concerns")||""),guidance:String(d.get("guidance")),improvement:String(d.get("improvement")||""),followup:d.get("followup")==="yes",followupNote:String(d.get("followupNote")||"")});
+    dialog.close();dialog.replaceChildren();state.message={text:result.repeatConversation?"Conversation saved. This employee already counts toward your weekly goal.":"Checkup saved. "+result.summary.uniqueEmployees+"/5 unique employees this week.",kind:""};
+    await loadCheckups(result.week,state.session.discordId);
+   }catch(e){checkupError(e.message);}
+ }, "Save checkup");
+}
+function checkupResolveDialog(r){
+ dialogBox("Resolve follow-up",div("",txt("p",r.employee_name+" — "+r.followup_note,"muted"),formField("Resolution",textarea("resolution","","What was completed or resolved?",2000))),async d=>{
+  try{await api("/management/checkups/resolve",{checkupId:r.checkup_id,resolution:String(d.get("resolution"))});dialog.close();state.message={text:"Follow-up resolved.",kind:""};await loadCheckups();}catch(e){checkupError(e.message);}
+ },"Resolve");
+}
+function checkupVoidDialog(r){
+ dialogBox("Exclude incorrect checkup",div("",txt("p","This removes the checkup from counts but preserves its correction record.","muted"),formField("Reason",textarea("reason","","Why should this record be excluded?",1000))),async d=>{
+  try{await api("/management/checkups/void",{checkupId:r.checkup_id,reason:String(d.get("reason"))});dialog.close();state.message={text:"Incorrect checkup excluded.",kind:""};await loadCheckups();}catch(e){checkupError(e.message);}
+ },"Exclude record");
+}
+
+async function startEvaluation(a){
+ if(!hasAssignment(a))return;const request=++state.request;state.tab="Evaluation";state.assignment=a;state.ratings=Array(6).fill(undefined);state.evaluationContext={loading:true};clearMessage();render();window.scrollTo(0,0);
+ try{const context=await api("/management/evaluation-context?week="+encodeURIComponent(a.week_start)+"&subject="+encodeURIComponent(a.subject_id));if(request!==state.request||state.tab!=="Evaluation")return;state.evaluationContext=context;render();}
+ catch(e){if(request!==state.request||state.tab!=="Evaluation")return;state.evaluationContext={error:e.message};if(e.status===401){loginView("Session expired","Sign in again to continue.");return;}render();}
+}
 function evaluation(){
  const a=state.assignment;if(!a)return empty("No evaluation selected","Choose an assignment first.");
- const s=state.session,ratings=state.ratings;
+ const s=state.session,ratings=state.ratings,context=state.evaluationContext;
+ if(context?.loading)return div("",heading("Complete evaluation",a.subject_name),loading());
+ if(context?.error||!context)return div("",heading("Complete evaluation",a.subject_name),div("statusbar error",context?.error||"Unable to load evaluation context."),btn("Try again",()=>startEvaluation(a),"primary"),btn("Back",()=>goto("Assignments"),"subtle"));
  const pointsEl=txt("div","—","stat-value"),partsEl=txt("p","Select all six ratings","sub"),bar=E("span");
  const calculate=()=>{const picked=ratings.filter(x=>x!==undefined),points=ratings.reduce((t,v)=>t+(v??0),0),max=ratings.filter(v=>v!==undefined&&v!==null).length*5;pointsEl.textContent=max?Math.round(points/max*100)+"%":picked.length===6?"N/A":"—";partsEl.textContent=points+" / "+max+" points · "+picked.length+"/6 rated";bar.style.width=(max?points/max*100:0)+"%";};
  const scoreCard=div("score-inline",div("score-meta",txt("strong","Performance score"),partsEl),pointsEl);
@@ -396,21 +492,24 @@ function evaluation(){
  checkStatus.addEventListener("change",()=>{checks.disabled=checkStatus.value!=="verified";checks.required=!checks.disabled;if(checks.disabled)checks.value="";updateRequirements();});
  const dutyCard=div("card form-card",txt("h2","Weekly requirements"),div("requirements-grid",
  div("requirement-card",txt("h3","Duty hours"),txt("p","Required: "+formatDuration(requiredDuty),"facts-label"),formField("Actual hours worked",div("fields",dutyH,dutyM),"Leave blank if unverified."),dutyStatus),
- div("requirement-card",txt("h3","Employee checkups"),txt("p","Required: "+requiredCheckups+" checkups","facts-label"),formField("Verification",checkStatus),formField("Actual checkups",checks),checkBadge)));
- const ratingBlock=div("card form-card",txt("h2","Leadership performance"),txt("p","Choose 1–5 or N/A. N/A does not affect the score.","rating-scale-note"),div("ratings",s.criteria.map((label,i)=>{
+ context.automatic?div("requirement-card",txt("h3","Employee checkups"),txt("p","Verified automatically from portal records","facts-label"),txt("div",context.checkups.uniqueEmployees+" / "+requiredCheckups,"checkup-auto-total"),requirementStatus(context.checkups.uniqueEmployees,requiredCheckups),txt("p",context.checkups.openFollowups+" open follow-up(s)","sub")):
+ div("requirement-card",txt("h3","Employee checkups"),txt("p","Required: "+requiredCheckups+" checkups · transition / historical week","facts-label"),txt("p","Portal logs: "+context.checkups.uniqueEmployees+" unique employees. Include independently verified earlier journal checkups if appropriate.","sub"),formField("Verification",checkStatus),formField("Actual checkups",checks),checkBadge)));
+ const ratingBlock=div("card form-card",txt("h2","Leadership performance"),txt("p","Choose 1–5 or N/A. A 3 means the person meets expectations; a 5 should be exceptional.","rating-scale-note"),div("checkup-rating-guide",txt("strong","Rank focus: "),txt("span",RANK_FOCUS[a.subject_rank]||"Lead, support people, and uphold SRT standards."),E("div",{},"1 – Significantly below · 2 – Needs improvement · 3 – Meets · 4 – Exceeds · 5 – Exceptional")),div("ratings",s.criteria.map((label,i)=>{
   const group=div("rating-control");group.setAttribute("role","group");group.setAttribute("aria-label",label);
   const choices=[1,2,3,4,5,null];choices.forEach(v=>{const b=E("button",{type:"button",ariaPressed:"false"},v===null?"N/A":String(v));b.addEventListener("click",()=>{ratings[i]=v;Array.from(group.children).forEach(x=>{const selected=x===b;x.classList.toggle("selected",selected);x.setAttribute("aria-pressed",String(selected));});calculate();});group.append(b);});
   return div("rating-row",txt("span",label),group);
  })),scoreCard);
  const feedback=div("card form-card",txt("h2","Feedback"),div("form-grid",formField("What went well (positive contributions)",textarea("positiveContributions","","What did this person contribute this week?")),formField("What needs to improve",textarea("areasForImprovement","","What needs to improve?")),formField("Active warnings",textarea("activeWarnings","","Document active warnings, or enter None.",2000))));
- const recommendations=div("card form-card",txt("h2","Final recommendation"),div("form-grid",formField("Recommendation",select("recommendation",[{label:"Select recommendation",value:""},...s.recommendations.map(v=>({label:v,value:v}))],"",true)),formField("Reason for recommendation",textarea("recommendationReason","","Explain the decision.")),formField("Goals for next week",textarea("nextWeekExpectations","","List the next week's expectations."))));
+ const prior=context.prior;
+ const progress=prior?div("card form-card",txt("h2","Follow up on previous expectations"),txt("p","Goals from "+fmtWeek(prior.week_start),"sub"),div("prior-goals",prior.next_week_expectations),formField("How did they do?",select("progressStatus",[{label:"Select outcome",value:""},...Object.entries(PROGRESS_LABEL).filter(([v])=>v!=="no_prior").map(([value,label])=>({label,value}))],"",true)),formField("Progress and follow-up",textarea("progressNotes","","What improved? What still needs attention?",2000))):div("card form-card",txt("h2","Previous expectations"),txt("p","No earlier evaluation goals are available.","sub"));
+ const goals=div("card form-card",txt("h2","Goals for next week"),formField("Expectations",textarea("nextWeekExpectations","","Set specific, achievable goals for next week.")));
  const submit=E("button",{class:"btn primary",type:"submit"},"Submit evaluation");
  const error=div("statusbar error");error.hidden=true;
  const form=E("form",{class:"form-grid",on:{submit:async ev=>{ev.preventDefault();if(submit.disabled)return;if(ratings.some(x=>x===undefined)){error.hidden=false;error.textContent="Select a rating or N/A for each of the six leadership criteria.";return;}const d=new FormData(form);
  const optNum=(v)=>v===null||v===""?null:Number(v);
  const minutes=(h,m)=>h===null&&m===null?null:(h||0)*60+(m||0);
- const body={week:a.week_start,subjectId:a.subject_id,revision:a.revision,ratings:[...ratings],dutyMinutes:minutes(optNum(d.get("dutyH")),optNum(d.get("dutyM"))),dutyTargetMinutes:requiredDuty,checkupsStatus:d.get("checkupsStatus"),checkupsCompleted:optNum(d.get("checkupsCompleted")),checkupsTarget:requiredCheckups,positiveContributions:d.get("positiveContributions"),areasForImprovement:d.get("areasForImprovement"),activeWarnings:d.get("activeWarnings"),recommendation:d.get("recommendation"),recommendationReason:d.get("recommendationReason"),nextWeekExpectations:d.get("nextWeekExpectations")};
- submit.disabled=true;try{const result=await api("/management/submit",body);state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?".":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401)loginView("Session expired","Sign in again to continue.");}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,recommendations,error,div("form-actions",btn("Cancel",()=>goto("Assignments"),"subtle"),submit));
+ const body={week:a.week_start,subjectId:a.subject_id,revision:a.revision,ratings:[...ratings],dutyMinutes:minutes(optNum(d.get("dutyH")),optNum(d.get("dutyM"))),dutyTargetMinutes:requiredDuty,formatVersion:2,checkupsStatus:context.automatic?"verified":d.get("checkupsStatus"),checkupsCompleted:context.automatic?context.checkups.uniqueEmployees:optNum(d.get("checkupsCompleted")),checkupsTarget:requiredCheckups,positiveContributions:d.get("positiveContributions"),areasForImprovement:d.get("areasForImprovement"),activeWarnings:d.get("activeWarnings"),progressStatus:prior?d.get("progressStatus"):"no_prior",progressNotes:prior?d.get("progressNotes"):"",nextWeekExpectations:d.get("nextWeekExpectations")};
+ submit.disabled=true;try{const result=await api("/management/submit",body);state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?".":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401)loginView("Session expired","Sign in again to continue.");}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,progress,goals,error,div("form-actions",btn("Cancel",()=>goto("Assignments"),"subtle"),submit));
  calculate();
  return div("",div("heading-actions",btn("Back to assignments",()=>goto("Assignments"),"sm subtle","Back")),E("div",{style:{height:"14px"}}),heading("Complete evaluation",a.subject_name+" · "+RANK_LABEL[a.subject_rank]+" · City ID "+a.subject_city_id+" · "+fmtWeek(a.week_start)),div("evaluation-layout simple-eval",form));
 }
@@ -418,6 +517,3 @@ boot();
 </script>
 </body>
 </html>
-
-
-
