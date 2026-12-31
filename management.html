@@ -32,6 +32,7 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
 
 /* Employee checkup workspace */
 .checkup-week-row{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-bottom:16px}.checkup-week-row select{width:auto;min-width:210px}.checkup-panel{margin-top:17px}.checkup-progress .grid-3>div{padding:6px 14px;border-right:1px solid var(--border)}.checkup-progress .grid-3>div:last-child{border-right:0}.checkup-meter{margin-top:8px;min-width:112px}.checkup-mini .progress-row{font-size:11px;gap:6px;white-space:nowrap}.checkup-record{border-top:1px solid var(--border);padding:14px 0}.checkup-record:first-of-type{margin-top:10px}.checkup-record summary{cursor:pointer;list-style:none}.checkup-record summary::-webkit-details-marker{display:none}.checkup-record-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.checkup-record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:15px 0 8px}.checkup-record-details .text-section{margin:0}.checkup-record-details .text-section p{white-space:pre-wrap;overflow-wrap:anywhere}.checkup-transition{margin-top:14px;border:1px solid var(--border);padding:14px;border-radius:9px;text-align:left}.checkup-transition p{margin-top:5px}.checkup-rating-guide{font-size:12px;color:var(--muted);line-height:1.6;padding:11px 13px;border:1px solid var(--border);border-radius:8px;margin:10px 0 15px}.prior-goals{margin:12px 0;padding:14px;border-radius:8px;background:var(--panel2);white-space:pre-wrap;overflow-wrap:anywhere}.checkup-auto-total{font-size:27px;font-weight:760;margin:12px 0}.checkup-panel .table-wrap{margin-top:12px}@media(max-width:720px){.checkup-week-row{justify-content:space-between}.checkup-week-row select{min-width:0;width:70%}.checkup-progress .grid-3{grid-template-columns:1fr}.checkup-progress .grid-3>div{border-right:0;border-bottom:1px solid var(--border);padding:12px 0}.checkup-progress .grid-3>div:last-child{border-bottom:0}.checkup-record-head{flex-wrap:wrap}.checkup-record-details{grid-template-columns:1fr}}
+.draft-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);margin-bottom:10px}.draft-strip .draft-status{font-size:12px;color:var(--muted)}.draft-strip .draft-status.dirty{color:#e4c47d}.draft-strip .draft-status.failed{color:#f68a98}.draft-strip .draft-actions{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -73,6 +74,46 @@ async function api(path,data){
  let result;try{result=await response.json()}catch{throw Object.assign(new Error("The authentication service returned an unexpected response."),{status:response.status});}
  if(!response.ok)throw Object.assign(new Error(result.error||"Request failed."),{status:response.status});return result;
 }
+let activeDraft=null;
+function draftPath(kind,a){return "/management/drafts?kind="+kind+(kind==="evaluation"?"&week="+encodeURIComponent(a.week_start)+"&subject="+encodeURIComponent(a.subject_id)+"&revision="+a.revision:"");}
+function draftControls(form){
+ const fields={};for(const el of form.querySelectorAll("input[name],select[name],textarea[name]"))if(el.name)fields[el.name]=el.value;
+ return fields;
+}
+function restoreDraftControls(form,fields){
+ for(const el of form.querySelectorAll("input[name],select[name],textarea[name]"))if(typeof fields?.[el.name]==="string")el.value=fields[el.name];
+}
+function attachDraft(form,path,loaded,snapshot,onDiscard){
+ let version=loaded?.version??0,dirty=false,timer=null,inflight=null,ended=false,saved=JSON.stringify(snapshot()),lastError=null;
+ const message=txt("span",loaded?.draft?"Draft restored — private until submitted.":"Drafts autosave as you type.","draft-status");message.setAttribute("role","status");
+ const signin=E("a",{href:API+"/login?return=management",target:"_blank",rel:"noopener",class:"btn sm",hidden:true},"Sign in in a new tab");
+ function update(text,kind=""){message.textContent=text;message.className="draft-status "+kind;}
+ async function flush(){
+  if(ended)return true;
+  clearTimeout(timer);
+  if(inflight){await inflight;if(lastError)return false;return flush();}
+  const data=snapshot(),value=JSON.stringify(data);
+  if(value===saved){dirty=false;return true;}
+  dirty=true;update("Saving draft…","dirty");
+  inflight=(async()=>{
+    try{const r=await api(path,{version,draft:data});version=r.version;saved=value;lastError=null;signin.hidden=true;dirty=JSON.stringify(snapshot())!==saved;update(dirty?"More changes pending…":"Draft saved · private",dirty?"dirty":"");}
+    catch(e){lastError=e;dirty=true;signin.hidden=e.status!==401;update(e.status===401?"Session expired. Sign in in a new tab, then click Save draft. Keep this page open.":e.message+" Keep this page open and save again.","failed");}
+  })();
+  await inflight;inflight=null;
+  if(!lastError&&dirty)return flush();
+  return !lastError;
+ }
+ function changed(){if(ended)return;dirty=JSON.stringify(snapshot())!==saved;clearTimeout(timer);if(dirty){update("Unsaved changes…","dirty");timer=setTimeout(()=>flush(),600);}}
+ const end=()=>{ended=true;clearTimeout(timer);if(activeDraft===controller)activeDraft=null;};
+ const discard=async()=>{if(!confirm("Discard this private draft? Unsaved work will be removed."))return;clearTimeout(timer);if(inflight)await inflight;try{const r=await api(path,{version,discard:true});version=r.version;end();await onDiscard();}catch(e){dirty=true;update(e.message,"failed");signin.hidden=e.status!==401;}};
+ const controller={flush,changed,end,sessionExpired:()=>{signin.hidden=false;update("Session expired. Sign in in a new tab, then retry. Keep this page open.","failed");},unsaved:()=>dirty||JSON.stringify(snapshot())!==saved,busy:()=>!!inflight};
+ const bar=div("draft-strip",message,div("draft-actions",signin,btn("Save draft",()=>flush(),"sm"),btn("Discard draft",discard,"sm subtle")));
+ form.prepend(bar);
+ form.addEventListener("input",changed);form.addEventListener("change",changed);form.addEventListener("focusout",()=>{if(dirty)flush();});
+ activeDraft=controller;return controller;
+}
+window.addEventListener("beforeunload",ev=>{if(activeDraft?.unsaved()||activeDraft?.busy()){ev.preventDefault();ev.returnValue="";}});
+async function leaveDraft(){const draft=activeDraft;if(!draft)return true;if(!await draft.flush())return false;draft.end();return true;}
 function loginView(title,description,error=null,action=true){
  state.session=null;state.members=[];state.overview=null;state.weeks=[];state.profile=null;state.assignment=null;state.checkups=null;state.checkupOverview=null;state.checkupWeek="";state.checkupSubject=null;state.evaluationContext=null;dialog.close();dialog.replaceChildren();
  const box=div("login-card",brand(),txt("h1",title),txt("p",description,"muted"),action?link("Sign in with Discord",API+"/login?return=management","primary"):btn("Try again",boot,"primary"),error?div("statusbar error",error):null,E("a",{href:CENTRAL+"/",class:"back"},"← Back to SRT Central"),txt("p","Management access is verified against your current roles in the SRT Discord server.","notice"));
@@ -92,7 +133,7 @@ function registrationView(){
  const form=E("form",{class:"registration-form",on:{submit:async ev=>{ev.preventDefault();if(save.disabled)return;save.disabled=true;err.hidden=true;try{await api("/management/register",{displayName:n.value.trim(),cityId:city.value.trim()});await boot();}catch(e){err.textContent=e.message;err.hidden=false;save.disabled=false;}}}},formField("In-city name",n),formField("City ID",city),err,save);
  app.replaceChildren(div("login",div("login-card",brand(),txt("h1","Set up your profile"),txt("p","You're signed in as "+ses.username+". Enter your in-city details once.","muted"),div("registration-rank",txt("span","Verified Discord rank","sub"),rankBadge(ses.rank)),form,btn("Sign out",logout,"subtle"))));
 }
-async function logout(){try{await api("/logout",{});}catch(e){setMessage("Sign-out could not be completed: "+e.message,"error");return;}loginView("Signed out","Your management session has ended.");}
+async function logout(){if(!await leaveDraft())return;try{await api("/logout",{});}catch(e){setMessage("Sign-out could not be completed: "+e.message,"error");return;}loginView("Signed out","Your management session has ended.");}
 async function refreshData(week=state.week){
  const request=++state.request;state.week=week;state.busy=true;render();
  try{
@@ -117,7 +158,8 @@ function navItems(){
 function defaultTab(){return navItems()[0]?.[0]||"My Evaluations";}
 function tabLabel(tab){return navItems().find(n=>n[0]===tab)?.[1]||({Evaluation:"Complete evaluation",Profile:"Evaluation record",Dashboard:"Weekly evaluations"}[tab]||tab);}
 function directoryAllowed(){return navItems().some(n=>n[0]==="Directory");}
-function goto(tab){
+async function goto(tab){
+ if(!await leaveDraft())return;
  if(tab==="Dashboard")tab="Assignments";
  if(tab==="History")tab="My Evaluations";
  if(!navItems().some(n=>n[0]===tab))tab=defaultTab();
@@ -130,12 +172,15 @@ function formField(label,input,help=null,full=false){const id=input.id||("field-
 function input(name,type="text",value="",placeholder="",required=false){return E("input",{name,type,value:String(value??""),placeholder,required});}
 function select(name,options,value="",required=false){const e=E("select",{name,required},options.map(o=>E("option",{value:o.value},o.label)));e.value=value;return e}
 function textarea(name,value="",placeholder="",maxLength=4000){return E("textarea",{name,value,placeholder,required:true,maxLength,rows:3});}
-function dialogBox(title,body,onSubmit,saveLabel="Save"){
+function dialogBox(title,body,onSubmit,saveLabel="Save",beforeClose=null){
+ const close=async()=>{if(!beforeClose||await beforeClose())dialog.close();};
  dialog.replaceChildren();
  const error=div("statusbar dialog-error");error.hidden=true;
  const submit=E("button",{type:"submit",class:"btn primary"},saveLabel);
- const form=E("form",{class:"form-grid",on:{submit:async ev=>{ev.preventDefault();if(submit.disabled)return;submit.disabled=true;try{await onSubmit(new FormData(form));}finally{submit.disabled=false;}}}},body,error,div("form-actions",btn("Cancel",()=>dialog.close(),"subtle"),submit));
- dialog.append(div("dialog-inner",div("dialog-header",txt("h2",title),E("button",{class:"iconbtn",type:"button",title:"Close",on:{click:()=>dialog.close()}},ico("Close"))),form));dialog.showModal();
+ const form=E("form",{class:"form-grid",on:{submit:async ev=>{ev.preventDefault();if(submit.disabled)return;submit.disabled=true;try{await onSubmit(new FormData(form));}finally{submit.disabled=false;}}}},body,error,div("form-actions",btn(beforeClose?"Save draft & close":"Cancel",close,"subtle"),submit));
+ dialog.append(div("dialog-inner",div("dialog-header",txt("h2",title),E("button",{class:"iconbtn",type:"button",title:"Close",on:{click:close}},ico("Close"))),form));
+ if(beforeClose){const handler=ev=>{ev.preventDefault();close();};dialog.addEventListener("cancel",handler);dialog.addEventListener("close",()=>dialog.removeEventListener("cancel",handler),{once:true});}
+ dialog.showModal();return form;
 }
 function weekSelect(){
  const dates=[...new Set([state.week,monday(),...state.weeks.map(x=>x.week_start)])].sort().reverse();
@@ -435,8 +480,11 @@ function checkups(){
  const transition=data.week<policy.firstFullWeek?div("notice checkup-transition",txt("strong","Launch period"),txt("p","Portal logs count toward your progress. Older and transition-week evaluations can still be verified manually; automatic evaluation totals begin "+fmtWeek(policy.firstFullWeek)+".")):null;
  return div("",heading(title,"Weekly goal: five different employees. Resets Sunday at 9 PM Eastern.",actions),div("checkup-week-row",txt("label","Checkup week"),checkupWeekPicker()),progress,transition,followups,records,coverage);
 }
-function checkupLogDialog(){
- const requestId=crypto.randomUUID(),name=input("employeeName","text","","Full in-game name",true),city=input("employeeCityId","text","","City ID",true);
+async function checkupLogDialog(){
+ const path=draftPath("checkup"),actor=state.session.discordId;
+ let loaded;try{loaded=await api(path);}catch(e){setMessage("Unable to load your draft: "+e.message,"error");return;}
+ if(state.tab!=="Checkups"||state.session?.discordId!==actor||dialog.open)return;
+ const requestId=loaded.draft?.requestId??crypto.randomUUID(),name=input("employeeName","text","","Full in-game name",true),city=input("employeeCityId","text","","City ID",true);
  name.maxLength=100;city.inputMode="numeric";city.pattern="[0-9]{1,9}";city.maxLength=9;
  const rank=select("employeeRank",[{label:"Select rank",value:""},...CHECKUP_RANK_OPTIONS.map(([value,label])=>({label,value}))],"",true);
  const condition=select("condition",[{label:"Select how they're doing",value:""},...Object.entries(CHECKUP_CONDITION_LABEL).map(([value,label])=>({label,value}))],"",true);
@@ -447,16 +495,21 @@ function checkupLogDialog(){
  const next=textarea("followupNote","","What is the next action?",1000);next.required=false;
  const nextField=formField("Follow-up action",next);nextField.hidden=true;
  followup.addEventListener("change",()=>{const yes=followup.value==="yes";next.required=yes;nextField.hidden=!yes;if(!yes)next.value="";});
- dialogBox("Log employee checkup",div("form-grid",
+ let controller;
+ const form=dialogBox("Log employee checkup",div("form-grid",
   formField("Employee name",name),formField("City ID",city),formField("Current rank",rank),formField("How is the employee doing?",condition),
   formField("Questions or concerns",concerns,null,true),formField("Assistance or guidance provided",guidance,null,true),formField("Areas of improvement",improvement,null,true),
   formField("Follow-up needed?",followup,null,true),nextField),async d=>{
    try{
+    if(!await controller.flush())return;
     const result=await api("/management/checkups/log",{requestId,employeeName:String(d.get("employeeName")),employeeCityId:String(d.get("employeeCityId")),employeeRank:String(d.get("employeeRank")),condition:String(d.get("condition")),concerns:String(d.get("concerns")||""),guidance:String(d.get("guidance")),improvement:String(d.get("improvement")||""),followup:d.get("followup")==="yes",followupNote:String(d.get("followupNote")||"")});
-    dialog.close();dialog.replaceChildren();state.message={text:result.repeatConversation?"Conversation saved. This employee already counts toward your weekly goal.":"Checkup saved. "+result.summary.uniqueEmployees+"/5 unique employees this week.",kind:""};
+    controller.end();dialog.close();dialog.replaceChildren();state.message={text:result.repeatConversation?"Conversation saved. This employee already counts toward your weekly goal.":"Checkup saved. "+result.summary.uniqueEmployees+"/5 unique employees this week.",kind:""};
     await loadCheckups(result.week,state.session.discordId);
-   }catch(e){checkupError(e.message);}
- }, "Save checkup");
+   }catch(e){if(e.status===401)controller.sessionExpired();checkupError(e.status===401?"Session expired. Keep this page open, sign in with Discord in a new tab, then try again.":e.message);}
+ }, "Save checkup",()=>leaveDraft());
+ restoreDraftControls(form,loaded.draft?.fields);
+ const yes=followup.value==="yes";next.required=yes;nextField.hidden=!yes;
+ controller=attachDraft(form,path,loaded,()=>({requestId,fields:draftControls(form)}),()=>{dialog.close();dialog.replaceChildren();setMessage("Checkup draft discarded.");});
 }
 function checkupResolveDialog(r){
  dialogBox("Resolve follow-up",div("",txt("p",r.employee_name+" — "+r.followup_note,"muted"),formField("Resolution",textarea("resolution","","What was completed or resolved?",2000))),async d=>{
@@ -471,7 +524,7 @@ function checkupVoidDialog(r){
 
 async function startEvaluation(a){
  if(!hasAssignment(a))return;const request=++state.request;state.tab="Evaluation";state.assignment=a;state.ratings=Array(6).fill(undefined);state.evaluationContext={loading:true};clearMessage();render();window.scrollTo(0,0);
- try{const context=await api("/management/evaluation-context?week="+encodeURIComponent(a.week_start)+"&subject="+encodeURIComponent(a.subject_id));if(request!==state.request||state.tab!=="Evaluation")return;state.evaluationContext=context;render();}
+ try{const [context,loaded]=await Promise.all([api("/management/evaluation-context?week="+encodeURIComponent(a.week_start)+"&subject="+encodeURIComponent(a.subject_id)),api(draftPath("evaluation",a))]);if(request!==state.request||state.tab!=="Evaluation")return;state.evaluationContext={...context,loaded};state.ratings=(loaded.draft?.ratings||Array(6).fill("")).map(v=>v===""?undefined:v);render();}
  catch(e){if(request!==state.request||state.tab!=="Evaluation")return;state.evaluationContext={error:e.message};if(e.status===401){loginView("Session expired","Sign in again to continue.");return;}render();}
 }
 function evaluation(){
@@ -479,6 +532,7 @@ function evaluation(){
  const s=state.session,ratings=state.ratings,context=state.evaluationContext;
  if(context?.loading)return div("",heading("Complete evaluation",a.subject_name),loading());
  if(context?.error||!context)return div("",heading("Complete evaluation",a.subject_name),div("statusbar error",context?.error||"Unable to load evaluation context."),btn("Try again",()=>startEvaluation(a),"primary"),btn("Back",()=>goto("Assignments"),"subtle"));
+ let controller;
  const pointsEl=txt("div","—","stat-value"),partsEl=txt("p","Select all six ratings","sub"),bar=E("span");
  const calculate=()=>{const picked=ratings.filter(x=>x!==undefined),points=ratings.reduce((t,v)=>t+(v??0),0),max=ratings.filter(v=>v!==undefined&&v!==null).length*5;pointsEl.textContent=max?Math.round(points/max*100)+"%":picked.length===6?"N/A":"—";partsEl.textContent=points+" / "+max+" points · "+picked.length+"/6 rated";bar.style.width=(max?points/max*100:0)+"%";};
  const scoreCard=div("score-inline",div("score-meta",txt("strong","Performance score"),partsEl),pointsEl);
@@ -496,7 +550,7 @@ function evaluation(){
  div("requirement-card",txt("h3","Employee checkups"),txt("p","Required: "+requiredCheckups+" checkups · transition / historical week","facts-label"),txt("p","Portal logs: "+context.checkups.uniqueEmployees+" unique employees. Include independently verified earlier journal checkups if appropriate.","sub"),formField("Verification",checkStatus),formField("Actual checkups",checks),checkBadge)));
  const ratingBlock=div("card form-card",txt("h2","Leadership performance"),txt("p","Choose 1–5 or N/A. A 3 means the person meets expectations; a 5 should be exceptional.","rating-scale-note"),div("checkup-rating-guide",txt("strong","Rank focus: "),txt("span",RANK_FOCUS[a.subject_rank]||"Lead, support people, and uphold SRT standards."),E("div",{},"1 – Significantly below · 2 – Needs improvement · 3 – Meets · 4 – Exceeds · 5 – Exceptional")),div("ratings",s.criteria.map((label,i)=>{
   const group=div("rating-control");group.setAttribute("role","group");group.setAttribute("aria-label",label);
-  const choices=[1,2,3,4,5,null];choices.forEach(v=>{const b=E("button",{type:"button",ariaPressed:"false"},v===null?"N/A":String(v));b.addEventListener("click",()=>{ratings[i]=v;Array.from(group.children).forEach(x=>{const selected=x===b;x.classList.toggle("selected",selected);x.setAttribute("aria-pressed",String(selected));});calculate();});group.append(b);});
+  const choices=[1,2,3,4,5,null];choices.forEach(v=>{const b=E("button",{type:"button",ariaPressed:String(ratings[i]===v),class:ratings[i]===v?"selected":""},v===null?"N/A":String(v));b.addEventListener("click",()=>{ratings[i]=v;Array.from(group.children).forEach(x=>{const selected=x===b;x.classList.toggle("selected",selected);x.setAttribute("aria-pressed",String(selected));});calculate();controller?.changed();});group.append(b);});
   return div("rating-row",txt("span",label),group);
  })),scoreCard);
  const feedback=div("card form-card",txt("h2","Feedback"),div("form-grid",formField("What went well (positive contributions)",textarea("positiveContributions","","What did this person contribute this week?")),formField("What needs to improve",textarea("areasForImprovement","","What needs to improve?")),formField("Active warnings",textarea("activeWarnings","","Document active warnings, or enter None.",2000))));
@@ -509,7 +563,10 @@ function evaluation(){
  const optNum=(v)=>v===null||v===""?null:Number(v);
  const minutes=(h,m)=>h===null&&m===null?null:(h||0)*60+(m||0);
  const body={week:a.week_start,subjectId:a.subject_id,revision:a.revision,ratings:[...ratings],dutyMinutes:minutes(optNum(d.get("dutyH")),optNum(d.get("dutyM"))),dutyTargetMinutes:requiredDuty,formatVersion:2,checkupsStatus:context.automatic?"verified":d.get("checkupsStatus"),checkupsCompleted:context.automatic?context.checkups.uniqueEmployees:optNum(d.get("checkupsCompleted")),checkupsTarget:requiredCheckups,positiveContributions:d.get("positiveContributions"),areasForImprovement:d.get("areasForImprovement"),activeWarnings:d.get("activeWarnings"),progressStatus:prior?d.get("progressStatus"):"no_prior",progressNotes:prior?d.get("progressNotes"):"",nextWeekExpectations:d.get("nextWeekExpectations")};
- submit.disabled=true;try{const result=await api("/management/submit",body);state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?".":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401)loginView("Session expired","Sign in again to continue.");}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,progress,goals,error,div("form-actions",btn("Cancel",()=>goto("Assignments"),"subtle"),submit));
+ submit.disabled=true;try{if(!await controller.flush())return;const result=await api("/management/submit",body);controller.end();state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?".":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401){controller.sessionExpired();error.textContent="Session expired. Keep this page open, sign in using a new tab, then try again.";}}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,progress,goals,error,div("form-actions",btn("Save draft & close",()=>goto("Assignments"),"subtle"),submit));
+ restoreDraftControls(form,context.loaded?.draft?.fields);
+ checks.disabled=checkStatus.value!=="verified";checks.required=!checks.disabled;updateRequirements();
+ controller=attachDraft(form,draftPath("evaluation",a),context.loaded,()=>({fields:draftControls(form),ratings:ratings.map(v=>v===undefined?"":v)}),()=>goto("Assignments"));
  calculate();
  return div("",div("heading-actions",btn("Back to assignments",()=>goto("Assignments"),"sm subtle","Back")),E("div",{style:{height:"14px"}}),heading("Complete evaluation",a.subject_name+" · "+RANK_LABEL[a.subject_rank]+" · City ID "+a.subject_city_id+" · "+fmtWeek(a.week_start)),div("evaluation-layout simple-eval",form));
 }
