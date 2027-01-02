@@ -33,6 +33,8 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
 /* Employee checkup workspace */
 .checkup-week-row{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-bottom:16px}.checkup-week-row select{width:auto;min-width:210px}.checkup-panel{margin-top:17px}.checkup-progress .grid-3>div{padding:6px 14px;border-right:1px solid var(--border)}.checkup-progress .grid-3>div:last-child{border-right:0}.checkup-meter{margin-top:8px;min-width:112px}.checkup-mini .progress-row{font-size:11px;gap:6px;white-space:nowrap}.checkup-record{border-top:1px solid var(--border);padding:14px 0}.checkup-record:first-of-type{margin-top:10px}.checkup-record summary{cursor:pointer;list-style:none}.checkup-record summary::-webkit-details-marker{display:none}.checkup-record-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.checkup-record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:15px 0 8px}.checkup-record-details .text-section{margin:0}.checkup-record-details .text-section p{white-space:pre-wrap;overflow-wrap:anywhere}.checkup-transition{margin-top:14px;border:1px solid var(--border);padding:14px;border-radius:9px;text-align:left}.checkup-transition p{margin-top:5px}.checkup-rating-guide{font-size:12px;color:var(--muted);line-height:1.6;padding:11px 13px;border:1px solid var(--border);border-radius:8px;margin:10px 0 15px}.prior-goals{margin:12px 0;padding:14px;border-radius:8px;background:var(--panel2);white-space:pre-wrap;overflow-wrap:anywhere}.checkup-auto-total{font-size:27px;font-weight:760;margin:12px 0}.checkup-panel .table-wrap{margin-top:12px}@media(max-width:720px){.checkup-week-row{justify-content:space-between}.checkup-week-row select{min-width:0;width:70%}.checkup-progress .grid-3{grid-template-columns:1fr}.checkup-progress .grid-3>div{border-right:0;border-bottom:1px solid var(--border);padding:12px 0}.checkup-progress .grid-3>div:last-child{border-bottom:0}.checkup-record-head{flex-wrap:wrap}.checkup-record-details{grid-template-columns:1fr}}
 .draft-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);margin-bottom:10px}.draft-strip .draft-status{font-size:12px;color:var(--muted)}.draft-strip .draft-status.dirty{color:#e4c47d}.draft-strip .draft-status.failed{color:#f68a98}.draft-strip .draft-actions{display:flex;gap:6px;flex-wrap:wrap}
+/* 2027 rank labels and scoring choices */ 
+.rank{white-space:normal;max-width:100%;overflow-wrap:anywhere}.rating-control{flex-wrap:wrap}.rating-control button{min-width:34px}.rating-control button:last-child{min-width:42px}.simple-user .rank{max-width:185px}
 </style>
 </head>
 <body>
@@ -42,8 +44,15 @@ input,select,textarea{color:var(--text);background:#111217;border:1px solid #3a3
 "use strict";
 const API="https://auth.srtmotorsrp.com";
 const CENTRAL="https://central.srtmotorsrp.com";
-const RANKS=["00","01","02","GM","Manager","DM"];
-const RANK_LABEL={"00":"Ownership","01":"01","02":"02",GM:"General Manager",Manager:"Manager",DM:"Deputy Manager",Legal:"Legal Team"};
+const RANKS=["00","01","ED","02","GM","OM","Manager","SS","DM"];
+const LEGACY_RANKS=["00","01","02","GM","Manager","DM"];
+const RANK_POLICY_WEEK="2027-01-04";
+const EVALUATORS=["00","01","ED","02","GM"];
+const RANK_LABEL={"00":"CEO / Ownership","01":"Chief 01",ED:"Executive Director","02":"Deputy Chief 02",GM:"General Manager",OM:"Operations Manager",Manager:"Manager",SS:"Shop Supervisor",DM:"Team Lead",Legal:"Legal Team",ServerLeadership:"Server Leadership (view only)"};
+const RANK_GROUP={"00":"CEO / Ownership","01":"Chief 01",ED:"Executive Directors","02":"Deputy Chief 02",GM:"General Managers",OM:"Operations Managers",Manager:"Managers",SS:"Shop Supervisors",DM:"Team Leads"};
+const rankName=r=>RANK_LABEL[r]||r;
+const goalTotal=s=>s.goalCount??s.uniqueEmployees??0;
+const SCOPE_LABEL={person:"Employee / leadership",operations:"Operational",department:"Departmental",executive:"Executive"};
 const state={session:null,week:"",weeks:[],overview:null,members:[],tab:"Assignments",profile:null,assignment:null,ratings:[],message:null,busy:false,request:0,search:"",rankFilter:"All",checkups:null,checkupOverview:null,checkupWeek:"",checkupSubject:null,checkupLoading:false,checkupError:null,evaluationContext:null};
 const app=document.querySelector("#app"),dialog=document.querySelector("#dialog");
 const E=(tag,props={},...children)=>{const el=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(v===null||v===undefined||v===false)continue;if(k==="class")el.className=v;else if(k==="text")el.textContent=v;else if(k==="on")Object.entries(v).forEach(([event,fn])=>el.addEventListener(event,fn));else if(k==="style")Object.assign(el.style,v);else if(k in el)el[k]=v;else el.setAttribute(k,v===true?"":v);}const append=x=>{if(x===null||x===undefined||x===false)return;if(Array.isArray(x))x.forEach(append);else el.append(x instanceof Node?x:document.createTextNode(String(x)));};children.forEach(append);return el;};
@@ -53,7 +62,7 @@ const ico=(name)=>{const paths={Dashboard:"M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h
 function btn(label,fn,kind="",icon=null,disabled=false){return E("button",{type:"button",class:"btn "+kind,disabled,on:{click:fn}},icon?ico(icon):null,label)}
 function link(label,url,kind=""){return E("a",{href:url,class:"btn "+kind},label)}
 function pill(text,cls=""){return txt("span",text,"pill "+cls)}
-function rankBadge(r){return txt("span",r==="GM"?"GM":r==="Manager"?"Manager":r==="DM"?"DM":r,"rank")}
+function rankBadge(r){return txt("span",rankName(r),"rank")}
 function avatar(name){return txt("span",String(name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"?","avatar")}
 function statusPill(s){return pill(s==="submitted"?"Completed":"Pending",s==="submitted"?"good":"warn")}
 function loading(){return div("loading",E("span",{class:"spinner"}),"Loading management records…")}
@@ -64,8 +73,17 @@ function monday(){const t=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los
 function dateTime(n){return new Date(n*1000).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" PT"}
 function formatDuration(n){return n===null||n===undefined?"N/A":Math.floor(n/60)+"h "+n%60+"m";}
 function requirementStatus(actual,target){return actual===null||actual===undefined||target===null||target===undefined?pill("Unverified","warn"):actual>=target?pill("Requirement met","good"):pill("Below requirement","red");}
-function canEvaluate(a,b){return ["00","01","02","GM"].includes(a)&&RANKS.includes(b)&&RANKS.indexOf(a)<RANKS.indexOf(b)}
-function hasAssignment(a){return state.session.permissions.evaluate&&a.evaluator_id===state.session.discordId&&canEvaluate(state.session.rank,a.subject_rank)&&a.status==="pending"&&!a.needs_reassignment&&!state.overview?.cycle?.closed_at;}
+function canEvaluate(a,b,week=state.week||RANK_POLICY_WEEK){
+ if(!EVALUATORS.includes(a)||!RANKS.includes(b)||b==="00")return false;
+ if(week<RANK_POLICY_WEEK&&LEGACY_RANKS.includes(a)&&LEGACY_RANKS.includes(b))return LEGACY_RANKS.indexOf(a)<LEGACY_RANKS.indexOf(b);
+ if(a==="00")return true;
+ if(a==="01")return ["ED","02"].includes(b);
+ if(a==="ED")return b==="02";
+ if(a==="02")return ["GM","OM","Manager","SS","DM"].includes(b);
+ if(a==="GM")return ["OM","Manager","SS","DM"].includes(b);
+ return false;
+}
+function hasAssignment(a){return state.session.permissions.evaluate&&a.evaluator_id===state.session.discordId&&canEvaluate(state.session.rank,a.subject_rank,a.week_start)&&a.status==="pending"&&!a.needs_reassignment&&!state.overview?.cycle?.closed_at;}
 function memberName(id){return state.members.find(m=>m.discord_id===id)?.display_name||id}
 function setMessage(text,kind=""){state.message={text,kind};const bar=document.querySelector("#status");if(bar){bar.className="statusbar "+kind;bar.hidden=false;bar.textContent=text;}}
 function clearMessage(){state.message=null;const bar=document.querySelector("#status");if(bar)bar.hidden=true;}
@@ -123,7 +141,7 @@ async function boot(){
  if(location.origin!==CENTRAL){loginView("Management Portal","Publish this file on central.srtmotorsrp.com to use the secure Discord login.","This local preview cannot access private production data.",false);return;}
  app.replaceChildren(loading());
  try{state.session=await api("/management/session");state.week=monday();state.tab=defaultTab();if(state.session.registrationRequired){registrationView();return;}await refreshData();if(state.session&&state.tab==="My Evaluations"&&state.overview)await openMyEvaluations();}
- catch(e){if(e.status===401)loginView("Management Portal","Sign in with your SRT Discord account to access your management workspace.");else if(e.status===403)loginView("Access restricted","This account does not have an authorized SRT management or Legal Team role.",null,true);else loginView("Unable to connect","The management service could not be reached.",e.message,false);}
+ catch(e){if(e.status===401)loginView("Management Portal","Sign in with your SRT Discord account to access your management workspace.");else if(e.status===403)loginView("Access restricted","This account does not have authorized SRT management, Legal Team, or individual Server Leadership access.",null,true);else loginView("Unable to connect","The management service could not be reached.",e.message,false);}
 }
 function registrationView(){
  const ses=state.session,n=input("displayName","text","","Your in-city name",true),city=input("cityId","text","","Your City ID",true);
@@ -150,7 +168,7 @@ function navItems(){
  const s=state.session;if(!s)return [];
  const c=s.features?.checkups?[["Checkups","Employee checkups"]]:[];
  if(s.permissions.admin)return [["Assignments","Weekly evaluations"],...c,["Directory","Management records"],["My Evaluations","My evaluations"],["Settings","Administration"]];
- if(s.rank==="Legal")return [["Directory","Management records"]];
+ if(s.permissions.readOnly||s.rank==="Legal"||s.rank==="ServerLeadership")return [["Directory","Management records"]];
  if(s.rank==="01")return [["Assignments","To complete"],...c,["My Evaluations","My evaluations"],["Directory","Management records"]];
  if(s.permissions.evaluate)return [["Assignments","To complete"],...c,["My Evaluations","My evaluations"]];
  return [["My Evaluations","My evaluations"],...c];
@@ -220,7 +238,7 @@ function openWeek(){
 }
 function assignDialog(existing=null){
  const active=state.members.filter(m=>m.active===1);
- if(!active.some(m=>m.rank!=="00")||!active.some(m=>["00","01","02","GM"].includes(m.rank))){setMessage("Add management members and evaluators to the roster first.","warn");goto("Settings");setMessage("Add your roster before creating assignments.","warn");return;}
+ if(!active.some(m=>m.rank!=="00")||!active.some(m=>EVALUATORS.includes(m.rank))){setMessage("Add management members and evaluators to the roster first.","warn");goto("Settings");setMessage("Add your roster before creating assignments.","warn");return;}
  const member=select("subject",[{label:"Choose a management member",value:""},...active.filter(m=>m.rank!=="00").map(m=>({label:m.display_name+" · "+(RANK_LABEL[m.rank]||m.rank),value:m.discord_id}))],existing?.subject_id||"",true);
  if(existing)member.disabled=true;
  const evaluator=select("evaluator",[], "",true);
@@ -254,7 +272,7 @@ function ownerCoverage(o){
  return {historical,members,required:members.length,unassigned:members.filter(m=>m.status==="unassigned").length,completed:members.filter(m=>m.status==="submitted").length,acknowledged:members.filter(m=>m.status==="submitted"&&m.acknowledged_at!=null).length};
 }
 function coverageCard(c,o){
- const groups={"01":"01","02":"02",GM:"General Managers",Manager:"Managers",DM:"Deputy Managers"};
+ const groups=RANK_GROUP;
  const metrics=div("coverage-metrics",div("coverage-metric",txt("span",c.historical?"Historical assignments":"Evaluations required","sub"),txt("strong",String(c.required))),div("coverage-metric",txt("span","Unassigned","sub"),txt("strong",String(c.unassigned),c.unassigned?"coverage-warn":"")),div("coverage-metric",txt("span","Completed","sub"),txt("strong",c.completed+"/"+c.required)),div("coverage-metric",txt("span","Feedback read","sub"),txt("strong",c.acknowledged+"/"+c.completed)));
  const breakdown=RANKS.filter(r=>r!=="00").map(rank=>{
   const group=c.members.filter(m=>m.rank===rank);if(!group.length)return null;
@@ -277,13 +295,13 @@ async function bulkAssignmentDialog(){
   const prior=previousBySubject.get(m.discord_id);let suggested=choices.find(e=>e.discord_id===prior?.evaluator_id);
   const reused=!!suggested;
   if(!suggested){
-   const preferred=choices.filter(e=>m.rank==="GM"?e.rank==="02":m.rank==="Manager"||m.rank==="DM"?["GM","02"].includes(e.rank):["00","01"].includes(e.rank));
+   const preferred=choices.filter(e=>m.rank==="GM"?e.rank==="02":["OM","Manager","SS","DM"].includes(m.rank)?["GM","02"].includes(e.rank):m.rank==="02"?e.rank==="ED":m.rank==="ED"?e.rank==="01":e.rank==="00");
    suggested=(preferred.length?preferred:choices).slice().sort((a,b)=>(load.get(a.discord_id)||0)-(load.get(b.discord_id)||0)||a.display_name.localeCompare(b.display_name))[0];
   }
   if(suggested)load.set(suggested.discord_id,(load.get(suggested.discord_id)||0)+1);
   const control=select("reviewer-"+m.discord_id,[{label:"Choose evaluator",value:""},...choices.map(e=>({label:e.display_name+" · "+(RANK_LABEL[e.rank]||e.rank),value:e.discord_id}))],suggested?.discord_id||"",true);
   control.setAttribute("aria-label","Evaluator for "+m.display_name);
-  return div("plan-row",div("grow",txt("strong",m.display_name),txt("p",m.rank+" · City ID "+m.city_id,"sub"),reused?pill("Previous evaluator","good"):prior?pill("New evaluator needed","warn"):null),control);
+  return div("plan-row",div("grow",txt("strong",m.display_name),txt("p",rankName(m.rank)+" · City ID "+m.city_id,"sub"),reused?pill("Previous evaluator","good"):prior?pill("New evaluator needed","warn"):null),control);
  });
  dialogBox("Assign weekly evaluations",div("",txt("p",fmtWeek(week)+" · "+targets.length+" unassigned members","muted"),txt("p","Previous evaluators are reused when their current ranks still allow it. Check each suggestion or change the dropdown.","sub"),note?txt("p",note,"sub"):null,div("plan-list",rows)),async d=>{
   const plan=targets.map(m=>({subjectId:m.discord_id,evaluatorId:String(d.get("reviewer-"+m.discord_id)||"")}));
@@ -326,7 +344,7 @@ function assignments(){
 function directory(){
  const s=state.session,search=input("search","search",state.search,"Search name or City ID"),ranks=select("rank",["All",...RANKS].map(r=>({value:r,label:r==="All"?"All ranks":RANK_LABEL[r]||r})),state.rankFilter);
  const list=div("");
- const groups={"00":"00 · Ownership","01":"01","02":"02",GM:"General Managers",Manager:"Managers",DM:"Deputy Managers"};
+ const groups=RANK_GROUP;
  const memberRow=m=>E("tr",{},[div("profile-title",avatar(m.display_name),div("",txt("div",m.display_name,"name"),m.discord_id===s.discordId?txt("span","Your profile","sub"):null)),rankBadge(m.rank),m.city_id,pill(m.active===1?"Active":"Inactive",m.active===1?"good":""),div("badge-row",btn("View record",()=>openProfile(m.discord_id,m),"sm"),s.permissions.admin?btn("Edit",()=>memberDialog(m),"sm subtle"):null)].map(c=>E("td",{},c)));
  const rebuild=()=>{
   state.search=search.value;state.rankFilter=ranks.value;
@@ -366,7 +384,7 @@ async function acknowledgeReview(r){
 function acknowledgment(r){
  if(!state.session.features?.acknowledgments)return null;
  if(r.acknowledged_at)return div("ack-block",pill("Feedback acknowledged","good"),txt("span",new Date(r.acknowledged_at*1000).toLocaleDateString("en-US"),"sub"));
- if(r.subject_id===state.session.discordId)return div("ack-block",div("grow",txt("strong","Read your feedback?"),txt("p","Acknowledging confirms you've read it, not that you agree with the evaluation.","sub")),btn("I've read my evaluation",async ev=>{await acknowledgeReview(r);},"primary","Check"));
+ if(r.subject_id===state.session.discordId&&!state.session.permissions.readOnly)return div("ack-block",div("grow",txt("strong","Read your feedback?"),txt("p","Acknowledging confirms you've read it, not that you agree with the evaluation.","sub")),btn("I've read my evaluation",async ev=>{await acknowledgeReview(r);},"primary","Check"));
  return div("ack-block",pill("Not acknowledged","warn"));
 }
 function historyIndex(){return myEvaluations();}
@@ -383,9 +401,9 @@ function ratingBars(v){return div("badge-row",div("rating-bars",[1,2,3,4,5].map(
 function section(title,body){return div("text-section",txt("h3",title),txt("p",body||"—"))}
 function historyCard(r,expanded=false){
  const focus=div("feedback-focus",div("text-section",txt("h3","What went well"),txt("p",r.positive_contributions||"—")),div("text-section improve",txt("h3","What you need to improve"),txt("p",r.areas_for_improvement||"—")),div("text-section",txt("h3","Goals for next week"),txt("p",r.next_week_expectations||"—")));
- const detail=div("history-detail",focus,div("fact-grid",div("fact",txt("span","Duty hours","sub"),txt("strong",formatDuration(r.duty_minutes)+(r.duty_target_minutes===null?"":" / "+formatDuration(r.duty_target_minutes))),E("div",{style:{marginTop:"8px"}},requirementStatus(r.duty_minutes,r.duty_target_minutes))),div("fact",txt("span","Employee checkups","sub"),txt("strong",r.checkups_status==="verified"?(r.checkups_completed+(r.checkups_target===null?"":" / "+r.checkups_target)):r.checkups_status==="unverified"?"Unverified":"N/A"),E("div",{style:{marginTop:"8px"}},r.checkups_status==="not_applicable"?pill("Not applicable"):requirementStatus(r.checkups_completed,r.checkups_target)))),div("",txt("h3","Leadership performance"),state.session.criteria.map((c,i)=>div("rating-display",txt("span",c),ratingBars(r.ratings[i])))),section("Active warnings",r.active_warnings),r.progress_status&&r.progress_status!=="no_prior"?div("text-section",txt("h3","Previous goals follow-up"),pill(PROGRESS_LABEL[r.progress_status]||r.progress_status),r.prior_week?txt("p","Goals from "+fmtWeek(r.prior_week),"sub"):null,txt("p",r.prior_expectations||"—"),txt("p",r.progress_notes||"—")):null,r.checkup_source?txt("p",r.checkup_source==="portal"?"Checkup total verified from portal records.":"Checkup total manually verified for this period.","sub"):null,r.recommendation_reason?section("Reason for recommendation",r.recommendation_reason):null,acknowledgment(r));detail.hidden=!expanded;
+ const detail=div("history-detail",focus,div("fact-grid",div("fact",txt("span","Duty hours","sub"),txt("strong",formatDuration(r.duty_minutes)+(r.duty_target_minutes===null?"":" / "+formatDuration(r.duty_target_minutes))),E("div",{style:{marginTop:"8px"}},requirementStatus(r.duty_minutes,r.duty_target_minutes))),div("fact",txt("span","Employee checkups","sub"),txt("strong",r.checkups_status==="verified"?(r.checkups_completed+(r.checkups_target===null?"":" / "+r.checkups_target)):r.checkups_status==="unverified"?"Unverified":"N/A"),E("div",{style:{marginTop:"8px"}},r.checkups_status==="not_applicable"?pill("Not applicable"):requirementStatus(r.checkups_completed,r.checkups_target)))),div("",txt("h3","Leadership performance"),(r.week_start>=RANK_POLICY_WEEK?state.session.criteria:(state.session.legacyCriteria||state.session.criteria)).map((c,i)=>div("rating-display",txt("span",c),ratingBars(r.ratings[i])))),section("Active warnings",r.active_warnings),r.progress_status&&r.progress_status!=="no_prior"?div("text-section",txt("h3","Previous goals follow-up"),pill(PROGRESS_LABEL[r.progress_status]||r.progress_status),r.prior_week?txt("p","Goals from "+fmtWeek(r.prior_week),"sub"):null,txt("p",r.prior_expectations||"—"),txt("p",r.progress_notes||"—")):null,r.checkup_source?txt("p",r.checkup_source==="portal"?"Checkup total verified from portal records.":"Checkup total manually verified for this period.","sub"):null,r.recommendation_reason?section("Reason for recommendation",r.recommendation_reason):null,acknowledgment(r));detail.hidden=!expanded;
  const expand=btn(expanded?"Hide details":"Read evaluation",()=>{detail.hidden=!detail.hidden;expand.textContent=detail.hidden?"Read evaluation":"Hide details";expand.setAttribute("aria-expanded",String(!detail.hidden));},"sm subtle");expand.setAttribute("aria-expanded",String(expanded));
- return div("card history-card",div("history-summary",div("grow",div("badge-row",txt("h3",fmtWeek(r.week_start)),r.revision>1?pill("Revision "+r.revision):null),txt("p","Evaluated by "+r.evaluator_name,"sub"),E("div",{class:"badge-row",style:{marginTop:"7px"}},r.recommendation?pill(r.recommendation,["Exceeding Expectations","Meeting Expectations","Maintain Rank","Promotion Consideration"].includes(r.recommendation)?"good":r.recommendation==="Needs Improvement"?"warn":"red"):null,state.session.features?.acknowledgments&&r.acknowledged_at?pill("Read","good"):null)),div("",txt("div",r.score===null?"N/A":r.score+"%","history-score"),txt("label",r.points+"/"+r.max_points+" points"),r.calculated_score!=null?txt("p","Original reported score · rounded "+r.calculated_score+"%","sub"):null),expand),detail);
+ return div("card history-card",div("history-summary",div("grow",div("badge-row",txt("h3",fmtWeek(r.week_start)),r.revision>1?pill("Revision "+r.revision):null),txt("p","Evaluated by "+r.evaluator_name,"sub"),E("div",{class:"badge-row",style:{marginTop:"7px"}},r.recommendation?pill(r.recommendation,["Exceeding Expectations","Meeting Expectations","Maintain Rank","Promotion Consideration"].includes(r.recommendation)?"good":r.recommendation==="Needs Improvement"?"warn":"red"):null,state.session.features?.acknowledgments&&r.acknowledged_at?pill("Read","good"):null)),div("",txt("div",r.week_start>=RANK_POLICY_WEEK?(r.max_points===30?r.points+"/30":"Not observed"):(r.score===null?"N/A":r.score+"%"),"history-score"),txt("label",r.points+"/"+r.max_points+" points"),r.calculated_score!=null?txt("p","Original reported score · rounded "+r.calculated_score+"%","sub"):null),expand),detail);
 }
 function profile(){
  const p=state.profile;if(!p)return empty("Select a profile","Open the management records to read feedback.");
@@ -412,7 +430,7 @@ function importDialog(){
  },"Preview import");
 }
 function importPreview(payload,rows){
- dialogBox("Confirm historical import",div("",txt("p",fmtWeek(payload.week)+" · "+rows.length+" evaluations","muted"),rows.map(r=>div("review-row",div("grow",txt("strong",r.sourceSubjectName||r.subjectName),txt("p","Registered as "+r.subjectName+" · City ID "+r.cityId+" · "+(r.historicalRank||r.subjectRank||""),"sub"),txt("p","Evaluator: "+(r.sourceEvaluatorName||r.evaluatorName)+" · Registered as "+r.evaluatorName+(r.evaluatorCityId?" · City ID "+r.evaluatorCityId:""),"sub"),r.historicalRank&&r.subjectRank!==r.historicalRank?pill("Rank changed since evaluation","warn"):null,r.historicalEvaluatorRank&&r.evaluatorRank!==r.historicalEvaluatorRank?pill("Evaluator rank changed","warn"):null,r.recommendation?pill(r.recommendation):null),txt("strong",r.score===null?"N/A":r.score+"%"))),txt("p","These reviews will be recorded under the original evaluator. Existing assignments are protected. Confirm the names, dates and scores before importing.","inline-note")),async()=>{
+ dialogBox("Confirm historical import",div("",txt("p",fmtWeek(payload.week)+" · "+rows.length+" evaluations","muted"),rows.map(r=>div("review-row",div("grow",txt("strong",r.sourceSubjectName||r.subjectName),txt("p","Registered as "+r.subjectName+" · City ID "+r.cityId+" · "+(r.historicalRank||r.subjectRank||""),"sub"),txt("p","Evaluator: "+(r.sourceEvaluatorName||r.evaluatorName)+" · Registered as "+r.evaluatorName+(r.evaluatorCityId?" · City ID "+r.evaluatorCityId:""),"sub"),r.historicalRank&&r.subjectRank!==r.historicalRank?pill("Rank changed since evaluation","warn"):null,r.historicalEvaluatorRank&&r.evaluatorRank!==r.historicalEvaluatorRank?pill("Evaluator rank changed","warn"):null,r.recommendation?pill(r.recommendation):null),txt("strong",r.week_start>=RANK_POLICY_WEEK?(r.max_points===30?r.points+"/30":"Not observed"):(r.score===null?"N/A":r.score+"%")))),txt("p","These reviews will be recorded under the original evaluator. Existing assignments are protected. Confirm the names, dates and scores before importing.","inline-note")),async()=>{
   try{const pinned=payload.records.map((record,i)=>({...record,subjectId:rows[i].subjectId,evaluatorId:rows[i].evaluatorId}));const result=await api("/management/import",{...payload,records:pinned,confirm:true});dialog.close();dialog.replaceChildren();state.week=payload.week;state.tab="Assignments";state.message={text:result.imported+" historical evaluations imported.",kind:""};await refreshData();}
   catch(e){const x=dialog.querySelector(".dialog-error");x.textContent=e.message;x.className="statusbar dialog-error error";x.hidden=false;}
  },"Import evaluations");
@@ -422,17 +440,19 @@ function settings(){
  const members=state.members,active=members.filter(x=>x.active===1);
  return div("",heading("Administration","Manage the roster and evaluation weeks.",[state.session.features?.bulkImport?btn("Import evaluations",importDialog,"subtle"):null,btn("Add member",()=>memberDialog(),"primary","Plus")]),div("grid-2",div("card",cardTitle("Roster"),txt("div",active.length+" active management member"+(active.length===1?"":"s"),"stat-value"),txt("p","Members register themselves on first sign-in. Ownership can still correct roster details or deactivate members.","sub"),E("div",{style:{height:"10px"}}),btn("Manage directory",()=>goto("Directory"),"subtle")),div("card",cardTitle("Weekly cycles"),txt("div",state.weeks.length+" created","stat-value"),txt("p","Create a new Monday-to-Sunday cycle or review assignments for the selected week.","sub"),E("div",{style:{height:"10px"}}),btn("Open a week",openWeek,"subtle"))),E("div",{style:{height:"16px"}}),div("card",cardTitle("Access permissions"),...[
  ["00 · Ownership","Manage the roster and evaluation weeks, assign reviewers, reopen evaluations and view all records."],
- ["01","Evaluate lower ranks and review their records."],
- ["02","Evaluate assigned GMs, Managers and DMs."],
- ["GM","Evaluate assigned Managers and DMs."],
- ["Manager / DM","View their own evaluations only."],
- ["Legal Team","Read-only access to evaluation records."]
+ ["Chief 01","Review lower-rank records; assigned Executive Directors and Deputy Chief 02 evaluations."],
+ ["Executive Director","Evaluate assigned Deputy Chief 02s; view their own evaluations and confidential checkups."],
+ ["Deputy Chief 02","Evaluate assigned General Managers and lower management."],
+ ["General Manager","Evaluate assigned Operations Managers, Managers, Shop Supervisors and Team Leads."],
+ ["Operations Manager / Manager / Shop Supervisor / Team Lead","View their own evaluations and maintain private checkup records."],
+ ["Legal Team","Read-only access to evaluation records."],
+ ["Server Leadership","Individual read-only observer access to evaluation and training records. No SRT rank, permissions to make changes, or confidential checkup notes."]
  ].map(([rank,desc])=>div("list-row",div("grow",txt("strong",rank),txt("p",desc,"sub"))))));
 }
-const CHECKUP_RANK_OPTIONS=[["Apprentice","Apprentice"],["Mechanic","Mechanic"],["Recruiter","Recruiter"],["DM","Deputy Manager"],["Manager","Manager"],["GM","General Manager"],["02","02"],["01","01"],["Other","Other"]];
+const CHECKUP_RANK_OPTIONS=[["Apprentice","Apprentice"],["Mechanic","Mechanic"],["Recruiter","Recruiter"],...RANKS.slice().reverse().map(r=>[r,rankName(r)]),["Other","Other"]];
 const CHECKUP_CONDITION_LABEL={great:"Doing great",good:"Doing well",support:"Needs additional support",concern:"Has concerns"};
 const PROGRESS_LABEL={met:"Met expectations",partial:"Partially met",not_met:"Not met",not_assessed:"Not assessed",no_prior:"No prior review"};
-const RANK_FOCUS={"01":"Guide 02 leadership, hold departments accountable, and support strategic decisions.","02":"Develop GMs and management, oversee operations, and lead by example.","GM":"Develop Managers and DMs, keep the shop running, and address performance issues proactively.","Manager":"Lead the shop independently, support employees and resolve issues confidently.","DM":"Provide employee support, supervise the shop, learn leadership and take initiative."};
+const RANK_FOCUS={"00":"Set direction, executive decisions and SRT-wide accountability.","01":"Executive judgment, company-wide oversight and CEO priorities.",ED:"02 follow-through, executive coordination and initiative completion.","02":"Department outcomes, GM accountability and cooperation.",GM:"Develop leaders, mentor management, evaluate leadership and prepare future leaders.",OM:"Operational consistency across shifts, Manager follow-through and recurring issues.",Manager:"Employee development, performance conversations and fair accountability.",SS:"Shift coverage, customer flow, shop standards and Team Lead support.",DM:"Employee support, coaching and training follow-up."};
 function shiftWeek(week,n){const d=new Date(week+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n*7);return d.toISOString().slice(0,10);}
 function checkupError(message){const e=dialog.querySelector(".dialog-error");if(e){e.textContent=message;e.className="statusbar dialog-error error";e.hidden=false;}else setMessage(message,"error");}
 function checkupCurrent(){return state.checkups?.policy?.currentWeek||state.session?.checkupPolicy?.currentWeek||monday();}
@@ -460,7 +480,7 @@ function checkupRecord(r,followupOnly=false){
   r.followup_required&&!r.resolved_at?btn("Resolve follow-up",()=>checkupResolveDialog(r),"sm primary"):null,
   state.session.permissions.admin?btn("Exclude",()=>checkupVoidDialog(r),"sm subtle"):null);
  const badge=r.followup_required?(r.resolved_at?pill("Follow-up resolved","good"):pill("Follow-up open","warn")):null;
- return E("details",{class:"checkup-record",open:followupOnly},E("summary",{},div("checkup-record-head",div("grow",txt("strong",r.employee_name),txt("p",r.employee_rank+" · City ID "+r.employee_city_id+" · "+dateTime(r.created_at),"sub")),div("badge-row",pill(CHECKUP_CONDITION_LABEL[r.condition]||r.condition,r.condition==="great"||r.condition==="good"?"good":r.condition==="concern"?"red":"warn"),badge))),detail,actions);
+ return E("details",{class:"checkup-record",open:followupOnly},E("summary",{},div("checkup-record-head",div("grow",txt("strong",r.employee_name),txt("p",(r.scope&&r.scope!=="person"?(SCOPE_LABEL[r.scope]||r.scope)+" checkup":rankName(r.employee_rank)+" · City ID "+r.employee_city_id)+" · "+dateTime(r.created_at),"sub")),div("badge-row",pill(CHECKUP_CONDITION_LABEL[r.condition]||r.condition,r.condition==="great"||r.condition==="good"?"good":r.condition==="concern"?"red":"warn"),badge))),detail,actions);
 }
 function checkups(){
  const s=state.session;
@@ -469,25 +489,27 @@ function checkups(){
  const data=state.checkups;if(!data)return div("card",empty("Employee checkups","Open your checkup workspace.",btn("Open checkups",()=>loadCheckups(),"primary")));
  const policy=data.policy,own=data.subject===s.discordId,name=state.checkupOverview?.members?.find(m=>m.discord_id===data.subject)?.display_name||memberName(data.subject),target=policy.target;
  const summary=data.summary;
- const title=own?"Employee checkups":name+" — employee checkups";
- const actions=[!own?btn("My checkups",()=>loadCheckups(state.checkupWeek,s.discordId),"subtle","Back"):null,own?btn("Log employee checkup",checkupLogDialog,"primary","Plus"):null];
+ const title=own?"My checkups":name+" — checkups";
+ const actions=[!own?btn("My checkups",()=>loadCheckups(state.checkupWeek,s.discordId),"subtle","Back"):null,own?btn("Log checkup",checkupLogDialog,"primary","Plus"):null];
  const overview=state.checkupOverview;
- const coverage=overview?.members?.length?div("card checkup-panel",cardTitle("Management checkup progress",fmtWeek(overview.week)+" · unique employees, not total conversations"),
-  makeTable(["Manager","Checkups","Open follow-ups",""],overview.members.map(m=>[div("identity",avatar(m.display_name),div("",txt("strong",m.display_name),txt("p",RANK_LABEL[m.rank]||m.rank,"sub"))),div("checkup-mini",txt("strong",m.uniqueEmployees+" / "+target),checkupMeter(m.uniqueEmployees,target)),pill(String(m.openFollowups),m.openFollowups?"warn":"good"),s.permissions.admin?btn("View logs",()=>loadCheckups(state.checkupWeek,m.discord_id),"sm"):null]))):null;
+ const coverage=overview?.members?.length?div("card checkup-panel",cardTitle("Management checkup progress",fmtWeek(overview.week)+(overview.week>=RANK_POLICY_WEEK?" · meaningful checkups":" · historical unique employees")),
+  makeTable(["Manager","Checkups","Open follow-ups",""],overview.members.map(m=>[div("identity",avatar(m.display_name),div("",txt("strong",m.display_name),txt("p",RANK_LABEL[m.rank]||m.rank,"sub"))),div("checkup-mini",txt("strong",goalTotal(m)+" / "+target),checkupMeter(goalTotal(m),target)),pill(String(m.openFollowups),m.openFollowups?"warn":"good"),s.permissions.admin?btn("View logs",()=>loadCheckups(state.checkupWeek,m.discord_id),"sm"):null]))):null;
  const records=div("card checkup-panel",cardTitle("Checkup history",fmtWeek(data.week)),data.records.length?data.records.map(r=>checkupRecord(r)):empty("No checkups logged",own?"Log your first conversation with an employee.":"No records for this week."));
  const followups=div("card checkup-panel",cardTitle("Open follow-ups","Outstanding actions stay here until resolved, even after weekly reset."),data.followups.length?data.followups.map(r=>checkupRecord(r,true)):empty("All caught up","No unresolved follow-up actions."));
- const progress=div("card checkup-progress",div("grid-3",div("",txt("p","Unique employees","stat-label"),txt("div",summary.uniqueEmployees+" / "+target,"stat-value"),checkupMeter(summary.uniqueEmployees,target)),div("",txt("p","Conversations","stat-label"),txt("div",String(summary.conversations),"stat-value"),txt("p","Repeat conversations remain in your records.","sub")),div("",txt("p","Open follow-ups","stat-label"),txt("div",String(summary.openFollowups),"stat-value"))));
+ const progress=div("card checkup-progress",div("grid-3",div("",txt("p",summary.goalMode==="meaningful"?"Meaningful checkups":"Unique employees","stat-label"),txt("div",goalTotal(summary)+" / "+target,"stat-value"),checkupMeter(goalTotal(summary),target)),div("",txt("p","People supported","stat-label"),txt("div",String(summary.uniqueEmployees),"stat-value"),txt("p","Distinct people in your checkup logs.","sub")),div("",txt("p","Open follow-ups","stat-label"),txt("div",String(summary.openFollowups),"stat-value"))));
  const transition=data.week<policy.firstFullWeek?div("notice checkup-transition",txt("strong","Launch period"),txt("p","Portal logs count toward your progress. Older and transition-week evaluations can still be verified manually; automatic evaluation totals begin "+fmtWeek(policy.firstFullWeek)+".")):null;
- return div("",heading(title,"Weekly goal: five different employees. Resets Sunday at 9 PM Eastern.",actions),div("checkup-week-row",txt("label","Checkup week"),checkupWeekPicker()),progress,transition,followups,records,coverage);
+ return div("",heading(title,(data.week>=RANK_POLICY_WEEK?"Weekly target: five meaningful rank-appropriate checkups. Distinct follow-ups count.":"Historical target: five different employees.")+" Resets Sunday at 9 PM Eastern.",actions),div("checkup-week-row",txt("label","Checkup week"),checkupWeekPicker()),progress,transition,followups,records,coverage);
 }
 async function checkupLogDialog(){
  const path=draftPath("checkup"),actor=state.session.discordId;
  let loaded;try{loaded=await api(path);}catch(e){setMessage("Unable to load your draft: "+e.message,"error");return;}
  if(state.tab!=="Checkups"||state.session?.discordId!==actor||dialog.open)return;
- const requestId=loaded.draft?.requestId??crypto.randomUUID(),name=input("employeeName","text","","Full in-game name",true),city=input("employeeCityId","text","","City ID",true);
+ const requestId=loaded.draft?.requestId??crypto.randomUUID(),name=input("employeeName","text","","Full in-game name or checkup topic",true),city=input("employeeCityId","text","","City ID",true);
+ const scopes=checkupCurrent()>=RANK_POLICY_WEEK?(state.session.checkupScopes||["person"]):["person"];
+ const scope=select("scope",scopes.map(v=>({label:SCOPE_LABEL[v],value:v})),"person",true);
  name.maxLength=100;city.inputMode="numeric";city.pattern="[0-9]{1,9}";city.maxLength=9;
  const rank=select("employeeRank",[{label:"Select rank",value:""},...CHECKUP_RANK_OPTIONS.map(([value,label])=>({label,value}))],"",true);
- const condition=select("condition",[{label:"Select how they're doing",value:""},...Object.entries(CHECKUP_CONDITION_LABEL).map(([value,label])=>({label,value}))],"",true);
+ const condition=select("condition",[{label:"Select status",value:""},...Object.entries(CHECKUP_CONDITION_LABEL).map(([value,label])=>({label,value}))],"",true);
  const concerns=textarea("concerns","","Questions or concerns (if any)",2000);concerns.required=false;
  const guidance=textarea("guidance","","What did you discuss? What assistance, encouragement or guidance did you provide?",2000);guidance.minLength=8;
  const improvement=textarea("improvement","","Areas for improvement (if any)",2000);improvement.required=false;
@@ -496,18 +518,22 @@ async function checkupLogDialog(){
  const nextField=formField("Follow-up action",next);nextField.hidden=true;
  followup.addEventListener("change",()=>{const yes=followup.value==="yes";next.required=yes;nextField.hidden=!yes;if(!yes)next.value="";});
  let controller;
- const form=dialogBox("Log employee checkup",div("form-grid",
-  formField("Employee name",name),formField("City ID",city),formField("Current rank",rank),formField("How is the employee doing?",condition),
+ const cityField=formField("City ID",city),rankField=formField("Current rank",rank);
+ const applyScope=()=>{const person=scope.value==="person";cityField.hidden=!person;rankField.hidden=!person;city.required=person;rank.required=person;city.disabled=!person;rank.disabled=!person;name.placeholder=person?"Full in-game employee or leader name":"Specific operational, departmental or executive topic";};
+ scope.addEventListener("change",applyScope);
+ const form=dialogBox("Log checkup",div("form-grid",
+  formField("Checkup type",scope,"Choose a checkup that matches your actual role.",true),formField("Employee / leader or checkup topic",name),cityField,rankField,formField("Status",condition),
   formField("Questions or concerns",concerns,null,true),formField("Assistance or guidance provided",guidance,null,true),formField("Areas of improvement",improvement,null,true),
   formField("Follow-up needed?",followup,null,true),nextField),async d=>{
    try{
     if(!await controller.flush())return;
-    const result=await api("/management/checkups/log",{requestId,employeeName:String(d.get("employeeName")),employeeCityId:String(d.get("employeeCityId")),employeeRank:String(d.get("employeeRank")),condition:String(d.get("condition")),concerns:String(d.get("concerns")||""),guidance:String(d.get("guidance")),improvement:String(d.get("improvement")||""),followup:d.get("followup")==="yes",followupNote:String(d.get("followupNote")||"")});
-    controller.end();dialog.close();dialog.replaceChildren();state.message={text:result.repeatConversation?"Conversation saved. This employee already counts toward your weekly goal.":"Checkup saved. "+result.summary.uniqueEmployees+"/5 unique employees this week.",kind:""};
+    const result=await api("/management/checkups/log",{requestId,scope:String(d.get("scope")||"person"),employeeName:String(d.get("employeeName")),employeeCityId:String(d.get("employeeCityId")||""),employeeRank:String(d.get("employeeRank")||"Other"),condition:String(d.get("condition")),concerns:String(d.get("concerns")||""),guidance:String(d.get("guidance")),improvement:String(d.get("improvement")||""),followup:d.get("followup")==="yes",followupNote:String(d.get("followupNote")||"")});
+    controller.end();dialog.close();dialog.replaceChildren();state.message={text:result.summary.goalMode==="meaningful"?"Checkup saved. "+goalTotal(result.summary)+"/5 meaningful checkups this week.":result.repeatConversation?"Conversation saved. This employee already counts toward the historical weekly goal.":"Checkup saved. "+goalTotal(result.summary)+"/5 unique employees this week.",kind:""};
     await loadCheckups(result.week,state.session.discordId);
    }catch(e){if(e.status===401)controller.sessionExpired();checkupError(e.status===401?"Session expired. Keep this page open, sign in with Discord in a new tab, then try again.":e.message);}
  }, "Save checkup",()=>leaveDraft());
  restoreDraftControls(form,loaded.draft?.fields);
+ if(!scopes.includes(scope.value))scope.value="person";applyScope();
  const yes=followup.value==="yes";next.required=yes;nextField.hidden=!yes;
  controller=attachDraft(form,path,loaded,()=>({requestId,fields:draftControls(form)}),()=>{dialog.close();dialog.replaceChildren();setMessage("Checkup draft discarded.");});
 }
@@ -529,12 +555,12 @@ async function startEvaluation(a){
 }
 function evaluation(){
  const a=state.assignment;if(!a)return empty("No evaluation selected","Choose an assignment first.");
- const s=state.session,ratings=state.ratings,context=state.evaluationContext;
+ const s=state.session,ratings=state.ratings,context=state.evaluationContext,newPolicy=a.week_start>=RANK_POLICY_WEEK;
  if(context?.loading)return div("",heading("Complete evaluation",a.subject_name),loading());
  if(context?.error||!context)return div("",heading("Complete evaluation",a.subject_name),div("statusbar error",context?.error||"Unable to load evaluation context."),btn("Try again",()=>startEvaluation(a),"primary"),btn("Back",()=>goto("Assignments"),"subtle"));
  let controller;
  const pointsEl=txt("div","—","stat-value"),partsEl=txt("p","Select all six ratings","sub"),bar=E("span");
- const calculate=()=>{const picked=ratings.filter(x=>x!==undefined),points=ratings.reduce((t,v)=>t+(v??0),0),max=ratings.filter(v=>v!==undefined&&v!==null).length*5;pointsEl.textContent=max?Math.round(points/max*100)+"%":picked.length===6?"N/A":"—";partsEl.textContent=points+" / "+max+" points · "+picked.length+"/6 rated";bar.style.width=(max?points/max*100:0)+"%";};
+ const calculate=()=>{const picked=ratings.filter(x=>x!==undefined),points=ratings.reduce((t,v)=>t+(v??0),0),max=ratings.filter(v=>v!==undefined&&v!==null).length*5;pointsEl.textContent=newPolicy?(picked.length<6?"—":max===30?points+"/30":"Not observed"):(max?Math.round(points/max*100)+"%":picked.length===6?"N/A":"—");partsEl.textContent=points+" / "+max+" observed points · "+picked.length+"/6 selected"+(newPolicy&&picked.length===6&&max<30?" · incomplete /30":"");bar.style.width=(max?points/max*100:0)+"%";};
  const scoreCard=div("score-inline",div("score-meta",txt("strong","Performance score"),partsEl),pointsEl);
  const numeric=(name,placeholder,max)=>{const e=input(name,"number","",placeholder);e.min=0;e.max=max;e.step=1;return e};
  const requiredDuty=s.requirements?.dutyMinutes??600,requiredCheckups=s.requirements?.employeeCheckups??5;
@@ -546,11 +572,11 @@ function evaluation(){
  checkStatus.addEventListener("change",()=>{checks.disabled=checkStatus.value!=="verified";checks.required=!checks.disabled;if(checks.disabled)checks.value="";updateRequirements();});
  const dutyCard=div("card form-card",txt("h2","Weekly requirements"),div("requirements-grid",
  div("requirement-card",txt("h3","Duty hours"),txt("p","Required: "+formatDuration(requiredDuty),"facts-label"),formField("Actual hours worked",div("fields",dutyH,dutyM),"Leave blank if unverified."),dutyStatus),
- context.automatic?div("requirement-card",txt("h3","Employee checkups"),txt("p","Verified automatically from portal records","facts-label"),txt("div",context.checkups.uniqueEmployees+" / "+requiredCheckups,"checkup-auto-total"),requirementStatus(context.checkups.uniqueEmployees,requiredCheckups),txt("p",context.checkups.openFollowups+" open follow-up(s)","sub")):
- div("requirement-card",txt("h3","Employee checkups"),txt("p","Required: "+requiredCheckups+" checkups · transition / historical week","facts-label"),txt("p","Portal logs: "+context.checkups.uniqueEmployees+" unique employees. Include independently verified earlier journal checkups if appropriate.","sub"),formField("Verification",checkStatus),formField("Actual checkups",checks),checkBadge)));
- const ratingBlock=div("card form-card",txt("h2","Leadership performance"),txt("p","Choose 1–5 or N/A. A 3 means the person meets expectations; a 5 should be exceptional.","rating-scale-note"),div("checkup-rating-guide",txt("strong","Rank focus: "),txt("span",RANK_FOCUS[a.subject_rank]||"Lead, support people, and uphold SRT standards."),E("div",{},"1 – Significantly below · 2 – Needs improvement · 3 – Meets · 4 – Exceeds · 5 – Exceptional")),div("ratings",s.criteria.map((label,i)=>{
+ context.automatic?div("requirement-card",txt("h3","Employee checkups"),txt("p","Verified automatically from portal records","facts-label"),txt("div",goalTotal(context.checkups)+" / "+requiredCheckups,"checkup-auto-total"),requirementStatus(goalTotal(context.checkups),requiredCheckups),txt("p",context.checkups.openFollowups+" open follow-up(s)","sub")):
+ div("requirement-card",txt("h3","Employee checkups"),txt("p","Required: "+requiredCheckups+" checkups · transition / historical week","facts-label"),txt("p","Portal logs: "+goalTotal(context.checkups)+" logged checkups toward the applicable weekly target. Include independently verified earlier journal checkups if appropriate.","sub"),formField("Verification",checkStatus),formField("Actual checkups",checks),checkBadge)));
+ const ratingBlock=div("card form-card",txt("h2","Leadership performance"),txt("p",newPolicy?"Choose 0–5 or Not Observed. Use Not Observed for insufficient evidence or approved leave; explain it in your feedback. A complete score requires all six observed ratings.":"Choose 1–5 or N/A. A 3 means the person meets expectations; a 5 should be exceptional.","rating-scale-note"),div("checkup-rating-guide",txt("strong","Rank focus: "),txt("span",RANK_FOCUS[a.subject_rank]||"Lead, support people, and uphold SRT standards."),E("div",{},(newPolicy?"0 – Documented absence of performance · ":"")+"1 – Serious shortfall · 2 – Inconsistent · 3 – Meets · 4 – Strong · 5 – Exceptional")),div("ratings",(newPolicy?s.criteria:(s.legacyCriteria||s.criteria)).map((label,i)=>{
   const group=div("rating-control");group.setAttribute("role","group");group.setAttribute("aria-label",label);
-  const choices=[1,2,3,4,5,null];choices.forEach(v=>{const b=E("button",{type:"button",ariaPressed:String(ratings[i]===v),class:ratings[i]===v?"selected":""},v===null?"N/A":String(v));b.addEventListener("click",()=>{ratings[i]=v;Array.from(group.children).forEach(x=>{const selected=x===b;x.classList.toggle("selected",selected);x.setAttribute("aria-pressed",String(selected));});calculate();controller?.changed();});group.append(b);});
+  const choices=newPolicy?[0,1,2,3,4,5,null]:[1,2,3,4,5,null];choices.forEach(v=>{const b=E("button",{type:"button",ariaPressed:String(ratings[i]===v),class:ratings[i]===v?"selected":""},v===null?(newPolicy?"N/O":"N/A"):String(v));if(v===null&&newPolicy)b.title="Not Observed";b.addEventListener("click",()=>{ratings[i]=v;Array.from(group.children).forEach(x=>{const selected=x===b;x.classList.toggle("selected",selected);x.setAttribute("aria-pressed",String(selected));});calculate();controller?.changed();});group.append(b);});
   return div("rating-row",txt("span",label),group);
  })),scoreCard);
  const feedback=div("card form-card",txt("h2","Feedback"),div("form-grid",formField("What went well (positive contributions)",textarea("positiveContributions","","What did this person contribute this week?")),formField("What needs to improve",textarea("areasForImprovement","","What needs to improve?")),formField("Active warnings",textarea("activeWarnings","","Document active warnings, or enter None.",2000))));
@@ -559,11 +585,11 @@ function evaluation(){
  const goals=div("card form-card",txt("h2","Goals for next week"),formField("Expectations",textarea("nextWeekExpectations","","Set specific, achievable goals for next week.")));
  const submit=E("button",{class:"btn primary",type:"submit"},"Submit evaluation");
  const error=div("statusbar error");error.hidden=true;
- const form=E("form",{class:"form-grid",on:{submit:async ev=>{ev.preventDefault();if(submit.disabled)return;if(ratings.some(x=>x===undefined)){error.hidden=false;error.textContent="Select a rating or N/A for each of the six leadership criteria.";return;}const d=new FormData(form);
+ const form=E("form",{class:"form-grid",on:{submit:async ev=>{ev.preventDefault();if(submit.disabled)return;if(ratings.some(x=>x===undefined)){error.hidden=false;error.textContent="Select a rating or Not Observed (N/O) for each of the six leadership criteria.";return;}const d=new FormData(form);
  const optNum=(v)=>v===null||v===""?null:Number(v);
  const minutes=(h,m)=>h===null&&m===null?null:(h||0)*60+(m||0);
- const body={week:a.week_start,subjectId:a.subject_id,revision:a.revision,ratings:[...ratings],dutyMinutes:minutes(optNum(d.get("dutyH")),optNum(d.get("dutyM"))),dutyTargetMinutes:requiredDuty,formatVersion:2,checkupsStatus:context.automatic?"verified":d.get("checkupsStatus"),checkupsCompleted:context.automatic?context.checkups.uniqueEmployees:optNum(d.get("checkupsCompleted")),checkupsTarget:requiredCheckups,positiveContributions:d.get("positiveContributions"),areasForImprovement:d.get("areasForImprovement"),activeWarnings:d.get("activeWarnings"),progressStatus:prior?d.get("progressStatus"):"no_prior",progressNotes:prior?d.get("progressNotes"):"",nextWeekExpectations:d.get("nextWeekExpectations")};
- submit.disabled=true;try{if(!await controller.flush())return;const result=await api("/management/submit",body);controller.end();state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?".":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401){controller.sessionExpired();error.textContent="Session expired. Keep this page open, sign in using a new tab, then try again.";}}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,progress,goals,error,div("form-actions",btn("Save draft & close",()=>goto("Assignments"),"subtle"),submit));
+ const body={week:a.week_start,subjectId:a.subject_id,revision:a.revision,ratings:[...ratings],dutyMinutes:minutes(optNum(d.get("dutyH")),optNum(d.get("dutyM"))),dutyTargetMinutes:requiredDuty,formatVersion:2,checkupsStatus:context.automatic?"verified":d.get("checkupsStatus"),checkupsCompleted:context.automatic?goalTotal(context.checkups):optNum(d.get("checkupsCompleted")),checkupsTarget:requiredCheckups,positiveContributions:d.get("positiveContributions"),areasForImprovement:d.get("areasForImprovement"),activeWarnings:d.get("activeWarnings"),progressStatus:prior?d.get("progressStatus"):"no_prior",progressNotes:prior?d.get("progressNotes"):"",nextWeekExpectations:d.get("nextWeekExpectations")};
+ submit.disabled=true;try{if(!await controller.flush())return;const result=await api("/management/submit",body);controller.end();state.tab="Assignments";state.assignment=null;state.message={text:"Evaluation submitted successfully"+(result.score===null?" — incomplete observed score.":newPolicy?" — "+result.points+"/30.":" — "+result.score+"%."),kind:""};await refreshData();}catch(e){error.hidden=false;error.textContent=e.message;if(e.status===401){controller.sessionExpired();error.textContent="Session expired. Keep this page open, sign in using a new tab, then try again.";}}finally{submit.disabled=false;}}}},dutyCard,ratingBlock,feedback,progress,goals,error,div("form-actions",btn("Save draft & close",()=>goto("Assignments"),"subtle"),submit));
  restoreDraftControls(form,context.loaded?.draft?.fields);
  checks.disabled=checkStatus.value!=="verified";checks.required=!checks.disabled;updateRequirements();
  controller=attachDraft(form,draftPath("evaluation",a),context.loaded,()=>({fields:draftControls(form),ratings:ratings.map(v=>v===undefined?"":v)}),()=>goto("Assignments"));
